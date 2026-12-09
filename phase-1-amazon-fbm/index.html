@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方果 ERP · 亚马逊 FBM 跨境直邮</title>
+<style>
+:root{color-scheme:light;--ink:#182b40;--muted:#586c7b;--line:#dbe3e6;--paper:#fff;--bg:#f4f7f7;--accent:#006e63;--accent2:#00594f;--soft:#e5f3ee;--amber:#8a5500;--danger:#9c352b;--nav:#162f40;--shadow:0 2px 9px #152e3610;font:14px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled,input:disabled,select:disabled{cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #33a897;outline-offset:2px}
+.brandbar{background:var(--nav);color:#fff}.brandin,.railin,.wrap{max-width:1280px;padding:0 clamp(18px,4vw,60px);margin:auto}.brandin{min-height:67px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:13px;white-space:nowrap}.logo{display:grid;place-items:center;width:37px;height:37px;background:#77d6b6;color:#183c35;border-radius:10px}.logo svg{width:28px;height:28px}.brand strong{font-size:20px;letter-spacing:.3px}.brand small{border-left:1px solid #667a86;padding-left:14px;color:#cadddf;font-weight:500;letter-spacing:1px}.rolebar{display:flex;align-items:center;gap:9px}.rolehint{font-size:12px;color:#c2d2d9}.seg{display:flex;gap:3px;background:#0f2534;padding:3px;border-radius:8px;border:1px solid #38505f}.seg button{background:transparent;border:0;color:#d1dce1;padding:5px 15px;border-radius:5px;font-weight:600}.seg button[aria-pressed=true]{background:#f2f8f5;color:#134e42}
+.rail{background:#fff;border-bottom:1px solid var(--line)}.railin{display:flex;align-items:center;gap:22px}.tabs{display:flex;align-items:center;gap:23px}.tabs button{border:0;background:none;padding:13px 2px 11px;color:var(--muted);border-bottom:3px solid transparent;font-weight:600}.tabs button.active{color:var(--accent);border-color:var(--accent)}.right{margin-left:auto}.proto{color:#49685c;background:#edf5f1;border:1px solid #d8e8df;display:inline-flex;align-items:center;gap:7px;padding:2px 9px;border-radius:99px;white-space:nowrap;font-size:12px}.proto:before{content:"";width:6px;height:6px;background:#438d69;border-radius:100%}
+.wrap{padding-top:31px;padding-bottom:25px}a{color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);line-height:1.18;letter-spacing:-1.3px}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:15px}.muted,.hint{color:var(--muted)}.small,.hint{font-size:12px}.mono{font-family:ui-monospace,"Cascadia Mono",consolas,monospace;font-variant-numeric:tabular-nums}.eyebrow{font-size:11px;letter-spacing:1.9px;font-weight:750;color:var(--accent);margin-bottom:8px}.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}.phead p{color:var(--muted);margin-top:8px;max-width:880px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid #b7c8ce;border-radius:7px;background:#fff;padding:7px 13px;font-weight:600;line-height:1.45;white-space:nowrap}.btn:hover:not(:disabled){border-color:#64887f;background:#f7fbf9}.btn.strong{background:var(--accent);color:#fff;border-color:var(--accent)}.btn.strong:hover:not(:disabled){background:var(--accent2)}.btn:disabled{color:#74828a;background:#eef1f2;border-color:#d9e0e3}.btn.mini{font-size:12px;padding:4px 9px}.link{font:inherit;color:var(--accent);background:none;border:0;padding:3px 2px;font-weight:650}.link:hover{text-decoration:underline}.iconbtn{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:white;font-size:20px;line-height:1}
+.card{border:1px solid var(--line);border-radius:13px;background:var(--paper);box-shadow:var(--shadow)}.sectionbar{padding:17px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.sectionbar h2{font-size:17px}.sectionbar .num{display:inline-block;font-size:12px;color:#47615d;background:#edf3f1;padding:1px 8px;border-radius:14px}.explain{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.explain .card{padding:18px 20px;box-shadow:none}.explain h3{margin-bottom:5px}.desc{color:var(--muted);font-size:13px}.strip{background:#ecf5f1;color:#315a4f;border:1px solid #cfe3d9;border-radius:8px;padding:10px 13px;margin-bottom:14px;font-size:13px}.notice{background:#fff5e4;color:#805000;border:1px solid #ecd6a8;border-radius:7px;padding:9px 12px;font-size:13px}.err{color:var(--danger);font-size:13px;margin-top:5px}.empty{text-align:center;padding:38px 18px 42px}.emptyicon{display:grid;place-items:center;background:#e8f3ed;color:var(--accent);width:48px;height:48px;border-radius:14px;margin:0 auto 13px}.empty h3{font-size:17px}.empty p{margin:5px auto 14px;color:var(--muted);font-size:13px;max-width:580px}
+.table-scroll{overflow:auto;border-radius:0 0 12px 12px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:13px}th{font-size:12px;color:#50636d;background:#f5f8f8;font-weight:600;border-bottom:1px solid var(--line)}td,th{padding:12px 14px;vertical-align:middle}td{border-bottom:1px solid #e5ebed}tr:last-child td{border-bottom:0}th:first-child,td:first-child{padding-left:19px}td strong{font-weight:650}.sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;background:#edf1f3;color:#485d6d;font-size:12px;white-space:nowrap}.pill.good{background:#e1f2e9;color:#225d46}.pill.warn{background:#fff0cd;color:#805000}.pill.bad{background:#fce7e3;color:#963e33}.pill.info{background:#e4ecf6;color:#345a83}.rowactions{display:flex;align-items:center;gap:10px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);vertical-align:middle;cursor:pointer}.chip{display:inline-block;color:#4d625c;background:#f4f6f5;border:1px solid #dce6df;border-radius:5px;font-size:12px;padding:0 5px}.foot{margin:25px 0 0;padding-top:17px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:12px;color:#637681}.foot button{font-size:12px}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(800px,calc(100vw - 28px));max-height:calc(100dvh - 32px);border-radius:13px;box-shadow:0 24px 90px #0f26374f}dialog::backdrop{background:#142b39a6}dialog.wide{width:min(1030px,calc(100vw - 26px))}.modal{background:white;display:flex;flex-flow:column;max-height:calc(100dvh - 32px)}.mhead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 21px;border-bottom:1px solid var(--line)}.mhead h2{font-size:20px}.mhead small{letter-spacing:.8px;color:var(--accent);font-weight:650}.mbody{padding:16px 21px;overflow:auto}.mactions{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding:13px 21px;flex-wrap:wrap;background:#fafcfb}.mactions .hint{margin-right:auto}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px 17px}.field{display:flex;flex-flow:column;gap:4px;font-size:13px;color:var(--ink);font-weight:600}.field input,.field select,.field textarea,.field .fixed{background:#fff;border:1px solid #bcccd1;border-radius:6px;padding:7px 9px;min-width:0;width:100%;font-weight:400}.field .fixed{background:#f4f7f7}.field .hint{font-weight:400}.full{grid-column:1/-1}.panel{border:1px solid var(--line);border-radius:9px;padding:13px 15px;margin-bottom:11px}.panel h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.panel p{font-size:13px}.rec{padding:9px 11px;background:#f0f6f3;color:#2f5849;border-radius:6px;margin:9px 0}.rec.quiet{background:#f3f5f6;color:#465967}.rec.warn{background:#fff4df;color:#825400}.dim{font-size:12px;color:var(--muted);margin:5px 0}.demo{margin-top:13px;border:1px dashed #bdcbc9;border-radius:9px;background:#f7f9f8;padding:8px 12px;font-size:12px}.demo summary{cursor:pointer;color:#52665f;font-weight:650}.demo .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.tools select{padding:4px 7px;border-radius:5px;border:1px solid #b9c9c5;background:white}.stack{display:grid;gap:10px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#133e34;color:white;padding:9px 19px;border-radius:8px;box-shadow:var(--shadow);z-index:20;max-width:90vw}.toast[hidden]{display:none}.log{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.log:last-child{border:0}.nowrap{white-space:nowrap}.tagline{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+@media(max-width:750px){.brand small,.rolehint{display:none}.brandin{min-height:56px;gap:10px}.brand strong{font-size:17px}.seg button{padding:5px 10px}.wrap{padding-top:21px}.railin{gap:10px}.tabs{gap:13px}.phead{align-items:flex-start;flex-wrap:wrap}.explain{grid-template-columns:1fr}.sectionbar{padding:13px 14px}.mhead,.mbody,.mactions{padding:12px 14px}.formgrid{gap:11px;grid-template-columns:1fr 1fr}.foot{align-items:flex-start;flex-wrap:wrap}.mactions .hint{width:100%}}
+@media(max-width:475px){.formgrid{grid-template-columns:1fr}.seg button{padding:4px 8px}.proto{font-size:10px;padding:2px 6px}.tabs button{font-size:13px}.tabs{gap:10px}.brand{gap:6px}.brandbar .brandin,.railin,.wrap{padding-left:13px;padding-right:13px}.brandin .logo{height:29px;width:29px}.panel{padding:10px}.mactions{gap:6px}.footer-hint{max-width:80%}}
+</style>
+</head>
+<body>
+<header class="brandbar"><div class="brandin"><div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 10.5 16 6l9 4.5-9 5-9-5Zm0 0v10l9 5 9-5v-10M16 15.5v10M11.5 8.2l9.3 5.1" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><strong>方果 ERP</strong><small>物流工作台</small></div><div class="rolebar"><span class="rolehint">当前身份</span><div class="seg" aria-label="切换身份"><button id="role-m" data-role="merchant">商家端</button><button id="role-f" data-role="factory">工厂端</button></div></div></div></header>
+<div class="rail"><div class="railin"><nav class="tabs" id="tabs" aria-label="当前身份菜单"></nav><span class="right proto">本地模拟</span></div></div>
+<main class="wrap"><div id="screen"></div><footer class="foot"><span class="footer-hint">亚马逊 FBM 跨境直邮 · 一期交互原型。规则和回执仅在本机模拟，不连接 ERP、承运商或亚马逊。</span><button class="link" data-act="reset">重置演示</button></footer></main>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog><div class="toast" role="status" id="toast" hidden></div>
+<noscript>请启用 JavaScript 以使用本地交互原型。</noscript>
+<script>
+/* Local teaching model. No network calls, real orders, platform writes or credentials. */
+window.FB = (() => {
+  'use strict';
+  const key='fg-fbm-phase1-local-v1', lock=key+'-writer';
+  const labels={idle:'未预约',pending:'办理中',unknown:'结果待核',success:'已预约'};
+  const now=()=>new Date().toISOString();
+  const clean=x=>String(x??'').trim(), postal=x=>clean(x).toUpperCase();
+  const fail=message=>({ok:false,message}), ok=(message,extra={})=>({ok:true,message,...extra});
+  const customer='s1', factoryId='f1';
+  const codes=('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW').split(' ');
+  const regionNames=new Intl.DisplayNames(['zh-CN'],{type:'region'});
+  const countries=[...new Set(['US','CA','GB','DE','FR','JP','AU',...codes])].map(code=>({code,name:regionNames.of(code)}));
+  function seed(){
+    const order=(n,zip,destination,extra={})=>({id:'AMZ-'+n,shopId:customer,factoryId,country:'US',zip,destination,
+      origin:'CN',mode:'FBM',choice:'seller',service:'全程直邮',platform:'Amazon',customs:'棉质 T 恤 × 1；申报价值 USD 12',
+      allowed:true,legacy:{merchant:'X',factory:'X'},booking:{status:'idle'},...extra});
+    return {version:1,seq:0,shops:[{id:'s1',name:'美国 A 店'}],factories:[{id:'f1',name:'甲厂'}],
+      channels:[
+        {id:'X',name:'X · 标准直邮',factoryId,shopIds:[customer],enabled:true,address:'义乌仓 · 诚信大道 18 号',service:'cross',rev:1},
+        {id:'Y',name:'Y · 优先直邮',factoryId,shopIds:[customer],enabled:true,address:'义乌仓 · 稠州北路 36 号',service:'cross',rev:1},
+        {id:'L',name:'L · 美国仓本地配送',factoryId,shopIds:[customer],enabled:true,address:'美国仓 · 洛杉矶发货点',service:'local',rev:1}
+      ],rules:[],orders:[
+        order(1001,'10001','纽约 · 曼哈顿'),order(1002,'90001','洛杉矶'),
+        order(1003,'10001','纽约 · 曼哈顿',{origin:'US',service:'本地配送',legacy:{merchant:'L',factory:'L'}}),
+        order(1004,'10001','纽约 · 曼哈顿'),order(1005,'10001','纽约 · 曼哈顿',{origin:''}),
+        order(1006,'94103','旧金山',{legacy:{merchant:'',factory:''}})
+      ],events:[],requests:[]};
+  }
+  function read(){const raw=localStorage.getItem(key);return raw?JSON.parse(raw):seed();}
+  function event(s,role,text,fields={}){s.events.unshift({time:now(),role,text,...fields});}
+  function change(fn){
+    const commit=()=>{const s=read();const out=fn(s);if(out.ok||out.recorded)localStorage.setItem(key,JSON.stringify(s));return out;};
+    if(navigator.locks?.request)return navigator.locks.request(lock,commit);
+    // Use a single IDB read-write transaction as a cross-tab lock in browsers without Web Locks.
+    return new Promise(resolve=>{
+      if(!window.indexedDB){resolve(fail('当前浏览器不能安全保存本地演示，请用 Chrome 或 Edge 打开。'));return;}
+      const rq=indexedDB.open(lock,1);
+      rq.onupgradeneeded=()=>rq.result.createObjectStore('lock');
+      rq.onerror=()=>resolve(fail('本地演示存储不可用。'));
+      rq.onsuccess=()=>{const db=rq.result,t=db.transaction('lock','readwrite');let result;
+        const get=t.objectStore('lock').get(1);get.onsuccess=()=>{try{result=commit();}catch(e){result=fail('本地保存失败，请检查浏览器存储。');}};
+        t.oncomplete=()=>{db.close();resolve(result);};t.onabort=t.onerror=()=>{db.close();resolve(fail('本地演示保存失败。'));};};
+    });
+  }
+  const mutate=fn=>change(fn).catch(()=>fail('本地演示无法保存，请检查浏览器的本地存储权限。'));
+  const own=(s,id)=>s.channels.find(c=>c.id===id);
+  const eligible=(c,o)=>!!(c&&c.enabled&&c.factoryId===o.factoryId&&c.shopIds.includes(o.shopId));
+  const target=(s,o)=>s.channels.filter(c=>eligible(c,o)&&(o.service==='本地配送'?c.service==='local':c.service==='cross'));
+  const supported=o=>o.platform==='Amazon'&&o.mode==='FBM'&&o.choice==='seller'&&o.origin==='CN'&&!!o.country&&o.country!=='CN'&&o.service==='全程直邮';
+  function scopeWhy(o){
+    if(o.platform!=='Amazon'||o.mode!=='FBM')return '并非亚马逊卖家自配送订单';
+    if(o.choice!=='seller')return '平台已指定服务或尚未确认能否自选';
+    if(!o.origin||!o.country)return '发货地或收货地待核实';
+    if(o.origin===o.country)return '发货仓与买家在同一国家或地区';
+    if(o.origin!=='CN')return '实际发货仓不在中国境内';
+    if(o.service!=='全程直邮')return '本票未确认采用全程直邮服务';
+    return '国内仓跨境直邮';
+  }
+  function previewFrom(s,id,role='factory'){
+    const o=s.orders.find(x=>x.id===id);if(!o)throw Error('订单不存在');
+    const cs=target(s,o), base={orderId:id,status:o.booking.status,locked:o.booking.status!=='idle'||!o.allowed,
+      candidates:cs,channelId:'',address:'',ruleName:'',ruleId:'',scope:scopeWhy(o),source:'none',reason:'',stamp:''};
+    const finish=(source,id,reason,rule=null)=>{
+      const c=own(s,id);
+      return {...base,source,channelId:id||'',address:c?.address||'',reason,ruleName:rule?.name||'',ruleId:rule?.id||'',
+        recommended:rule?.channelId||id||'',stamp:JSON.stringify([o.id,o.shopId,o.factoryId,o.origin,o.country,o.zip,o.service,o.mode,o.choice,base.status,o.allowed,
+          source,id||'',rule?.id||'',rule?.rev||0,c?.rev||0])};
+    };
+    if(base.status!=='idle'){const b=o.booking;return {...finish('existing',b.channelId,'沿用原预约 '+b.requestId+'，不重复申请。'),address:b.address||'',ruleName:b.ruleName||'',ruleId:b.ruleId||''};}
+    if(!o.allowed)return finish('blocked','','原预约入口当前不可办理。请核对订单资格。');
+    if(o.manualChannel){const c=cs.find(x=>x.id===o.manualChannel);
+      return c?finish('manual',c.id,'沿用订单上已确认的人工选择。'):finish('blocked','','原人工选择已失效，请明确重选。');}
+    const inScope=supported(o);
+    if(inScope){
+      const rules=s.rules.filter(r=>r.enabled&&r.shopId===o.shopId&&r.factoryId===o.factoryId&&r.country===o.country&&(!r.zip||r.zip===postal(o.zip)))
+        .sort((a,b)=>Number(!!b.zip)-Number(!!a.zip));
+      if(rules.length){
+        const r=rules[0], c=cs.find(x=>x.id===r.channelId);
+        return c?finish('new',c.id,'命中商家规则「'+r.name+'」，'+(r.zip?'收货邮编 '+r.zip:'适用该目的国')+'。',r):
+          finish('blocked','','商家规则「'+r.name+'」指定的渠道 '+r.channelId+' 已不可用，请重选。',r);
+      }
+    }
+    const old=o.legacy?.[role], c=cs.find(x=>x.id===old);
+    const why=inScope?'未命中新规则':scopeWhy(o)+'，不适用直邮新规则';
+    return c?finish('legacy',c.id,why+'，沿用'+(role==='merchant'?'商家':'工厂')+'原预约推荐。'):
+      finish('none','',why+'；原入口也没有可用推荐，请手选。');
+  }
+  function save(s,input,role){
+    if(role!=='merchant')return fail('只有有权维护本店规则的商家员工可以修改。');
+    const id=input.id, old=s.rules.find(r=>r.id===id);if(id&&!old)return fail('规则已不存在，请刷新。');
+    const r={id:old?.id||'R'+(s.seq+1),name:clean(input.name),shopId:clean(input.shopId),factoryId:clean(input.factoryId),
+      country:clean(input.country).toUpperCase(),zip:postal(input.zip),channelId:clean(input.channelId),
+      enabled:input.enabled??old?.enabled??true,rev:(old?.rev||0)+1};
+    if(!r.name||!s.shops.some(x=>x.id===r.shopId)||!s.factories.some(x=>x.id===r.factoryId)||!codes.includes(r.country))
+      return fail('请填写规则名称、店铺、履约工厂和境外收货国家或地区。');
+    if(r.zip&&(!/^[\p{L}\d][\p{L}\d -]{0,18}[\p{L}\d]$|^[\p{L}\d]$/u.test(r.zip)))return fail('请填写一个完整邮编，不支持通配符或邮编区间。');
+    const c=own(s,r.channelId);
+    if(r.enabled&&(!eligible(c,r)||c.service!=='cross'))return fail('所选全程渠道未启用或未向本商家开放，请重选。');
+    const overlap=s.rules.find(v=>v.id!==r.id&&v.enabled&&v.shopId===r.shopId&&v.factoryId===r.factoryId&&v.country===r.country&&v.zip===r.zip);
+    if(r.enabled&&overlap)return fail('启用规则「'+overlap.name+'」已覆盖相同的店铺、工厂、国家和邮编。请编辑原规则或先停用它。');
+    if(old)s.rules.splice(s.rules.indexOf(old),1,r);else{s.rules.push(r);s.seq++;}
+    event(s,role,(r.enabled?'已启用':'已停用')+'商家规则「'+r.name+'」',{ruleId:r.id});return ok('规则已保存。',{id:r.id});
+  }
+  function book(s,input){
+    const {orderId,role='factory',manual=false}=input,o=s.orders.find(x=>x.id===orderId);
+    if(!o||!['merchant','factory'].includes(role))return fail('本单不可操作。');
+    const p=previewFrom(s,orderId,role);
+    if(p.locked)return fail(o.booking.requestId?'已有预约 '+o.booking.requestId+'（'+labels[p.status]+'），本次未再申请。':p.reason);
+    const chosen=p.candidates.find(c=>c.id===input.channelId);
+    if(!chosen)return fail('选择的渠道已停用、未授权或不属于本单工厂。请重新选择，本次未申请。');
+    if(p.stamp!==input.stamp)return fail('预选后订单、渠道或规则已变化。请刷新推荐并重新确认，本次未申请。');
+    if(!manual&&(!p.channelId||p.channelId!==chosen.id))return fail('请明确手选一个有效渠道，本次未申请。');
+    const address=clean(input.address), customs=clean(input.customs);
+    if(!address||!customs)return fail('请核对寄件地址并补全报关资料，本次未申请。');
+    const addressPool=chosen.addresses||[chosen.address];
+    if(!addressPool.includes(address))return fail('请选择当前渠道适用的寄件地址，本次未申请。');
+    const outcome=input.outcome||'success';
+    if(!['pending','unknown','success'].includes(outcome))return fail('不支持此演示回执。');
+    const count=s.requests.length+1, requestId='REQ-'+String(count).padStart(4,'0');
+    const status=outcome, number=status==='success'?'DEMO-'+chosen.id+'-'+String(count).padStart(4,'0'):'';
+    const time=now(), picked=manual?'manual':p.source;
+    o.booking={status,number,channelId:chosen.id,address,customs,requestId,role,actor:role==='merchant'?'商家演示员工':'甲厂演示员工',time,source:picked,
+      previewSource:p.source,ruleName:p.ruleName,ruleId:p.ruleId,ruleVersion:s.rules.find(r=>r.id===p.ruleId)?.rev||0,recommended:p.recommended,reason:p.reason};
+    s.requests.push({orderId,requestId,channelId:chosen.id,time,role});
+    event(s,role,'预约'+chosen.id+' · '+(manual?'员工手选':p.source==='new'?'商家规则推荐':'沿原选择')+' · '+labels[status],
+      {orderId,requestId,ruleId:p.ruleId,number});
+    return ok('模拟预约'+(status==='success'?'成功':status==='unknown'?'结果待核':'办理中')+'，请求 '+requestId+'。',{requestId,number,status});
+  }
+  return {state:read,labels,countries,preview:(id,role)=>previewFrom(read(),id,role),
+    saveRule:(v,role='merchant')=>mutate(s=>save(s,v,role)),
+    toggleRule:(id,enabled,role='merchant')=>mutate(s=>{const r=s.rules.find(x=>x.id===id);return r?save(s,{...r,enabled},role):fail('规则不存在。');}),
+    setChannel:(id,enabled,role='factory')=>mutate(s=>{const c=own(s,id);if(!c||role!=='factory')return fail('只有本厂员工可以维护渠道。');
+      if(c.enabled!==enabled){c.enabled=enabled;c.rev++;event(s,role,(enabled?'恢复':'停用')+'渠道 '+id);}return ok('渠道 '+id+' 已'+(enabled?'恢复':'停用')+'。');}),
+    book:input=>mutate(s=>{const result=book(s,input);
+      if(!result.ok&&s.orders.some(o=>o.id===input.orderId)&&['factory','merchant'].includes(input.role)){
+        event(s,input.role,'本次未发出申请 · '+result.message,{orderId:input.orderId,channelId:input.channelId});result.recorded=true;
+      }return result;}),
+    resolve:(id,outcome,role='factory')=>mutate(s=>{const o=s.orders.find(x=>x.id===id),b=o?.booking;
+      if(!b||!['pending','unknown'].includes(b.status)||outcome!=='success')return fail('没有待接续的原请求。');
+      b.status='success';b.number='DEMO-'+b.channelId+'-'+b.requestId.slice(4);
+      event(s,role,'原请求收到成功回执，沿用原预约。',{orderId:id,requestId:b.requestId,number:b.number});
+      return ok('原请求已确认，未重新申请。',{number:b.number,requestId:b.requestId});}),
+    reset:()=>mutate(s=>{Object.assign(s,seed());return ok('本地演示已重置。');})};
+})();
+
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const h=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const state=()=>FB.state(), item=(list,id)=>(list||[]).find(x=>x.id===id), nameOf=(list,id)=>item(list,id)?.name||id||'—';
+let role='merchant',tab='rules',picked=new Set(), modalType='', rows=[], ordering=false, demoOpen=false, simOutcome='success', batchMessage='', returnFocus=null, toastTimer, ruleDraft=null, editRuleId='', busyRule=false, channelBusy=false, runVersion=0, focusVersion=0;
+const statuses=()=>FB.labels||{idle:'未预约',pending:'办理中',unknown:'结果待核',success:'已预约'};
+const roleName=x=>x==='factory'?'工厂':'商家';
+const countryNames={CN:'中国',US:'美国',GB:'英国',CA:'加拿大',DE:'德国',JP:'日本',FR:'法国',AU:'澳大利亚'};
+const country=x=>countryNames[x]||x||'待核对';
+const badge=(str,style='')=>'<span class="pill '+style+'">'+h(str)+'</span>';
+const statusPill=st=>badge(statuses()[st]||st,({success:'good',pending:'info',unknown:'warn'})[st]||'');
+const sourceNames={new:'商家直邮规则',legacy:'原入口推荐',manual:'人工选择',none:'待选渠道',existing:'已有预约记录',blocked:'需重新选择'};
+const ico='<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h12M7 16h12" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="9" r="2" fill="#e8f3ed" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="2" fill="#e8f3ed" stroke="currentColor" stroke-width="1.5"/></svg>';
+const dynamic=()=>String(++focusVersion);
+function announce(msg){if(!msg)return; clearTimeout(toastTimer);$('#toast').textContent=msg;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,3800)}
+function writeScreen(){const s=state();document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===role)));const options=role==='merchant'?[['rules','直邮规则'],['orders','订单列表']]:[['orders','订单工作台'],['channels','物流渠道']];$('#tabs').innerHTML=options.map(([k,v])=>'<button data-tab="'+k+'" class="'+(tab===k?'active':'')+'" '+(tab===k?'aria-current="page"':'')+'>'+v+'</button>').join('');$('#screen').innerHTML=tab==='rules'?ruleView(s):tab==='channels'?channelsView(s):ordersView(s)}
+function pageTitle(title,desc,section,action=''){return '<div class="phead"><div><div class="eyebrow">'+section+'</div><h1>'+title+'</h1><p>'+desc+'</p></div>'+action+'</div>'}
+function ruleView(s){return pageTitle('亚马逊 FBM 直邮规则','给国内仓直发海外买家的订单指定全程渠道，工厂预约面单时可直接看到推荐。','商家设置 · 跨境物流','<button id="addRule" class="btn strong" data-act="newRule">＋ 新建规则</button>')+
+'<section class="card"><div class="sectionbar"><h2>我的直邮规则</h2><span class="num">'+s.rules.length+' 条</span><span class="right muted small">只在首次预约时推荐渠道</span></div>'+
+(s.rules.length?'<div class="table-scroll"><table><thead><tr><th>规则名称</th><th>店铺 / 履约工厂</th><th>收货地</th><th>推荐全程渠道</th><th>状态</th><th>操作</th></tr></thead><tbody>'+
+s.rules.map(r=>'<tr data-rule-id="'+h(r.id)+'"><td><strong>'+h(r.name)+'</strong></td><td>'+h(nameOf(s.shops,r.shopId))+'<span class="sub">'+h(nameOf(s.factories,r.factoryId))+'</span></td><td>'+h(country(r.country))+'<span class="sub">'+(r.zip?'邮编 '+h(r.zip):'全部邮编')+'</span></td><td>'+h(nameOf(s.channels,r.channelId))+'</td><td>'+badge(r.enabled?'已启用':'已停用',r.enabled?'good':'')+'</td><td><div class="rowactions"><button class="link" data-act="editRule" data-rid="'+h(r.id)+'">编辑</button><button class="link" data-act="toggleRule" data-rid="'+h(r.id)+'">'+(r.enabled?'停用':'启用')+'</button></div></td></tr>').join('')+
+'</tbody></table></div>':'<div class="empty"><span class="emptyicon">'+ico+'</span><h3>还没有直邮规则</h3><p>现在仍使用原有预约逻辑。可以先给一个店铺、一个邮编建规则，其他订单继续按原流程办理。</p><button class="btn" data-act="newRule">新建第一条规则</button></div>')+'</section>'+
+'<div class="explain"><article class="card"><h3>商家决定怎么选</h3><p class="desc">可按店铺、履约工厂和收货地选择一个已授权的渠道。规则命中后，商家和工厂都能看到原因。</p></article><article class="card"><h3>工厂继续在原入口办理</h3><p class="desc">从「订单工作台 → 预约三方面单」核对渠道、寄件地址和报关资料。打开推荐不会创建物流单。</p></article></div>'}
+function ordersView(s){const orders=s.orders;const n=orders.filter(o=>picked.has(o.id)).length;return pageTitle(role==='factory'?'订单工作台':'订单列表','按订单核对本次推荐，也可查看另一端已提交的预约结果。','订单管理 · 亚马逊')+
+'<section class="card"><div class="sectionbar"><h2>样例订单</h2><span class="num">'+orders.length+' 单</span><span class="small muted" id="selectionCount">已选 '+n+' 单</span><button id="openBatch" data-act="openBatch" class="btn strong right" '+(!n?'disabled':'')+'>预约三方面单</button></div><div class="table-scroll"><table><thead><tr><th><input id="selectAll" type="checkbox" aria-label="全选订单" '+(orders.length&&n===orders.length?'checked':'')+'></th><th>订单 / 店铺</th><th>实际发货地</th><th>目的地 / 邮编</th><th>履约工厂</th><th>预约状态</th><th>操作</th></tr></thead><tbody>'+
+orders.map(o=>'<tr data-order-id="'+h(o.id)+'"><td><input type="checkbox" aria-label="选择订单 '+h(o.id)+'" data-select="'+h(o.id)+'" '+(picked.has(o.id)?'checked':'')+'></td><td><strong class="mono">'+h(o.id)+'</strong><span class="sub">'+h(nameOf(s.shops,o.shopId))+'</span></td><td>'+h(country(o.origin))+'<span class="sub">'+h(o.mode||'FBM')+'</span></td><td>'+h(o.destination||country(o.country))+'<span class="sub mono">'+h(o.zip||'—')+'</span></td><td>'+h(nameOf(s.factories,o.factoryId))+'</td><td>'+statusPill(o.booking.status)+(o.booking.number?'<span class="sub mono">'+h(o.booking.number)+'</span>':'')+'</td><td><button class="link" data-openorder="'+h(o.id)+'">'+(o.booking.status==='idle'?'预约三方面单':'查看办理结果')+'</button></td></tr>').join('')+'</tbody></table></div></section>'+
+'<div class="explain"><article class="card"><h3>同批可以有不同推荐</h3><p class="desc">可一起勾选 AMZ-1001 和 AMZ-1002。每单独立读取收货邮编、商家规则及原预约结果。</p></article><article class="card"><h3>比较同一邮编的发货地</h3><p class="desc">AMZ-1003 从美国仓发货。即使收货邮编相同，也沿用原有预约流程。</p></article></div>'}
+function channelsView(s){return pageTitle('物流渠道','查看工厂可提供的全程服务和默认寄件地址。停用资源将影响后续预约。','工厂设置 · 跨境物流')+'<section class="card"><div class="sectionbar"><h2>工厂渠道</h2><span class="num">'+s.channels.length+' 条</span></div><div class="table-scroll"><table><thead><tr><th>渠道名称</th><th>履约工厂</th><th>开放店铺</th><th>寄件地址</th><th>状态</th><th>操作</th></tr></thead><tbody>'+
+s.channels.map(c=>'<tr><td><strong>'+h(c.name)+'</strong></td><td>'+h(nameOf(s.factories,c.factoryId))+'</td><td>'+h((c.shopIds||[]).map(x=>nameOf(s.shops,x)).join('、')||'—')+'</td><td>'+h(c.address||'未维护')+'</td><td>'+badge(c.enabled?'已启用':'已停用',c.enabled?'good':'')+'</td><td><button id="toggle-'+h(c.id)+'" class="link" data-resource="'+h(c.id)+'">'+(c.enabled?'停用':'启用')+'</button></td></tr>').join('')+'</tbody></table></div></section>'}
+function showModal(body,style='',target){const d=$('#dialog');if(!d.open){returnFocus=target||document.activeElement;d.showModal()}d.className=style;d.innerHTML=body}
+function shell(title,eye,body,actions,style=''){return '<div class="modal"><div class="mhead"><div><small>'+eye+'</small><h2 id="modalTitle">'+title+'</h2></div><button type="button" id="closeModal" data-act="close" class="iconbtn" aria-label="关闭弹窗">×</button></div><div class="mbody">'+body+'</div><div class="mactions">'+actions+'</div></div>'}
+function closeModal(){if(ordering||busyRule)return;const d=$('#dialog');if(d.open)d.close();d.innerHTML='';modalType='';rows=[];ruleDraft=null;editRuleId='';writeScreen();if(returnFocus?.isConnected)returnFocus.focus();else if(tab==='rules')$('#addRule')?.focus();else document.querySelector('.tabs .active')?.focus();returnFocus=null}
+function formOpen(id=''){const s=state(),r=id?item(s.rules,id):null;modalType='rule';editRuleId=id;ruleDraft=r?{...r}:{name:'',shopId:s.shops[0]?.id||'',factoryId:s.factories[0]?.id||'',country:'US',zip:'',channelId:'',enabled:true};drawForm();$('#ruleName')?.focus()}
+function opt(v,l,c){return '<option value="'+h(v)+'" '+(String(v)===String(c)?'selected':'')+'>'+h(l)+'</option>'}
+function formChannelOptions(){const s=state(),draft=ruleDraft;return s.channels.filter(c=>c.enabled&&c.service==='cross'&&c.factoryId===draft.factoryId&&c.shopIds?.includes(draft.shopId))}
+function drawForm(error=''){const s=state(),r=ruleDraft,channels=formChannelOptions();const channelChoice=channels.some(c=>c.id===r.channelId)?r.channelId:'';const fields='<div class="formgrid">'+
+'<label class="field full">规则名称<input id="ruleName" maxlength="60" placeholder="例如纽约直邮" value="'+h(r.name)+'"></label>'+
+'<label class="field">亚马逊店铺<select id="ruleShop">'+s.shops.map(x=>opt(x.id,x.name,r.shopId)).join('')+'</select></label>'+
+'<label class="field">履约工厂<select id="ruleFactory">'+s.factories.map(x=>opt(x.id,x.name,r.factoryId)).join('')+'</select></label>'+
+'<label class="field">目的国家 / 地区<select id="ruleCountry">'+(FB.countries||Object.entries(countryNames).filter(([k])=>k!=='CN').map(([code,name])=>({code,name}))).map(v=>opt(v.code,v.name,r.country)).join('')+'</select></label>'+
+'<label class="field">收货邮编（可选）<input id="ruleZip" maxlength="24" placeholder="如 10001" value="'+h(r.zip)+'"><small class="hint">精确匹配一个邮编。留空表示该国全部邮编。</small></label>'+
+'<label class="field full">推荐全程渠道<select id="ruleChannel">'+opt('','请选择已授权渠道',channelChoice)+channels.map(x=>opt(x.id,x.name,channelChoice)).join('')+'</select><small class="hint">仅显示这家工厂已启用、且本店铺可用的渠道。</small></label>'+
+'<label class="full"><input type="checkbox" id="ruleEnabled" '+(r.enabled?'checked':'')+'> 启用这条规则</label></div>';
+showModal(shell(editRuleId?'编辑直邮规则':'新建直邮规则','商家设置','<div class="strip">限定适用店铺和收货地，再选一个渠道。保存后不会改写旧规则或已经办理的运单。</div>'+fields+'<div id="ruleError" class="err" aria-live="polite">'+h(error)+'</div>',
+(editRuleId?'':'<button class="btn" id="fillExample" data-act="fillExample">填入纽约示例</button>')+'<span class="hint"></span><button class="btn" data-act="close">取消</button><button id="saveRule" data-act="saveRule" class="btn strong">保存规则</button>'))}
+function collectForm(){if(!ruleDraft)return;Object.assign(ruleDraft,{name:$('#ruleName').value.trim(),shopId:$('#ruleShop').value,factoryId:$('#ruleFactory').value,country:$('#ruleCountry').value.trim().toUpperCase(),zip:$('#ruleZip').value.trim(),channelId:$('#ruleChannel').value,enabled:$('#ruleEnabled').checked})}
+function fillExample(){ruleDraft={...ruleDraft,name:'纽约直邮',shopId:'s1',factoryId:'f1',country:'US',zip:'10001',channelId:'Y',enabled:true};drawForm();$('#ruleName').focus()}
+async function saveForm(){if(busyRule)return;collectForm();busyRule=true;$('#saveRule').disabled=true;try{const r=await FB.saveRule({...ruleDraft,...(editRuleId?{id:editRuleId}:{})},role);busyRule=false;if(r.ok){closeModal();announce(r.message||'规则已保存')}else drawForm(r.message||'保存失败，请核对配置。')}catch(e){busyRule=false;drawForm('保存失败，请重新尝试。')}}
+async function toggleRule(id){const r=item(state().rules,id);if(!r)return;const res=await FB.toggleRule(id,!r.enabled,role);writeScreen();announce(res.message||'规则状态已更新')}
+function wrapRow(id){const p=FB.preview(id,role),o=item(state().orders,id),b=o.booking;return {id,p,channelId:p.channelId||'',address:p.address||'',customs:(p.locked?b.customs:'')||o.customs||'',manual:false,msg:'',bad:false,done:false}}
+function openBook(ids){if(!ids.length)return;modalType='booking';rows=ids.map(wrapRow);demoOpen=false;simOutcome='success';batchMessage='';drawBook()}
+function tagStatus(text,style){return '<span class="pill '+h(style)+'">'+h(text)+'</span>'}
+function qTime(x){if(!x)return '';const d=new Date(x);if(Number.isNaN(d.valueOf()))return h(x);return h(d.toLocaleString('zh-CN',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}))}
+function detailRow(row,s){const o=item(s.orders,row.id),p=row.p,b=o.booking;const chan=nameOf(s.channels,p.channelId);const why=p.reason||'', src=p.source;const title='<h3><span class="mono">'+h(o.id)+'</span>'+statusPill(b.status)+'<span class="small muted">'+h(nameOf(s.shops,o.shopId))+' · '+h(nameOf(s.factories,o.factoryId))+'</span></h3><div class="dim">发货地 '+h(country(o.origin))+' · 收货地 '+h(o.destination||country(o.country))+' <span class="mono">'+h(o.zip||'—')+'</span></div>';
+const recommendation='<div data-source="'+h(src)+'" class="rec '+(src==='new'?'':src==='blocked'||src==='none'?'warn':'quiet')+'"><strong>'+h(sourceNames[src]||'渠道推荐')+(p.channelId?' · '+h(chan):'')+'</strong><br>'+h(why)+'</div>';
+const errors='<p data-row-msg="'+h(row.id)+'" role="status" class="'+(row.bad?'err':'desc')+'">'+h(row.msg)+'</p>';
+const log=(s.events||[]).filter(e=>e.orderId===row.id).slice(0,10).map(e=>'<div class="log">'+qTime(e.time)+' · '+h(roleName(e.role))+' · '+h(e.text)+(e.requestId?' · <span class="mono">'+h(e.requestId)+'</span>':'')+'</div>').join('');
+if(b.status!=='idle'||p.locked){return '<section class="panel" data-oid="'+h(row.id)+'">'+title+recommendation+
+(b.requestId?'<div class="formgrid"><div><span class="hint">原预约请求</span><div class="mono">'+h(b.requestId)+'</div></div><div><span class="hint">模拟运单号</span><div class="mono">'+h(b.number||'尚无成功回执')+'</div></div><div><span class="hint">最终渠道及来源</span><div>'+h(nameOf(s.channels,b.channelId))+' · '+h(sourceNames[b.source]||'原预约')+(b.ruleName?' · '+h(b.ruleName):'')+(b.recommended&&b.recommended!==b.channelId?'<span class="sub">原推荐 '+h(nameOf(s.channels,b.recommended))+' → 实选 '+h(nameOf(s.channels,b.channelId))+'</span>':'')+'</div></div><div><span class="hint">提交人及寄件地址</span><div>'+h(b.actor||b.actorName||roleName(b.role)+'员工')+' · '+h(roleName(b.role))+'端<span class="sub">'+qTime(b.time)+' · '+h(b.address||'—')+'</span>'+'</div></div></div>':'')+
+(['pending','unknown'].includes(b.status)?'<div class="notice" style="margin-top:9px">沿原请求核对回执。当前不能重新预约或切换渠道。</div>':'')+errors+(log?'<details class="demo"><summary>办理记录</summary>'+log+'</details>':'')+'</section>'}
+const selected=row.channelId;const candidates=(p.candidates||[]), boundAddress=candidates.find(c=>c.id===selected)?.address||'';return '<section class="panel" data-oid="'+h(row.id)+'">'+title+recommendation+
+'<div class="formgrid"><label class="field">最终办理渠道<select data-channel="'+h(row.id)+'">'+opt('','请选择渠道',selected)+candidates.map(c=>opt(c.id,c.name,selected)).join('')+'</select></label>'+
+'<label class="field">寄件地址<select data-address="'+h(row.id)+'">'+opt('','请选择寄件地址',row.address)+(boundAddress?[boundAddress]:[]).map(a=>opt(a,a,row.address)).join('')+'</select></label>'+
+'<label class="field full">报关资料<input data-customs="'+h(row.id)+'" value="'+h(row.customs)+'" placeholder="填写品名、数量和申报价值"></label></div>'+
+'<div class="dim"><button data-refresh="'+h(row.id)+'" type="button" class="link">刷新本单推荐</button>　'+(row.manual?'已手选，仅本单采用所选渠道。':'可按权限改选。本单的选择不会填到同批其他订单。')+'</div>'+errors+'</section>'}
+function drawBook(){const s=state(),resource=item(s.channels,'Y'),eligibleRows=rows.filter(r=>{const o=item(s.orders,r.id);return !r.p.locked&&o?.booking.status==='idle'});const needResolve=rows.filter(r=>['unknown','pending'].includes(item(s.orders,r.id)?.booking.status));const demo='<details id="demoControls" class="demo" '+(demoOpen?'open':'')+'><summary>演示控制 · 模拟渠道变更与回执</summary><div class="tools">'+
+(role==='factory'&&resource?'<button type="button" id="demoToggleY" data-resource="Y" class="btn mini">'+(resource.enabled?'停用渠道 Y':'恢复渠道 Y')+'</button>':'')+
+'<label>模拟本次提交的回执 <select id="demoOutcome">'+opt('success','成功',simOutcome)+opt('pending','办理中',simOutcome)+opt('unknown','结果待核',simOutcome)+'</select></label>'+
+needResolve.map(r=>'<button class="btn mini" type="button" data-resolve="'+h(r.id)+'">模拟 '+h(r.id)+' 原请求成功回执</button>').join('')+'</div><div class="hint">此处模拟外部变化。全局已发出 '+s.requests.length+' 次模拟预约申请。</div></details>';
+const total=rows.length,notice=batchMessage?'<div id="batchResult" class="strip" role="status">'+h(batchMessage)+'</div>':'';
+const body=notice+'<div class="dim" style="margin:0 0 10px">共 '+total+' 单 · 请逐单确认渠道、寄件地址和报关资料。已有预约的订单仅查看结果。</div>'+rows.map(r=>detailRow(r,s)).join('')+demo;
+const oldScroll=$('#dialog .mbody')?.scrollTop||0;
+showModal(shell('预约三方面单',roleName(role)+'端 · 订单操作',body,'<span class="hint">两端共享已提交的预约记录。</span><button data-act="close" class="btn">'+(eligibleRows.length?'取消':'关闭')+'</button><button id="confirmBook" data-act="confirmBook" class="btn strong" '+(eligibleRows.length&&!ordering?'':'disabled')+'>'+(ordering?'提交中…':'确认预约'+(eligibleRows.length?'（'+eligibleRows.length+' 单）':''))+'</button>'),'wide');$('#dialog .mbody').scrollTop=oldScroll}
+function rememberBook(){if(modalType!=='booking')return;const de=$('#demoControls');if(de)demoOpen=de.open;const so=$('#demoOutcome');if(so)simOutcome=so.value;rows.forEach(r=>{const node=all('[data-oid]').find(el=>el.dataset.oid===r.id);if(!node)return;const a=node.querySelector('[data-address]'),c=node.querySelector('[data-customs]');if(a)r.address=a.value;if(c)r.customs=c.value})}
+function onChannelSelect(el){rememberBook();const r=rows.find(x=>x.id===el.dataset.channel);if(!r)return;r.channelId=el.value;r.manual=Boolean(el.value);r.address=r.p.candidates.find(x=>x.id===el.value)?.address||'';r.bad=false;r.msg='';drawBook();all('select[data-channel]').find(e=>e.dataset.channel===r.id)?.focus()}
+async function changeResource(id){if(channelBusy||ordering)return;rememberBook();const c=item(state().channels,id);if(!c)return;channelBusy=true;try{const res=await FB.setChannel(id,!c.enabled,role);if(modalType==='booking'){batchMessage=res.message+' 当前弹窗保留原预选，提交前会再次核对。';drawBook()}else{writeScreen();announce(res.message)}}finally{channelBusy=false}}
+function refreshOne(id){rememberBook();const i=rows.findIndex(x=>x.id===id);if(i<0)return;rows[i]=wrapRow(id);rows[i].msg='已刷新本单推荐，请核对后再确认。';drawBook()}
+async function confirmBatch(){if(ordering||channelBusy)return;rememberBook();const active=rows.filter(r=>!r.p.locked&&!r.done);if(!active.length)return;ordering=true;const btn=$('#confirmBook');if(btn){btn.disabled=true;btn.textContent='提交中…'}let count=0,failed=0;
+try{for(const r of active){const before=state(),ord=item(before.orders,r.id),already=ord.booking.status!=='idle';
+if(already){r.p=FB.preview(r.id,role);r.done=true;r.bad=true;r.msg='另一端已提交，本单仅查看原预约，本次未再申请。';failed++;continue}
+const res=await FB.book({orderId:r.id,role,channelId:r.channelId,address:r.address,customs:r.customs,stamp:r.p.stamp,manual:r.manual,outcome:simOutcome});
+r.msg=res.message;r.bad=!res.ok;if(res.ok){count++;r.p=FB.preview(r.id,role);r.done=true}else{failed++;const latest=FB.preview(r.id,role);if(latest.locked){r.p=latest;r.done=true}else if(latest.stamp!==r.p.stamp||(r.channelId&&!latest.candidates.some(c=>c.id===r.channelId))){const old=r.channelId;r.p=latest;r.channelId='';r.address='';r.manual=false;r.msg+=(old?' 上一次所选为 '+nameOf(state().channels,old)+'。':'')+' 已更新本单候选，请重新选择后确认。'}}
+}batchMessage='本次已发出 '+count+' 笔模拟预约申请，'+failed+' 笔未发出。各单回执如下。'}catch(e){batchMessage='提交过程出现异常，请先查看各单办理记录。'}finally{ordering=false;drawBook();const bd=$('#dialog .mbody');if(bd)bd.scrollTop=0}}
+async function resolveExisting(id){rememberBook();const r=await FB.resolve(id,'success',role),idx=rows.findIndex(x=>x.id===id);if(idx>=0){rows[idx]=wrapRow(id);rows[idx].msg=r.message;rows[idx].bad=!r.ok}batchMessage=r.message;drawBook()}
+function resetPrompt(){modalType='reset';showModal(shell('重置本地演示','演示工具','<p>清除本机样例规则、预约记录及模拟回执，恢复初始订单和渠道。不会影响 ERP 或其他真实业务。</p>','<span class="hint"></span><button class="btn" data-act="close">保留数据</button><button class="btn strong" id="confirmReset" data-act="resetConfirm">重置演示数据</button>'))}
+function setRole(v){if(v===role)return;role=v;tab=role==='merchant'?'rules':'orders';picked.clear();writeScreen()}
+function setTab(v){if(v===tab)return;tab=v;picked.clear();writeScreen()}
+document.addEventListener('click',async evt=>{const b=evt.target.closest('button');if(!b||b.disabled)return;if(b.dataset.role)return setRole(b.dataset.role);if(b.dataset.tab)return setTab(b.dataset.tab);if(b.dataset.openorder)return openBook([b.dataset.openorder]);if(b.dataset.resource)return changeResource(b.dataset.resource);if(b.dataset.refresh)return refreshOne(b.dataset.refresh);if(b.dataset.resolve)return resolveExisting(b.dataset.resolve);
+switch(b.dataset.act){case 'newRule':formOpen();break;case 'editRule':formOpen(b.dataset.rid);break;case 'toggleRule':await toggleRule(b.dataset.rid);break;case 'fillExample':fillExample();break;case 'saveRule':await saveForm();break;case 'close':closeModal();break;case 'openBatch':openBook(Array.from(picked));break;case 'confirmBook':await confirmBatch();break;case 'reset':resetPrompt();break;case 'resetConfirm':{const r=await FB.reset();if(r.ok){role='merchant';tab='rules';picked.clear();closeModal()}announce(r.message);break}}});
+document.addEventListener('change',evt=>{const el=evt.target;if(el.id==='selectAll'){picked=el.checked?new Set(state().orders.map(o=>o.id)):new Set();writeScreen();return}if(el.dataset.select){el.checked?picked.add(el.dataset.select):picked.delete(el.dataset.select);writeScreen();return}if(el.dataset.channel){onChannelSelect(el);return}if(el.id==='ruleShop'||el.id==='ruleFactory'){collectForm();ruleDraft.channelId='';drawForm();return}if(el.id==='demoOutcome')simOutcome=el.value;});
+$('#dialog').addEventListener('cancel',e=>{e.preventDefault();closeModal()});
+window.addEventListener('storage',e=>{if(!e.key||e.key==='fg-fbm-phase1-local-v1'){if(!modalType){writeScreen();return}if(modalType==='booking'&&!ordering){rememberBook();rows.forEach(r=>{const p=FB.preview(r.id,role);if(p.locked||r.p.locked){r.p=p;r.done=p.locked;r.msg='已同步本单的办理结果。';r.bad=false}});drawBook()}}});
+try{writeScreen()}catch(e){$('#screen').innerHTML='<div class="notice">无法读取本机演示数据。请用当前版 Chrome 或 Edge 打开，并允许此页使用本地存储。</div>'}
+</script>
+</body></html>
