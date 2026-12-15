@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>方果 ERP · 亚马逊 FBM 跨境直邮 · 一期 v1.4</title>
+<title>方果 ERP · 亚马逊 FBM 跨境直邮 · 一期 v1.8</title>
 <style>
 :root{color-scheme:light;--ink:#182b40;--muted:#586c7b;--line:#dbe3e6;--paper:#fff;--bg:#f4f7f7;--accent:#006e63;--accent2:#00594f;--soft:#e5f3ee;--amber:#8a5500;--danger:#9c352b;--nav:#162f40;--shadow:0 2px 9px #152e3610;font:14px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled,input:disabled,select:disabled{cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #33a897;outline-offset:2px}
@@ -36,11 +36,72 @@ dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(800p
 .sim-row input{width:16px;height:16px}.sim-row select{max-width:100%}.sim-row label{display:flex;align-items:center;gap:6px}
 .handoff-list .ops,.sent-list .ops{max-width:244px;flex-wrap:wrap}.foot{flex-wrap:wrap;gap:10px}.ops .link{white-space:nowrap}
 @media(max-width:620px){.handoff-list .ops,.sent-list .ops{max-width:none}.stage-line{gap:3px}.stage-line span{padding:4px}.foot{justify-content:flex-start}.formgrid select{min-width:0}.demo-options{font-size:12px}.sim-row{align-items:start}.sim-row select{width:100%}}
+/* Keep routine booking compact; show extra controls only for affected orders. */
+[hidden]{display:none!important}
+.mhead,.mactions{flex-shrink:0}
+.mbody{min-height:0}
+.mactions .booking-summary{max-height:min(22dvh,190px);overflow:auto}
+@media(max-height:480px){.mhead,.mactions{padding:8px 12px}.mactions .booking-summary{max-height:15dvh}}
+.sheet-input{margin:14px 0 8px}
+.sheet-input textarea{width:100%;resize:vertical;box-sizing:border-box;white-space:pre;overflow:auto;font:13px/1.8 Consolas,monospace;color:inherit;border:1px solid var(--line);border-radius:7px;padding:10px}
+.sheet-input textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sheet-row{display:grid;grid-template-columns:82px 1fr 1.6fr;align-items:center;justify-items:start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.warehouse-action{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0}
+.warehouse-action label{min-width:180px;flex:1}
+.source-summary{display:flex;gap:4px 13px;flex-wrap:wrap;font-size:12px;margin:2px 0}
+.source-groups summary{color:var(--accent);cursor:pointer;font-weight:600}
+.source-groups[open]{flex-basis:100%}
+.source-groups>div{display:flex;gap:0 12px;flex-wrap:wrap;max-height:11vh;overflow:auto;padding:2px}
+.panel:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.declaration{padding:12px 14px;background:#fff8ea;color:#754614;border-radius:8px;display:grid;gap:8px;overflow-wrap:anywhere}
+.declaration label.field{max-width:320px}
+.verify-goods{display:flex;align-items:center;gap:6px}
+[data-conflict]{display:block;white-space:normal}
+@media(max-width:640px){.sheet-row{grid-template-columns:80px 1fr}.sheet-row>div:last-child{grid-column:1/-1}.source-summary{gap:4px 8px}.source-groups summary{font-size:12px}.booking-summary{max-height:24dvh;overflow:auto}}
+.scope-proof{font-size:12px;color:var(--muted);margin:7px 0 10px}.scope-proof summary{width:fit-content;cursor:pointer;color:#375f66}.qty-line{display:flex;flex-wrap:wrap;gap:4px 16px;font-variant-numeric:tabular-nums;margin:4px 0;color:#344d5a}.carry,.file-check{color:#245e59;font-weight:600}.conflict-card{padding:13px 15px;background:#fff8ee;border:1px solid #edd0a2;color:#855015;border-radius:10px;font-size:13px;margin:12px 0;overflow-wrap:anywhere}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.comparison>div{min-width:0;display:grid;gap:3px;border:1px solid #f0dfbe;background:#fff;border-radius:8px;color:#344d5a;padding:10px 12px;font-size:12px}.comparison strong{font-size:14px}.conflict-card button{margin-top:9px}.address-summary+button{margin:4px 0;align-self:flex-start}.backcheck .file-check{margin-top:4px}.backcheck .scope-proof{overflow-wrap:anywhere}
+@media(max-width:640px){.comparison{grid-template-columns:1fr}.conflict-card{padding:10px}.qty-line{gap:4px 9px}.comparison>div{padding:8px}}
+.choice-diff{font-weight:600;color:var(--amber);white-space:normal}.strip#ruleSummary{overflow-wrap:anywhere}
+.batch-tabs{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.batch-tabs button{background:none;color:var(--muted);border:1px solid transparent;padding:6px 12px;font-size:13px;border-radius:7px}
+.batch-tabs [aria-pressed=true]{background:var(--soft);border-color:#c5e3da;font-weight:600;color:var(--accent2)}
+.batch-tabs .hint{margin-left:auto}.batch-box{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.batch-grid{display:grid;grid-template-columns:1.12fr .94fr 1.27fr 1.55fr 1.48fr 62px;gap:12px;align-items:center;padding:11px 14px;width:100%;text-align:left;overflow-wrap:anywhere}
+.batch-header{background:#f3f7f8;font-size:12px;font-weight:600;color:#50636d;padding-block:8px}
+.batch-item{border-top:1px solid var(--line);scroll-margin-top:10px}.batch-item>button{border:0;background:white;font-size:13px;line-height:1.5}
+.batch-item>button:hover,.batch-item>button[aria-expanded=true]{background:#f2f9f7}.batch-item>button:focus-visible{outline-offset:-3px}
+.batch-item .panel{border:0;border-top:1px dashed var(--line);border-radius:0;margin:0;padding:14px 17px;background:#fbfdfd}
+.batch-item small{display:block;color:var(--muted);font-size:12px}.batch-item b{color:var(--accent);font-weight:600;text-align:right}
+.batch-item .needs{color:var(--amber)}.batch-item .ready{color:var(--accent2)}.batch-item .locked{color:#465d72}
+.batch-item .needs:before,.batch-item .ready:before,.batch-item .locked:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 6px 2px 0}
+.batch-item em{font-style:normal;font-weight:600}.batch-item .batch-state{min-width:0}
+#batchEmpty{color:var(--muted);padding:15px;text-align:center}
+@media(max-width:760px){
+ .batch-header{display:none}.batch-tabs{gap:2px}.batch-tabs button{font-size:12px;padding:6px 8px}.batch-tabs .hint{width:100%;margin:6px 0 0}
+ .batch-item>button{grid-template-columns:1fr 1fr auto;gap:6px 9px;padding:11px 12px}
+ .batch-item .batch-state{grid-row:2;grid-column:2/4}.batch-item .batch-addr{grid-row:3;grid-column:1/-1;font-size:12px;color:var(--muted)}
+ .batch-addr:before{content:"寄件　"}.batch-item b{grid-row:1;grid-column:3}.batch-item .panel{padding:10px}.batch-box .batch-item:first-of-type{border:0}
+}
+
+/* Daily work: show the action, keep supporting evidence available. */
+.name-field{min-width:0}.enable-field{display:flex;align-items:center;gap:5px;align-self:end;min-height:36px}
+.result-main{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px 18px;background:#edf8f5;border:1px solid #cce6df;border-radius:10px;margin:15px 0 8px;font-size:13px;overflow-wrap:anywhere}
+.result-main span,.outcome-line span{color:#476361;font-size:13px}
+.result-main strong{display:block;font-size:19px;font-weight:650;color:#124e48;margin:4px 0 2px}
+.outcome-line{display:flex;align-items:baseline;gap:20px;padding:9px 3px;border-bottom:1px solid var(--line);font-size:13px}
+.outcome-line span{flex:none}.outcome-line b{font-weight:500;overflow-wrap:anywhere}
+.result-history{margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+.result-history summary{cursor:pointer;color:var(--accent);font-weight:600;width:fit-content}
+.result-history .formgrid{padding:12px 0 6px;gap:10px}
+.finished p:empty{display:none}
+button.booking-item{padding:0 3px;font-size:12px;line-height:1.6}
+.batch-item .batch-state small{line-height:1.45;margin-top:3px}
+@media(min-width:761px){.batch-grid{grid-template-columns:1.14fr .93fr 1.25fr 1.55fr 1.52fr 72px}}
+@media(max-width:620px){.result-main{grid-template-columns:1fr;gap:12px;padding:13px}.result-main strong{font-size:16px}.result-history .formgrid{grid-template-columns:1fr}.outcome-line{gap:12px}}
 </style>
 </head>
 <body>
 <header class="brandbar"><div class="brandin"><div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 10.5 16 6l9 4.5-9 5-9-5Zm0 0v10l9 5 9-5v-10M16 15.5v10M11.5 8.2l9.3 5.1" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><strong>方果 ERP</strong><small>物流工作台</small></div><div class="rolebar"><span class="rolehint">当前身份</span><div class="seg" aria-label="切换身份"><button id="role-m" data-role="merchant">商家端</button><button id="role-f" data-role="factory">工厂端</button></div></div></div></header>
-<div class="rail"><div class="railin"><nav class="tabs" id="tabs" aria-label="当前身份菜单"></nav><button class="right proto" type="button" data-act="fixtures" aria-label="v1.4 演示选项">v1.4 · 演示选项</button></div></div>
+<div class="rail"><div class="railin"><nav class="tabs" id="tabs" aria-label="当前身份菜单"></nav><button class="right proto" type="button" data-act="fixtures" aria-label="v1.8 演示选项">v1.8 · 演示选项</button></div></div>
 <main class="wrap"><div id="screen"></div><footer class="foot"><span class="footer-hint">亚马逊 FBM 跨境直邮 · 一期交互原型。规则和回执仅在本机模拟，不连接 ERP、承运商或亚马逊。</span><button class="link" data-act="reset">重置演示</button></footer></main>
 <dialog id="dialog" aria-labelledby="modalTitle"></dialog><div class="toast" role="status" id="toast" hidden></div>
 <noscript>请启用 JavaScript 以使用本地交互原型。</noscript>
@@ -71,6 +132,47 @@ window.FB = (() => {
     (o.booking.status==='idle'||o.originalEntry?.pushWithBooking===true);
   // Test fixtures stand for specific merchant planning lines, not fields inferred
   // from an Amazon shop, postal code, return address, or selected carrier.
+  // Demo snapshots only. A local pending status or a missing tracking number proves nothing about quantity.
+  function sampleScope(o,kind){
+    const row=(line,bought,sent,left,removed=0)=>({line,bought,sent,left,removed});
+    const two=[row('L1',1,0,1),row('L2',1,0,1)];
+    // Independent order detail keys remain known when the platform omits a line.
+    o.orderLines=['bothWaiting','partial','maskedPartial','refund','stale','wrongShop','missingLine'].includes(kind)?{L1:1,L2:1}:{L1:kind==='splitLine'?2:1};
+    const samples={
+      all:[row('L1',1,0,1)],bothWaiting:two,partial:[row('L1',1,1,0),two[1]],maskedPartial:[row('L1',1,1,0),two[1]],
+      splitLine:[row('L1',2,1,1)],refund:[row('L1',1,0,0,1),two[1]],none:[row('L1',1,0,0,1)],
+      unverified:[row('L1',1,0,null)],stale:two,wrongShop:two,missingLine:[two[1]]
+    };
+    return {id:o.id,merchantId:o.merchantId,shopId:kind==='wrongShop'?'unrelated':o.shopId,platformNo:o.platformNo||o.id,
+      current:kind!=='stale',version:'第 '+((o.scopeRev||0)+1)+' 次同步',at:now(),lines:samples[kind]||samples.all};
+  }
+  function scopeOf(o){
+    const doc=o.fulfillment;
+    const stop=(reason,lines=[])=>({stop:true,reason,lines});
+    if(!doc||!o.shopId||!o.merchantId||doc.merchantId!==o.merchantId||doc.id!==o.id||doc.platformNo!==(o.platformNo||o.id)||doc.shopId!==o.shopId)
+      return stop('无法确认资料属于本店这张订单。请商家核对店铺和原订单，核清前不预约。');
+    if(doc.current!==true||!doc.version||!doc.at)return stop('平台资料已过期。请商家更新本单发货记录，核清前不预约。');
+    const lines=doc.lines;
+    if(!Array.isArray(lines)||!lines.length||Object.keys(o.orderLines||{}).length!==lines.length||new Set(lines.map(x=>x?.line)).size!==lines.length||
+       lines.some(x=>!x?.line||o.orderLines[x.line]!==x.bought||![x.bought,x.sent,x.left,x.removed].every(n=>Number.isSafeInteger(n)&&n>=0)||!x.bought||x.bought!==x.sent+x.left+x.removed))
+      return stop('无法确认本单待发明细，请商家核对逐行数量。');
+    if(lines.some(x=>x.sent>0))return stop(o.itemsScope==='partial'?'商品 L1 已按原运单 W 发出。保留 W，剩余 L2 请沿原入口核对，不能重新办理整单。':
+      '平台提示部分已发，ERP 仍显示整单待发且无号。请商家核对原发货记录和剩余数量，不能按整单预约。',lines);
+    const keep=lines.filter(x=>x.left>0);
+    if(!keep.length)return stop('全部商品已取消或全退，没有待发商品。',lines);
+    return {stop:false,lines,goods:keep.map(x=>x.line+' × '+x.left).join('、'),version:doc.version};
+  }
+  // Only merchandise identity and remaining quantity invalidate the declaration.
+  function goodsKey(o){
+    const p=scopeOf(o);
+    return p.stop?'':JSON.stringify(p.lines.filter(l=>l.left>0).map(l=>[l.line,l.left,l.name||'']).sort(([a],[b])=>a.localeCompare(b)));
+  }
+  const needsReview=o=>!!(o.reviewGoods||o.itemsScope==='refund'||(o.goodsBasis&&goodsKey(o)&&o.goodsBasis!==goodsKey(o)));
+  const existingWaybill=o=>['external','importHistory','linkPending'].includes(o.itemsScope);
+  function pushVersion(o){
+    const b=o.booking;
+    return JSON.stringify([o.dispatch?.rev||0,o.shopId,o.factoryId,o.scopeRev||0,o.itemsScope||'all',o.retryAfter||'',b.status,b.taskId,b.requestId,b.role,b.channelId,b.number,b.lateImport?.number,b.disputed,b.previousConflict]);
+  }
   function plannedOrder(order,n,warehouseKey,choice='seller'){
     const id='AMZ-'+n,origin={cn:'CN',us:'US',unknown:''}[warehouseKey];
     const owner=warehouseKey==='unknown'?'factory':'merchant';
@@ -93,12 +195,12 @@ window.FB = (() => {
       ],rules:[],orders:[
         order(1001,'10001','纽约 · 曼哈顿'),order(1002,'90001','洛杉矶'),
         order(1003,'10001','纽约 · 曼哈顿',{origin:'US',service:'本地配送',legacy:{merchant:'L',factory:'L'}}),
-        order(1004,'10001','纽约 · 曼哈顿'),order(1005,'10001','纽约 · 曼哈顿',{origin:''}),
+        order(1004,'10001','纽约 · 曼哈顿',{itemsScope:'bothWaiting',customs:'棉质 T 恤 × 2；申报价值 USD 24'}),order(1005,'10001','纽约 · 曼哈顿',{origin:''}),
         order(1006,'94103','旧金山',{legacy:{merchant:'',factory:''}}),
         order(1007,'10001','纽约 · 曼哈顿',{shopId:'s2'}),
         plannedOrder(order,2001,'cn'),plannedOrder(order,2002,'us'),plannedOrder(order,2003,'unknown'),plannedOrder(order,2004,'cn',''),
         {...plannedOrder(order,2005,'cn'),legacy:{merchant:'X',factory:''},originalEntry:{merchantBeforePush:true,pushAllowed:true,pushWithBooking:true}}
-      ],events:[],requests:[]};
+      ].map(o=>{o.fulfillment=sampleScope(o,o.itemsScope||'all');o.goodsBasis=goodsKey(o);return o}),events:[],requests:[],senderOverrides:{}};
   }
   // Bring forward this browser's v1.0 demo history without treating a shop as a merchant.
   function read(){
@@ -106,7 +208,7 @@ window.FB = (() => {
     const s=JSON.parse(raw);s.demo??={trial:true};if(s.version>=3){
       // Earlier local v1.2 previews may lack only the independent original-entry control.
       if(!byId(s,'AMZ-2005'))s.orders.push(seed().orders.find(o=>o.id==='AMZ-2005'));
-      const d=byId(s,'AMZ-2004')?.dispatch;if(d&&!has(d,'sellerChoiceEditable'))d.sellerChoiceEditable=true;return s;
+      const d=byId(s,'AMZ-2004')?.dispatch;if(d&&!has(d,'sellerChoiceEditable'))d.sellerChoiceEditable=true;for(const o of s.orders)if(!o.goodsBasis&&o.fulfillment)o.goodsBasis=goodsKey(o);return s;
     }
     const initial=seed();if(!(s.version>=2)){s.merchants=initial.merchants;
     s.shops.forEach(shop=>shop.merchantId=merchantId);
@@ -161,12 +263,35 @@ window.FB = (() => {
   }
   // New recommendations and manual alternatives must respect the merchant's switch.
   // A legacy factory-only booking still uses its original resources and permissions.
+  const senderKey=(o,c)=>JSON.stringify([o.merchantId,o.factoryId,c.id]);
+  const localPoint=c=>'M-'+c.id+' · 义乌商家寄件点';
+  function senderFor(s,o,c){
+    if(c.factoryId!==o.factoryId||o.merchantId!==merchantId)return '';
+    const key=senderKey(o,c),values=s.senderOverrides||{};
+    if(has(values,key))return values[key];
+    if(c.factoryId==='f2'&&c.id==='BX')return '乙厂 M-X · 杭州商家寄件点';
+    if(c.factoryId!=='f1')return '';
+    const scenario=s.demo.merchantAddress||'initial';
+    if(scenario==='no'+c.id)return '';
+    return ({X:localPoint(c),Y:scenario==='newY'?'M-Y2 · 义乌商家新寄件点':localPoint(c),L:'M-L · 洛杉矶商家寄件点'})[c.id]||'';
+  }
+  function restoreSender(s,id,channelId,role){
+    const o=byId(s,id),c=own(s,channelId);
+    if(role!=='merchant'||!roleCanSee(o,role)||!c||s.demo.noSenderEdit||channelIssue(s,channelId,o)||o.booking.status!=='idle'||previewFrom(s,id,role).locked)
+      return fail('当前无权维护该单的寄件配置，或订单和渠道已变化。请返回原订单刷新。');
+    if(senderFor(s,o,c))return fail('该配置已有地址，请返回并刷新本单，不能覆盖他人的修改。');
+    if(!['X','Y'].includes(c.id)||c.factoryId!=='f1')return fail('没有可核实的本商家寄件资料。');
+    s.senderOverrides??={};s.senderOverrides[senderKey(o,c)]=localPoint(c);
+    if(s.demo.merchantAddress==='no'+c.id)s.demo.merchantAddress='initial';
+    event(s,role,'商家补齐 '+c.name+' 寄件地址，未发出预约。',{orderId:id,channelId,kind:'senderUpdated',actor:actorName(role)});
+    return ok('已保存商家寄件配置，尚未预约。请核对后确认。');
+  }
   function availableFor(s,o,role,checkMerchant){
     return s.channels.filter(c=>!channelIssue(s,c.id,o,checkMerchant)).map(c=>{
       if(role==='factory')return {...c,addressSource:'工厂可用地址'};
-      const setting=s.demo.merchantAddress||'initial';
-      const addresses={X:'M-X · 义乌商家寄件点',Y:setting==='newY'?'M-Y2 · 义乌商家新寄件点':'M-Y · 义乌商家寄件点',L:'M-L · 洛杉矶商家寄件点'};
-      const address=setting==='no'+c.id?'':addresses[c.id]||'';
+      const address=senderFor(s,o,c);
+
+
       return {...c,address,addresses:address?[address]:[],addressSource:'商家渠道配置',fixedAddress:true};
     });
   }
@@ -200,7 +325,66 @@ window.FB = (() => {
       platformMode:!!d?.platformMode,stockWarehouse:managed?'义乌库存仓':'',sellerChoice:['seller','platform','exclusive'].includes(o.choice)?o.choice:'unknown',sellerChoiceEditable:managed,mode:o.mode||"",leg:d?.buyerDelivery===true?"full":d?.buyerDelivery===false?"part":"unknown",
       canSetSellerChoice:managed&&isBeforeExternal(o),choiceSource:d?.choiceEvidence?.source||'',choiceActor:d?.choiceEvidence?.actor||'',choiceTime:d?.choiceEvidence?.time||'',
       pushActor:d?.pushActor||'',pushTime:d?.pushTime||'',owner,rev:d?.rev||0,
-      canChange:managed&&isBeforeExternal(o),canPush:!!canPush(o),merchantLegacyBeforePush:stage==='draft'&&!!legacyPrePush(o,'merchant')};
+      pushVersion:pushVersion(o),bookingLabel:o.booking.status==='idle'?(existingWaybill(o)?'已有外部面单信息':'未预约'):[labels[o.booking.status],o.booking.channelId,o.booking.number||o.booking.requestId||o.booking.taskId].filter(Boolean).join(' · '),note:d?.note||'',canChange:managed&&isBeforeExternal(o),canPush:!!canPush(o),merchantLegacyBeforePush:stage==='draft'&&!!legacyPrePush(o,'merchant')};
+  }
+  // Only fill missing facts on a unique selected order. No change to a handoff or an existing request.
+  const sheetHeader='店铺\t系统订单号\t实际仓\t配送方式\t物流选择\t服务范围';
+  function inspectSheet(s,ids,name,raw,role){
+    if(role!=='merchant'||!Array.isArray(ids)||!ids.length)return fail('请先选择待推厂的订单。');
+    name=clean(name);
+    if(!name||name.length>80||!clean(raw))return fail('请填写清单名称，粘贴含表头的明细。');
+    const lines=String(raw).replace(/\r\n?/g,'\n').split('\n');
+    if(lines.shift()?.trim()!==sheetHeader)return fail('首行列名或顺序不符，请复制示例表头。');
+    const parsed=lines.map((line,n)=>({n:n+2,cols:line.split('\t').map(clean)})).filter(x=>x.cols.some(Boolean));
+    if(!parsed.length)return fail('请在表头下方粘贴明细。');
+    const keyOf=cols=>JSON.stringify(cols.slice(0,2)),counts=new Map(),scope=new Set(ids);
+    for(const {cols} of parsed)counts.set(keyOf(cols),1+(counts.get(keyOf(cols))||0));
+    const result=parsed.map(({n,cols})=>{
+      const [store,id,wh,mode,choice,leg]=cols,base={n,id,store},skip=reason=>({...base,reason});
+      if(!store||!id||cols.length>6||!cols.slice(2).some(Boolean))return skip('缺店铺、系统订单号、补充内容或列数不符');
+      if(counts.get(keyOf(cols))>1)return skip('同票重复，整组跳过');
+      const matches=s.orders.filter(o=>scope.has(o.id)&&o.id===id&&o.merchantId===merchantId&&s.shops.some(x=>x.id===o.shopId&&x.merchantId===merchantId&&x.name===store));
+      if(matches.length!==1||s.shops.filter(x=>x.merchantId===merchantId&&x.name===store).length!==1)return skip('未选中或与店铺不能唯一对应');
+      const o=matches[0],d=o.dispatch;
+      if(o.booking.status!=='idle'||o.retryAfter||o.retryDraft||existingWaybill(o))return skip('已有办理或外部面单记录，请先核对原单');
+      if(!canPush(o)||o.factoryId!==factoryId)return skip('不在当前可交接范围');
+      const proof=scopeOf(o);
+      if(proof.stop)return skip(proof.reason);
+      const patch={},fields=[];
+      for(const [field,label,value,current,choices] of [
+        ['warehouse','发货仓',wh,d.warehouseKey==='unknown'?null:d.warehouseKey,{'义乌仓':'cn','美国仓':'us'}],
+        ['mode','配送方式',mode,o.mode||null,{FBM:'FBM',FBA:'FBA'}],
+        ['choice','自选权',choice,o.choice||null,{'卖家自选':'seller','平台指定':'platform','禁止另购':'exclusive'}],
+        ['leg','服务范围',leg,d.buyerDelivery??null,{'全程':true,'分段':false}]
+      ]){
+        if(!value)continue;
+        if(field==='mode'&&d.platformMode&&!current)return skip('平台配送方式需核实，请单独处理');
+        if(!has(choices,value))return skip(label+'无法识别');
+        if(field==='warehouse'&&dispatchOwner(d)==='factory')return skip('已委托工厂分仓，请单独核对');
+        if(current!=null&&current!==choices[value])return skip(label+'与本单冲突，请单独核对');
+        if(current==null){patch[field]=choices[value];fields.push(label+' · '+value)}
+      }
+      if(!fields.length)return skip('资料一致，无需重复登记');
+      if((patch.mode||o.mode)==='FBA'&&(patch.choice||o.choice)==='seller')return skip('配送方式与自选权矛盾');
+      return {...base,rev:d.rev,basis:pushVersion(o),patch,reason:fields.join('、'),ref:name+' · 第 '+n+' 行'};
+    });
+    return ok('已预览。',{rows:result,plan:result.filter(v=>v.patch)});
+  }
+  function applySheet(s,ids,name,raw,role,confirmed){
+    const check=inspectSheet(s,ids,name,raw,role);
+    if(!check.ok||!check.plan.length||JSON.stringify(check.plan)!==JSON.stringify(confirmed))return fail('选中单据、资料或清单已变化。请重新预览，本次未补录。');
+    for(const {id,patch,ref,reason} of check.plan){
+      const o=byId(s,id),d=o.dispatch,prior=handoffInfoFrom(o),time=now(),actor=actorName(role);
+      if(patch.warehouse){d.source=ref;d.actor=actor;d.time=time;d.owner='merchant';d.factoryDelegated=false;d.warehouseKey=patch.warehouse;o.origin=patch.warehouse==='cn'?'CN':'US'}
+      if(patch.mode)o.mode=patch.mode;
+      if(has(patch,'leg'))d.buyerDelivery=patch.leg;
+      if(patch.mode||has(patch,'leg'))d.factsSource=[d.factsSource,ref].filter(Boolean).join(' · ');
+      if(patch.choice){o.choice=patch.choice;d.choiceEvidence={source:ref,actor,time,value:o.choice}}
+      o.service=o.origin==='US'&&o.country==='US'?'本地配送':d.buyerDelivery===true?'全程直邮':d.buyerDelivery===false?'分段服务':'';
+      d.rev++;o.manualChannel='';
+      event(s,role,'关联清单 '+ref+' · '+reason,{kind:'sheet',actor,orderId:id,prior,snapshot:handoffInfoFrom(o)});
+    }
+    return ok('已补齐 '+check.plan.length+' 单，跳过 '+(check.rows.length-check.plan.length)+' 行。尚未推厂或预约。');
   }
   function pushHandoff(s,ids,role,versions,simulateFailure){
     if(role!=='merchant')return fail('请由商家在推厂时交接本单发货安排。');
@@ -208,7 +392,7 @@ window.FB = (() => {
     const list=[...new Set(ids)].map(id=>byId(s,id));
     for(const o of list){
       if(!o?.dispatch||!canPush(o)||o.merchantId!==merchantId||o.factoryId!==factoryId)return fail('选择中有订单已推厂或原条件不允许推送。未推送任何订单，请刷新后核对。');
-      if(versions&&(versions[o.id]!==o.dispatch.rev))return fail(o.id+' 的分仓资料已变更。未推送任何订单，请刷新交接清单后确认。');
+      if(!versions||versions[o.id]!==pushVersion(o))return fail(o.id+' 的分仓资料或办理状态已变化。未推送任何订单，请刷新交接清单后确认。');
     }
     const time=now(),actor=actorName(role);
     const successes=[],failed=[];
@@ -235,7 +419,13 @@ window.FB = (() => {
     if(selection==='merchantPending'&&role!=='merchant')return fail('甲厂不能代商家变更本票的分仓责任。');
     if(expectedRev!=null&&expectedRev!==d.rev)return fail('本单发货安排已经变化。请刷新后核对。');
     const owner=selection==='unknown'?'factory':selection==='merchantPending'?'merchant':role,noteText=clean(note).slice(0,100);
-    if(d.warehouseKey===key&&dispatchOwner(d)===owner&&reliableWarehouse(o)&&(!noteText||noteText===d.note))return ok('本单的发货安排未改变。');
+    if(d.warehouseKey===key&&dispatchOwner(d)===owner&&reliableWarehouse(o)){
+      if(!noteText||noteText===d.note)return ok('本单的发货安排未改变。');
+      const before=d.note||'';
+      d.note=noteText;
+      event(s,role,'更新分仓备注 · '+noteText+'。发货安排不变。',{kind:'dispatchNote',orderId:id,actor:actorName(role),before,note:noteText});
+      return ok('仅更新备注，原仓库、依据和预约仍有效。');
+    }
     const prior=handoffInfoFrom(o),actor=actorName(role),time=now();
     d.warehouseKey=key;d.owner=owner;d.factoryDelegated=owner==='factory';d.rev++;d.actor=actor;d.time=time;
     const action=key==='unknown'?(owner==='merchant'?'商家待补分仓':'已交甲厂决定发货仓'):(role==='merchant'?'商家分仓安排':'甲厂分仓安排');
@@ -293,7 +483,8 @@ window.FB = (() => {
     const checkMerchant=role==='merchant'||rules.length>0;
     const issue=id=>channelIssue(s,id,o,checkMerchant);
     const cs=preBlocked?[]:availableFor(s,o,role,checkMerchant);
-    const base={orderId:id,itemsRev:o.scopeRev||0,status:o.booking.status,locked:o.booking.status!=='idle'||!o.allowed||preBlocked,
+    const proof=scopeOf(o);
+    const base={proof,orderId:id,itemsRev:o.scopeRev||0,needsDeclaration:needsReview(o),goods:proof.goods||'',status:o.booking.status,locked:o.booking.status!=='idle'||!o.allowed||preBlocked,
       issues:Object.fromEntries(s.channels.map(c=>[c.id,issue(c.id)])),
       candidates:cs,channelId:'',address:'',ruleName:'',ruleId:'',scope:scopeWhy(o),source:'none',reason:'',stamp:'',
       sellerChoicePending:o.dispatch&&o.choice!=='seller'?(['platform','exclusive'].includes(o.choice)?'platform':'unknown'):''};
@@ -301,23 +492,27 @@ window.FB = (() => {
       const c=cs.find(candidate=>candidate.id===id);
       return {...base,source,channelId:id||'',address:c?.address||'',reason,ruleName:rule?.name||'',ruleId:rule?.id||'',
         recommended:rule?.channelId||id||'',stamp:JSON.stringify({...(o.scopeRev?{scopeRev:o.scopeRev}:{}),dispatchRev:o.dispatch?.rev||0,
-          fields:[o.id,o.shopId,o.factoryId,o.origin,o.country,o.zip,o.service,o.mode,o.choice,base.status,o.allowed,o.platform,
+          fields:[proof.lines.map(l=>[l.line,l.bought,l.sent,l.removed,l.left,l.name||'']).sort(([a],[b])=>a.localeCompare(b)),o.id,o.shopId,o.factoryId,o.origin,o.country,o.zip,o.service,o.mode,o.choice,base.status,o.allowed,o.platform,
           ...(o.scopeRev||o.retryAfter?[o.scopeRev||0,o.retryAfter||'']:[]),source,id||'',rule?.id||'',rule?.rev||0,c?.rev||0,o.dispatch?.stage||'',o.dispatch?.buyerDelivery??'',o.dispatch?.factsSource||'',o.dispatch?.source||'']})};
     };
     if(preBlocked)return finish('blocked','','本样单在此端当前没有原预约资格。交接前不执行新规则。');
-    if(base.status!=='idle'){const b=o.booking;return {...finish('existing',b.channelId,b.status==='queued'?'ERP 任务 '+b.taskId+' 已受理，尚未调用货代。请查看原任务。':'沿用原预约 '+b.requestId+'，不重复申请。'),address:b.address||'',ruleName:b.ruleName||'',ruleId:b.ruleId||''};}
+    if(base.status!=='idle'){const b=o.booking;return {...finish('existing',b.channelId,b.status==='queued'?'ERP 任务 '+b.taskId+' 已受理，尚未调用货代。请查看原任务。':b.fromImport?'沿用已核实的商家导入运单，不再预约。':b.role==='merchant'&&b.dispatchSnapshot?.stage==='draft'&&!prePush?'商家已在推厂前提交，沿用原预约 '+b.requestId+'。无需工厂再约。':'沿用原预约 '+b.requestId+'，不重复申请。'),address:b.address||'',ruleName:b.ruleName||'',ruleId:b.ruleId||''};}
     if(!o.allowed)return finish('blocked','','原预约入口当前不可办理。请核对订单资格。');
     if(['external','importHistory'].includes(o.itemsScope)||o.itemsScope==='linkPending'){
       const reason=o.itemsScope==='importHistory'?'已有本单有效的导入运单 W。已取消的历史记录不影响 W，请查看原单，勿重复购买。':o.itemsScope==='external'?'已有本单有效的外部运单 W。请沿原记录办理，不重复购买。':'发现可能属于本单的外部面单，归属待核。请商家先核对原记录，不要重复购买。';
       return {...finish('blocked','',reason),locked:true,candidates:[]};
     }
-    if(o.itemsScope==='maskedPartial'||o.itemsScope==='partial'||o.itemsScope==='none'||o.itemsScope==='unverified'){
-      const reason=o.itemsScope==='maskedPartial'?'平台提示部分已发，ERP 仍显示整单待发且无号。请商家核对原发货记录和剩余数量，不能按整单预约。':o.itemsScope==='partial'?'商品 L1 已按原运单 W 发出。保留 W，剩余 L2 请沿原入口核对，不能重新办理整单。':
-        o.itemsScope==='none'?'全部商品已取消或全退，没有待发商品。':'无法确认本单待发明细，请先核对订单。';
-      return {...finish('blocked','',reason),locked:true,candidates:[]};
+    if(proof.stop){
+      return {...finish('blocked','',proof.reason),locked:true,candidates:[]};
+
+
     }
     if(o.mode==='FBA'||o.choice==='exclusive'){
       return {...finish('blocked','',o.mode==='FBA'?'本单由亚马逊配送。请按平台安排履约，不再另购服务。':'平台明确禁止另购面单。请按平台安排办理。'),locked:true,candidates:[],restricted:true};
+    }
+    if(o.dispatch?.warehouseKey==='unknown'){
+      const owner=dispatchOwner(o.dispatch),next=owner==='factory'?'由甲厂安排发货仓。':'请由商家在本单补仓，工厂不代填。';
+      return {...finish('none','','待分仓。'+next+' 定仓后再预约。'),candidates:[],pendingWarehouse:next};
     }
     if(o.manualChannel){const c=cs.find(x=>x.id===o.manualChannel);
       return c?finish('manual',c.id,'沿用订单上已确认的人工选择。'):{...finish('blocked','','原人工选择的'+issue(o.manualChannel)+'，请明确重选。'),recommended:o.manualChannel};}
@@ -337,19 +532,22 @@ window.FB = (() => {
       const msg=['platform','exclusive'].includes(o.choice)?'本票由平台指定物流，请按平台安排办理。':'本票自选物流资格待商家核对，请由商家补充具体订单的履约资料。';
       return finish('none','',msg+' 原入口无推荐；手选渠道不能确认本票资格。');
     }
-    if(!c&&!prePush&&o.dispatch?.warehouseKey==='unknown'){
-      const owner=dispatchOwner(o.dispatch),next=owner==='factory'?'由甲厂在订单工作台点「安排发货仓」。':'请由商家在本单补仓，工厂不代填。';
-      return {...finish('none','','待分仓。'+next+' 本次不套用直邮规则；原入口也无推荐。'),pendingWarehouse:next};
-    }
+
+
+
+
     return c?finish('legacy',c.id,why+'，沿用'+(role==='merchant'?'商家':'工厂')+'原预约推荐。'):
       finish('none','',why+'；原入口也没有可用推荐，请手选。');
   }
   function save(s,input,role){
     if(role!=='merchant')return fail('只有有权维护本店规则的商家员工可以修改。');
     const id=input.id, old=s.rules.find(r=>r.id===id);if(id&&!old)return fail('规则已不存在，请刷新。');
+    // Every edit changes the editor revision. Only matching changes invalidate a booking.
+    if(old&&(input.editRev??input.rev)!==(old.editRev??old.rev))
+      return {...fail('规则已被其他员工修改。本次未保存，请核对最新配置。'),current:{...old}};
     const r={id:old?.id||'R'+(s.seq+1),name:clean(input.name),shopId:clean(input.shopId),factoryId:clean(input.factoryId),
       country:clean(input.country).toUpperCase(),zip:postal(input.zip),channelId:clean(input.channelId),
-      enabled:input.enabled??old?.enabled??true,rev:(old?.rev||0)+1};
+      enabled:input.enabled??old?.enabled??true,editRev:(old?.editRev??old?.rev??0)+1,rev:(old?.rev||0)+1};
     // A name-only edit must not invalidate an already reviewed booking.
     if(old&&['shopId','factoryId','country','zip','channelId','enabled'].every(k=>r[k]===old[k]))r.rev=old.rev;
     if(r.country==='CN'&&!(!r.enabled&&old?.country==='CN'))return fail('该规则仅适用于从中国境内发往境外的订单。请选择境外收货国家或地区；原有中国境内规则可以停用。');
@@ -368,12 +566,17 @@ window.FB = (() => {
     if(old)s.rules.splice(s.rules.indexOf(old),1,r);else{s.rules.push(r);s.seq++;}
     event(s,role,(r.enabled?'已启用':'已停用')+'商家规则「'+r.name+'」',{ruleId:r.id});return ok('规则已保存。',{id:r.id});
   }
+  function declaration(p,amount){
+    const v=clean(amount);
+    return /^(?:0|[1-9]\d{0,7})(?:\.\d{1,2})?$/.test(v)&&Number(v)>0?p.goods+' · 棉质 T 恤 · USD '+v:'';
+  }
   function readiness(p,input={}){
     const result=(kind,message,next='')=>({kind,message,next});
     if(p.locked)return result('locked',p.status==='idle'?p.reason:'已有预约，'+labels[p.status]+'。','查看原办理结果。');
+    if(p.pendingWarehouse)return result('needs','发货仓尚未确定。',p.pendingWarehouse);
     const id=clean(input.channelId), chosen=p.candidates.find(c=>c.id===id);
     if(!id){
-      if(p.pendingWarehouse)return result('needs','发货仓尚未确定。',p.pendingWarehouse+' 确需按原流程手选时，仍按原资格办理。');
+
       if(p.sellerChoicePending==='unknown'&&p.source==='none')return result('needs','本票自选物流资格待商家核对。','请由商家补充履约资料；手选渠道不能确认资格。');
       if(p.sellerChoicePending==='platform'&&p.source==='none')return result('needs','本票物流由平台指定。','请按平台安排办理，本期不推荐卖家自选渠道。');
       if(!p.candidates.length)return result('needs',(p.source==='blocked'?p.reason+' ':'')+'当前无可用渠道。','联系工厂确认渠道是否启用并已向本商家开放，恢复后刷新推荐。');
@@ -383,8 +586,10 @@ window.FB = (() => {
     if(!chosen)return result('needs',(p.issues?.[id]||'渠道 '+id+' 已不可用')+'。',p.candidates.length?'请重选可用渠道并核对寄件地址。':'当前无可用渠道，请联系工厂恢复后刷新推荐。');
     if(!input.manual&&id!==p.channelId)return result('needs','本单没有可直接采用的渠道推荐。','请明确手选一个有效渠道。');
     const address=clean(input.address),customs=clean(input.customs),pool=chosen.addresses||[chosen.address];
-    if(chosen.fixedAddress&&!chosen.address)return result('needs','渠道 '+id+' 缺少可核实的商家寄件地址。','请商家核对该渠道的寄件配置，必要时联系工厂维护授权。');
+    if(chosen.fixedAddress&&!chosen.address)return result('needs','渠道 '+id+' 缺少可核实的商家寄件地址。','请商家核对本厂该渠道的寄件配置。');
     if(chosen.fixedAddress&&address!==chosen.address)return result('needs','商家渠道寄件地址已变化。','请核对本单最新寄件地址后再确认。');
+    if(p.needsDeclaration&&(!customs||customs!==declaration(p,input.amount)||input.checkedItems!==p.itemsRev))
+      return result('needs','待发明细已变化。','请核对 '+p.goods+' 的数量和申报金额。');
     if(!address||!customs){
       const missing=[!address?'寄件地址':'',!customs?'报关资料':''].filter(Boolean).join('和');
       return result('needs','缺少'+missing+'。','请补齐'+missing+'后再预约。');
@@ -396,7 +601,7 @@ window.FB = (() => {
   const readScope=stamp=>{try{return JSON.parse(stamp)?.scopeRev||0}catch{return -1}};
   function book(s,input,priorTask){
     const {orderId,role='factory',manual=false}=input,o=s.orders.find(x=>x.id===orderId);
-    if(!o||!['merchant','factory'].includes(role))return fail('本单不可操作。');
+    if(!roleCanSee(o,role))return fail('本单不可操作。');
     if(o.dispatch?.stage==='draft'&&!legacyPrePush(o,role))return priorTask?declined('商家原预约资格已变化。','请核对原入口状态。'):fail('本样单在此端当前没有原预约资格。未发出预约。');
     const old=priorTask?.dispatchSnapshot,d=o.dispatch;
     const taskBasis=old?.stage==='draft'&&d?.stage==='sent'&&d.rev===old.rev+1&&o.originalEntry?.merchantBeforePush?old:null;
@@ -406,6 +611,7 @@ window.FB = (() => {
       if(o.booking.requestId)return fail('已有预约 '+o.booking.requestId+'（'+labels[p.status]+'），本次未再申请。');
       return declined(p.reason,'查看原办理记录。');
     }
+    if(p.pendingWarehouse)return declined('本票待分仓，不能预约。',p.pendingWarehouse);
     const chosen=p.candidates.find(c=>c.id===input.channelId);
     const check=readiness(p,input);
     if(o.dispatch&&p.stamp!==input.stamp){
@@ -420,21 +626,22 @@ window.FB = (() => {
     const outcome=input.outcome||'success';
     if(!['queued','pending','unknown','rejected','created','success'].includes(outcome))return fail('不支持此演示回执。');
     const dispatchSnapshot=priorTask?.dispatchSnapshot||handoffInfoFrom(o),picked=manual?'manual':p.source;
+    delete o.retryDraft;
     if(outcome==='queued'){
       const taskId='TASK-'+String(++s.taskSeq).padStart(4,'0'),time=now();
       o.booking={addressSource:chosen.addressSource,status:'queued',requestId:'',number:'',taskId,time,actor:actorName(role),role,
         channelId:chosen.id,address,customs,source:picked,previewSource:p.source,
         ruleName:p.ruleName,ruleId:p.ruleId,recommended:p.recommended,reason:p.reason,dispatchSnapshot,
-        draft:{orderId,role,channelId:chosen.id,address,customs,stamp:input.stamp,manual}};
+        draft:{orderId,role,channelId:chosen.id,address,customs,stamp:input.stamp,manual,checkedItems:input.checkedItems,amount:input.amount}};
       event(s,role,'ERP 任务已受理，尚未调用货代。',{kind:'taskQueued',orderId,taskId,actor:actorName(role)});
       return ok('ERP 任务 '+taskId+' 已受理，尚未调用货代。',{status:'queued',taskId,requestId:'',number:''});
     }
     const count=s.requests.length+1, requestId='REQ-'+String(count).padStart(4,'0');
     const status=outcome==='rejected'?'unknown':outcome, number=status==='success'?'DEMO-'+chosen.id+'-'+String(count).padStart(4,'0'):'';
     const time=now();
-    o.booking={addressSource:chosen.addressSource,customerRef:o.platformNo||orderId,items:o.itemsScope==='refund'?'L2 × 1':'全部待发明细',status,number,channelId:chosen.id,address,customs,requestId,role,actor:role==='merchant'?'商家演示员工':'甲厂演示员工',time,source:picked,
+    o.booking={addressSource:chosen.addressSource,customerRef:o.platformNo||orderId,items:p.goods,scopeVersion:p.proof.version,status,number,channelId:chosen.id,address,customs,requestId,role,actor:role==='merchant'?'商家演示员工':'甲厂演示员工',time,source:picked,
       dispatchSnapshot,previewSource:p.source,ruleName:priorTask?.ruleName??p.ruleName,ruleId:p.ruleId,ruleVersion:s.rules.find(r=>r.id===p.ruleId)?.rev||0,recommended:p.recommended,reason:priorTask?.reason??p.reason,relatedRequest:o.retryAfter||'',pendingReason:outcome==='rejected'?'货代返回拒绝，尚不能证明未建单。':outcome==='unknown'?'请求超时，未收到可确认的结果。':''};
-    s.requests.push({orderId,requestId,channelId:chosen.id,time,role,customerRef:o.booking.customerRef,items:o.booking.items,address,customs,relatedRequest:o.retryAfter||''});
+    s.requests.push({orderId,requestId,channelId:chosen.id,time,role,customerRef:o.booking.customerRef,items:o.booking.items,scopeVersion:p.proof.version,address,customs,relatedRequest:o.retryAfter||''});
     event(s,role,'预约'+chosen.id+' · '+(manual?'员工手选':p.source==='new'?'商家规则推荐':'沿原选择')+' · '+labels[status],
       {orderId,requestId,ruleId:p.ruleId,number});
     return ok('模拟预约'+(status==='success'?'成功':status==='created'?'已创建，待回号':status==='unknown'?'结果待核':'办理中')+'，请求 '+requestId+'。',{requestId,number,status});
@@ -458,6 +665,8 @@ window.FB = (() => {
     const res=recordDecline(s,input,book(s,input,stored),stored.taskId);
     if(!res.ok){
       if(!res.recorded){o.booking=stored;return res;}
+      // Only this operator's failed task can supply a draft. It never counts as a new confirmation.
+      o.retryDraft={...stored.draft,dispatchRev:stored.dispatchSnapshot?.rev||0,itemsRev:readScope(stored.draft.stamp),taskId:stored.taskId};
       res.taskId=stored.taskId;res.message='ERP 任务 '+stored.taskId+' 在调用货代前被拦。'+res.message;
       return res;
     }
@@ -466,6 +675,15 @@ window.FB = (() => {
     return res;
   }
   // Simulated return events. Every update is attached to one order and its original request.
+  const conflict=b=>!!(b?.lateImport||b?.disputed||b?.previousConflict);
+  function useRights(s,b,role){
+    const hold=conflict(b);
+    const ready=b?.status==='success'&&!!b.number&&!!b.requestId&&!hold;
+    const fileMatches=!!b?.file&&!!b.number&&!!b.requestId&&b.fileNumber===b.number&&b.fileRequest===b.requestId;
+    const permission=!!s.demo.printRoles?.[role];
+    return {hold,fileMatches,permission,print:ready&&permission&&fileMatches,
+      mark:ready&&b.platformStatus!=='accepted',fileReason:hold?'冲突待核，暂停打印和平台标发':!b.file?'待取得原面单':!fileMatches?'文件归属待核，暂停打印':permission?'可按原权限打印':'已有文件，本账号无打印权限'};
+  }
   function evidence(s,id,role,requestId,action){
     const o=byId(s,id),b=o?.booking;
     if(action==='loaded'&&roleCanSee(o,role)&&b?.status==='queued'&&requestId===b.taskId&&!b.loadedAt){
@@ -476,7 +694,56 @@ window.FB = (() => {
       return ok('已读取批次。可修改演示条件，再执行原任务。尚未向货代申请。');
     }
     if(!roleCanSee(o,role)||!requestId||b?.requestId!==requestId)return fail('回执与本单当前申请不符，未更新任何结果。');
+    if(action==='importAfterSend'&&role==='merchant'&&b.role==='factory'&&['pending','unknown','success'].includes(b.status)&&!conflict(b)&&!b.noOrderProof&&!b.lateImport&&!b.verifiedImport){
+      b.lateImport={id:'IMPORT-'+requestId,fileRequest:'IMPORT-'+requestId,number:'DEMO-IMPORT-W',file:'DEMO-IMPORT-FILE-W',fileNumber:'DEMO-IMPORT-W',source:'商家导入',actor:actorName(role),time:now(),requestId};
+      event(s,role,'商家导入另一个运单 DEMO-IMPORT-W，保留原申请并核对两份结果。',{kind:'importConflict',actor:actorName(role),orderId:id,requestId});
+      return ok('导入运单与原申请待核对。不会覆盖原记录或再次申请。');
+    }
     const ref='DEMO-REPLY-'+requestId;
+    const rights=useRights(s,b,role);
+    // A proof and confirmation are separate events. A missing response alone cannot unlock W.
+    if(b.lateImport&&!b.previousConflict&&!b.disputed&&!b.lateImport.proof){
+      if(action==='notSettled'){
+        b.lateImport.unclear=true;
+        event(s,role,'两份记录尚不能确定唯一有效运单，继续待核。',{kind:'inconclusive',orderId:id,requestId});
+        return ok('没有唯一有效运单的凭据。两端继续暂停预约、打印和标发。');
+      }
+      if(action==='verifyImport'&&((b.status==='success'&&b.number)||b.status==='unknown')){
+        b.lateImport.proof={id:'W-CHECK-'+requestId,at:now(),valid:b.lateImport.number,void:b.number||'',notCreated:!b.number,original:requestId,importId:b.lateImport.id};
+        event(s,role,'收到导入运单有效、原申请'+(b.number?'已作废':'确未建单')+'的凭据，待原申请方核实。',{kind:'checkImport',orderId:id,requestId});
+        return ok('收到模拟凭据，仍须原申请方核对。');
+      }
+    }
+    if(action==='confirmImport'){
+      const w=b.lateImport,p=w?.proof;
+      if(!p||role!==b.role||p.id!=='W-CHECK-'+requestId||p.original!==requestId||!w.id||w.id!==p.importId||!w.number||p.valid!==w.number||
+          b.previousConflict||b.disputed||!(p.notCreated?b.status==='unknown'&&!b.number:b.status==='success'&&!!b.number&&p.void===b.number))
+        return fail('请原申请方核对两条记录和最新凭据，不能恢复。');
+      const {lateImport,...original}=b;
+      o.booking={...w,fromImport:true,role:'merchant',status:'success',source:'import',requestId:w.id,
+        verifiedBy:actorName(role),verifiedAt:now(),original};
+      event(s,role,'核实 '+p.id+'，沿用有效导入运单 '+w.number+'。原申请仅供追溯。',{kind:'verifiedImport',orderId:id,requestId});
+      return ok('已核实导入运单有效。未自动预约、打印或标发。');
+    }
+    if(action==='verifyOriginal'&&b.lateImport&&b.number&&b.status==='success'&&!b.previousConflict&&!b.disputed&&!b.lateImport.proof){
+      b.lateImport.proof={id:'CHECK-'+requestId,at:now(),valid:b.number,void:b.lateImport.number};
+      event(s,role,'收到核实凭据，原申请有效、导入运单已作废。待原申请方核对。',{kind:'checkImport',requestId,orderId:id});
+      return ok('已收到模拟凭据。待原申请方核对，仍暂停打印和标发。');
+    }
+    if(action==='confirmOriginal'){
+      const proof=b.lateImport?.proof;
+      if(b.role!==role||b.status!=='success'||!b.number||!proof||proof.original||proof.valid!==b.number||proof.void!==b.lateImport.number||
+         proof.id!=='CHECK-'+requestId||b.previousConflict||b.disputed)return fail('请由原申请方核实两笔结果，当前不能恢复。');
+      b.verifiedImport={...b.lateImport,verifiedBy:actorName(role),verifiedAt:now()};delete b.lateImport;
+      event(s,role,'核实 '+proof.id+'，沿用原申请 '+b.number+'，保留已作废导入记录。未发起任何物流操作。',{kind:'verifiedImport',requestId,orderId:id});
+      return ok('核对完成，仅保留原申请为有效结果。未自动打印、标发或重新预约。');
+    }
+    if(['platformFail','platformOk','print'].includes(action)&&rights.hold)return fail('两笔结果尚未核清，暂停打印和平台标发。');
+    if(action==='print'){
+      if(!rights.print)return fail('不可打印。'+rights.fileReason);
+      event(s,role,'模拟打印 '+b.number+' · '+b.file+'，不触发标发。',{kind:'mockPrint',number:b.number,file:b.file,orderId:id,requestId});
+      return ok('仅模拟打印 '+b.number+' 对应的文件，未发起平台标发。');
+    }
     if(b.status==='unknown'&&!b.noOrderProof&&['notFound','ambiguous'].includes(action)){
       b.checkNote=action==='notFound'?'按客户订单号暂未查到结果，不能据此确认未建单。':'同一客户订单号对应多次办理，回执无法对应本次申请。';
       event(s,role,b.checkNote,{kind:'inconclusive',requestId,orderId:id});
@@ -487,18 +754,18 @@ window.FB = (() => {
       event(s,role,'已补齐跟踪号，未触发平台发货回传。',{kind:'tracking',requestId,orderId:id});
       return ok('跟踪号已补齐。保留原运单，平台结果单独核对。');
     }
-    if(action==='noOrder'&&b.status==='unknown'&&!b.noOrderProof){
+    if(action==='noOrder'&&!b.lateImport&&b.status==='unknown'&&!b.noOrderProof){
       b.noOrderProof=ref;
       event(s,role,'模拟货代确认此申请未建单 · '+ref,{kind:'notCreated',requestId,orderId:id});
       return ok('收到可对应本次申请的未建单回执，请办理方核对后处理。');
     }
-    if(action==='release'&&b.status==='unknown'&&b.noOrderProof===ref&&!b.disputed&&!b.previousConflict&&b.role===role){
+    if(action==='release'&&b.status==='unknown'&&b.noOrderProof===ref&&!b.disputed&&!b.previousConflict&&!b.lateImport&&b.role===role){
       o.history??=[];o.history.push({...b,checkedBy:actorName(role),checkedAt:now()});
       o.retryAfter=requestId;o.booking={status:'idle'};
       event(s,role,'按回执 '+ref+' 确认未建单，结束本次核对。未自动重发。',{kind:'released',orderId:id,requestId,actor:actorName(role)});
       return ok('已核实原申请未建单。请核对最新资料，确需办理再点击预约。');
     }
-    if((action==='platformFail'||action==='platformOk')&&b.status==='success'&&b.number&&b.platformStatus!=='accepted'){
+    if((action==='platformFail'||action==='platformOk')&&rights.mark){
       const next=action==='platformFail'?'failed':'accepted';
       if(b.platformStatus===next)return ok('平台回执已经记录。');
       b.platformStatus=next;
@@ -506,8 +773,8 @@ window.FB = (() => {
       event(s,role,text,{kind:'platformReceipt',orderId:id,requestId,number:b.number});
       return ok(text);
     }
-    if(action==='file'&&b.status==='success'&&b.number&&!b.file){
-      b.file='DEMO-LABEL-'+requestId;
+    if(action==='file'&&b.status==='success'&&b.number&&!rights.fileMatches){
+      b.file='DEMO-LABEL-'+requestId;b.fileNumber=b.number;b.fileRequest=requestId;
       event(s,role,'模拟收到原面单文件 · '+b.number,{kind:'label',orderId:id,requestId});
       return ok('已收到同一运单的模拟文件。未再次申请，未向平台标发。');
     }
@@ -516,21 +783,38 @@ window.FB = (() => {
   function simulate(s,cfg){
     // Local fixtures only. Never submit or create a booking from this panel.
     const o=byId(s,cfg.sample),y=own(s,'Y');
-    if(!o||!y||!['all','partial','refund','none','unverified','external','linkPending','importHistory','maskedPartial'].includes(cfg.items)||!['initial','additional','remove','empty'].includes(cfg.address))return fail('请选择有效的演示样本。');
+    if(!o||!y||!['all','partial','refund','none','unverified','external','linkPending','importHistory','maskedPartial','bothWaiting','splitLine','wrongShop','stale','missingLine'].includes(cfg.items)||!['initial','additional','remove','empty'].includes(cfg.address))return fail('请选择有效的演示样本。');
+    if(['merchant','factory'].includes(cfg.printRole)){s.demo.printRoles??={};s.demo.printRoles[cfg.printRole]=!!cfg.printAllowed;}
     const merchantAddress=cfg.merchantAddress??s.demo.merchantAddress??'initial';
     if(!['initial','newY','noY','noX'].includes(merchantAddress))return fail('请选择有效的商家寄件地址样本。');
+    if(merchantAddress!==(s.demo.merchantAddress||'initial'))s.senderOverrides={};
+    if(cfg.noSenderEdit!=null)s.demo.noSenderEdit=!!cfg.noSenderEdit;
+    if(cfg.secondFactory&&!byId(s,'AMZ-2013')){
+      s.factories.push({id:'f2',name:'乙厂'});
+      s.channels.push({...own(s,'X'),id:'BX',factoryId:'f2',enabled:true,revokedMerchantIds:[],address:'杭州 · 乙厂地址'});
+      const extra={...seed().orders[0],id:'AMZ-2013',factoryId:'f2',legacy:{merchant:'BX',factory:''}};
+      extra.fulfillment=sampleScope(extra,'all');s.orders.push(extra);
+    }
     const evidenceOrder=byId(s,'AMZ-2004');
     if(evidenceOrder?.dispatch&&cfg.platformMode!=null&&!!evidenceOrder.dispatch.platformMode!==cfg.platformMode){
       if(!isBeforeExternal(evidenceOrder)||evidenceOrder.mode!=='FBM')return fail('2004 已发出或原履约方式有冲突，不能用模拟同步覆盖。');
       evidenceOrder.dispatch.platformMode=cfg.platformMode;evidenceOrder.dispatch.rev++;
     }
     if((o.itemsScope||'all')!==cfg.items&&!isBeforeExternal(o))return fail('该单已向货代申请，不能改写当时的发货明细。');
-    if(cfg.items!==(o.itemsScope||'all')){o.itemsScope=cfg.items;o.scopeRev=(o.scopeRev||0)+1}
+    if(cfg.items!==(o.itemsScope||'all')||(!o.fulfillment&&isBeforeExternal(o))){
+      // Invalid or missing records block booking. Do not lose the last verified line set.
+      const before=goodsKey(o);
+      o.goodsBasis ||= before;
+      o.itemsScope=cfg.items;o.scopeRev=(o.scopeRev||0)+1;o.fulfillment=sampleScope(o,cfg.items);
+      const next=goodsKey(o);
+      if(next&&!existingWaybill(o)&&(!o.goodsBasis||next!==o.goodsBasis))o.reviewGoods=true;
+    }
     if(cfg.sameNumber&&!byId(s,'AMZ-2012')){
       const extra=seed().orders.find(t=>t.id==='AMZ-2002');
       extra.id='AMZ-2012';extra.shopId='s2';extra.platformNo='AMZ-2001';
       extra.dispatch.source='商家分仓清单 ALLOC-12 · B 店第 2 行';
       extra.dispatch.factsSource='商家履约资料 PLAN-12 · B 店第 2 行';
+      extra.fulfillment=sampleScope(extra,'all');
       s.orders.push(extra);
     }
     const compare=byId(s,'AMZ-2004');
@@ -547,9 +831,13 @@ window.FB = (() => {
     s.demo={...s.demo,merchantAddress,trial:cfg.trial,sameChannel:cfg.sameChannel,address:cfg.address,sample:o.id};
     return ok('演示条件已更新。已发出的申请保留原记录。');
   }
-  return {state:read,labels,countries,readiness,preview:(id,role)=>previewFrom(read(),id,role),
+  return {state:read,labels,countries,useRights,conflict,readiness,preview:(id,role)=>previewFrom(read(),id,role),
     simulate:cfg=>mutate(s=>simulate(s,cfg)),
+    restoreSender:(id,channelId,role)=>mutate(s=>restoreSender(s,id,channelId,role)),
     evidence:(id,role,requestId,action)=>mutate(s=>evidence(s,id,role,requestId,action)),
+    sheetHeader,inspectSheet:(ids,name,raw,role)=>inspectSheet(read(),ids,name,raw,role),
+    applySheet:(ids,name,raw,role,confirmed)=>mutate(s=>applySheet(s,ids,name,raw,role,confirmed)),
+    declaration,
     handoffInfo:id=>{const o=byId(read(),id);return o?handoffInfoFrom(o):null;},
     visibleOrders:role=>read().orders.filter(o=>roleCanSee(o,role)),
     pushHandoff:(ids,role='merchant',versions,simulateFailure)=>mutate(s=>pushHandoff(s,ids,role,versions,simulateFailure)),
@@ -559,11 +847,11 @@ window.FB = (() => {
     channelIssue:(id,scope)=>channelIssue(read(),id,scope),
     lastAttempt:id=>read().events.find(e=>e.orderId===id&&e.kind==='blockedAttempt')||null,
     saveRule:(v,role='merchant')=>mutate(s=>save(s,v,role)),
-    toggleRule:(id,enabled,role='merchant')=>mutate(s=>{const r=s.rules.find(x=>x.id===id);return r?save(s,{...r,enabled},role):fail('规则不存在。');}),
-    setChannel:(id,enabled,role='factory')=>mutate(s=>{const c=own(s,id);if(!c||role!=='factory')return fail('只有本厂员工可以维护渠道。');
+    toggleRule:(id,enabled,role='merchant',version)=>mutate(s=>{const r=s.rules.find(x=>x.id===id);return r?save(s,{...r,enabled,editRev:version??r.editRev},role):fail('规则不存在。');}),
+    setChannel:(id,enabled,role='factory')=>mutate(s=>{const c=own(s,id);if(!c||c.factoryId!==factoryId||role!=='factory')return fail('只有本厂员工可以维护渠道。');
       if(c.enabled!==enabled){c.enabled=enabled;c.rev++;event(s,role,(enabled?'恢复':'停用')+'渠道 '+id);}return ok('渠道 '+id+' 已'+(enabled?'恢复':'停用')+'。');}),
     setShare:(id,available,role='factory')=>mutate(s=>{
-      const c=own(s,id);if(!c||role!=='factory')return fail('只有本厂员工可以维护渠道。');
+      const c=own(s,id);if(!c||c.factoryId!==factoryId||role!=='factory')return fail('只有本厂员工可以维护渠道。');
       if(c.revokedMerchantIds.includes(merchantId)===available){
         c.revokedMerchantIds=available?c.revokedMerchantIds.filter(x=>x!==merchantId):[...c.revokedMerchantIds,merchantId];
         c.rev++;event(s,role,(available?'恢复':'撤销')+'对商家甲开放渠道 '+id);
@@ -573,14 +861,23 @@ window.FB = (() => {
     resolve:(id,outcome,role='factory',expectedRequestId)=>mutate(s=>{const o=s.orders.find(x=>x.id===id),b=o?.booking;
       // A contradiction may arrive between a verified negative and a manual retry.
       // Do not replace another attempt's number or let a queued duplicate leave.
+      if(roleCanSee(o,role)&&outcome==='success'&&b?.fromImport&&expectedRequestId===b.original?.requestId&&b.proof.notCreated){
+        if(!b.original.lateReceipt){
+          b.original.lateReceipt={time:now(),requestId:expectedRequestId,number:'DEMO-LATE-'+expectedRequestId.slice(4)};
+          b.previousConflict=expectedRequestId;b.conflictOwner=b.original.role;
+          event(s,role,'原申请成功回执与未建单凭据矛盾，重新暂停。',{kind:'disputed',orderId:id,requestId:expectedRequestId});
+          return {...fail('原申请回执冲突，请核对原记录。'),recorded:true};
+        }
+        return fail('已留存同一冲突回执。');
+      }
       if(roleCanSee(o,role)&&outcome==='success'&&expectedRequestId&&expectedRequestId!==b?.requestId){
         const previous=o.history?.find(h=>h.requestId===expectedRequestId&&h.noOrderProof);
         if(previous&&!previous.lateConflict){
-          previous.lateConflict=true;
+          previous.lateConflict=true;previous.lateReceipt={time:now(),requestId:expectedRequestId,number:'DEMO-LATE-'+expectedRequestId.slice(4)};
           if(['idle','queued'].includes(b?.status)){
             if(b.status==='queued')recordDecline(s,b.draft,declined('原申请回执冲突。','请先核对原申请。'),b.taskId);
             o.booking={...previous,status:'unknown',disputed:true};
-          }else if(b)b.previousConflict=expectedRequestId;
+          }else if(b){b.previousConflict=expectedRequestId;b.conflictOwner=previous.role;}
           event(s,role,'原申请收到与未建单证明冲突的成功回执，联系货代核对。',{kind:'disputed',orderId:id,requestId:expectedRequestId});
           return {...fail('原申请回执相互矛盾。未覆盖其他申请结果，请核对原记录。'),recorded:true};
         }
@@ -591,9 +888,9 @@ window.FB = (() => {
         if(!b.disputed)event(s,role,'未建单证明与新回执冲突，暂停处理',{kind:'disputed',orderId:id,requestId:b.requestId});
         b.disputed=true;return {...fail('回执与此前未建单结论冲突，请核对原申请，不自动覆盖。'),recorded:true};
       }
-      b.status='success';b.pendingReason='';b.number='DEMO-'+b.channelId+'-'+b.requestId.slice(4);
+      b.status='success';b.receivedAt=now();b.pendingReason='';if(b.lateImport?.proof?.notCreated){delete b.lateImport.proof;b.lateImport.unclear=true;}b.number=b.lateImport?'DEMO-V-'+b.requestId.slice(4):'DEMO-'+b.channelId+'-'+b.requestId.slice(4);
       event(s,role,'原请求收到成功回执，沿用原预约。',{orderId:id,requestId:b.requestId,number:b.number});
-      return ok('原请求已确认，未重新申请。',{number:b.number,requestId:b.requestId});}),
+      return ok(conflict(b)?'收到原申请回执，运单冲突仍待核。未重新申请。':'原请求已确认，未重新申请。',{number:b.number,requestId:b.requestId});}),
     reset:()=>mutate(s=>{Object.assign(s,seed());return ok('本地演示已重置。');})};
 })();
 
@@ -612,8 +909,9 @@ const countryNames={CN:'中国',US:'美国',GB:'英国',CA:'加拿大',DE:'德�
 const country=x=>countryNames[x]||x||'待核对';
 const badge=(str,style='')=>'<span class="pill '+style+'">'+h(str)+'</span>';
 const statusPill=st=>badge(statuses()[st]||st,({queued:'info',success:'good',created:'info',pending:'info',unknown:'warn'})[st]||'');
-function orderPill(o){return o.booking.status==='idle'&&['external','importHistory'].includes(o.itemsScope)?badge('已有外部运单','info'):o.booking.status==='idle'&&o.itemsScope==='linkPending'?badge('归属待核','warn'):o.booking.status==='idle'&&o.itemsScope==='maskedPartial'?badge('部分已发待核','warn'):statusPill(o.booking.status)}
-const sourceNames={new:'商家直邮规则',legacy:'原入口推荐',manual:'人工选择',none:'待选渠道',existing:'已有预约记录',blocked:'需重新选择'};
+const conflictOwner=b=>b.conflictOwner||b.role;
+function orderPill(o){if(FB.conflict(o.booking))return '<span data-conflict="'+h(o.id)+'">'+badge(o.booking.lateImport?'运单冲突 · 待核':'回执冲突 · 待核','warn')+'<span class="sub">由'+roleName(conflictOwner(o.booking))+'端核对原申请</span></span>';if(o.booking.fromImport)return badge('已核实导入运单','info');if(o.booking.status==='idle'&&o.dispatch?.warehouseKey==='unknown'&&o.allowed&&o.mode!=='FBA'&&o.choice!=='exclusive'&&(!o.itemsScope||['all','refund','bothWaiting'].includes(o.itemsScope)))return badge('待分仓','warn');return o.booking.status==='idle'&&['external','importHistory'].includes(o.itemsScope)?badge('已有外部运单','info'):o.booking.status==='idle'&&o.itemsScope==='linkPending'?badge('归属待核','warn'):o.booking.status==='idle'&&['maskedPartial','splitLine','partial'].includes(o.itemsScope)?badge('部分已发待核','warn'):o.booking.status==='idle'&&(['stale','wrongShop','unverified','missingLine'].includes(o.itemsScope)||!o.fulfillment)?badge('待商家核对','warn'):statusPill(o.booking.status)}
+const sourceNames={import:'商家导入',new:'商家直邮规则',legacy:'原入口推荐',manual:'人工选择',none:'待选渠道',existing:'已有预约记录',blocked:'需重新选择'};
 const ico='<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h12M7 16h12" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="9" r="2" fill="#e8f3ed" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="2" fill="#e8f3ed" stroke="currentColor" stroke-width="1.5"/></svg>';
 const dynamic=()=>String(++focusVersion);
 function announce(msg){if(!msg)return; clearTimeout(toastTimer);$('#toast').textContent=msg;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,3800)}
@@ -635,25 +933,27 @@ function openFixtures(){
  '<label class="field">商品与既有面单<select id="fixtureItems">'+itemsOptions(id)+'</select></label></div>'+
  '<div class="sim-row">'+ck('sameChannel','2004 原推荐设为商家 X、工厂 Y',s.demo.sameChannel)+ck('platformMode','2004 已核实平台逐票卖家自配送',item(s.orders,'AMZ-2004')?.dispatch?.platformMode)+'</div>'+
  (role==='merchant'&&!item(s.orders,'AMZ-2012')?'<div class="sim-row">'+ck('sameNumber','增加 B 店同号样本（系统单 2012，美国仓）',false)+'</div>':'')+
+ (role==='merchant'?'<div class="sim-row">'+ck('noSenderEdit','当前商家员工无寄件配置权限',s.demo.noSenderEdit)+(!item(s.orders,'AMZ-2013')?ck('secondFactory','增加乙厂同名 X 渠道订单 2013',false):'')+'</div>':'')+
+ '<div class="sim-row">'+ck('printAllowed',roleName(role)+'端当前员工有原面单打印权限',s.demo.printRoles?.[role])+'</div>'+
  '<p id="fixtureError" role="alert" class="err"></p>';
  showModal(shell('演示选项','本地模拟 · 不改变真实订单',body,'<span class="hint">样本操作与企业实际设置分开</span><button class="btn" data-act="close">取消</button><button class="btn strong" id="applyFixtures" data-act="fixturesApply">应用演示条件</button>'))
 }
-function itemsOptions(id){const selected=item(state().orders,id)?.itemsScope||'all';return [['all','整单待发'],['partial','L1 已发 W，L2 待发'],['maskedPartial','平台部分已发，ERP 待发无号'],['refund','L1 全退，仅 L2 待发'],['none','全部取消或全退'],['unverified','待发明细待核对'],['external','已关联外部运单 W'],['importHistory','已取消的旧记录 + 有效导入 W'],['linkPending','外部面单归属待核']].map(v=>opt(v[0],v[1],selected)).join('')}
+function itemsOptions(id){const selected=item(state().orders,id)?.itemsScope||'all';return [['all','L1 一件待发'],['partial','L1 已发 W，L2 待发'],['maskedPartial','平台部分已发，ERP 待发无号'],['refund','L1 全退，仅 L2 待发'],['none','全部取消或全退'],['unverified','待发明细待核对'],['external','已关联外部运单 W'],['importHistory','已取消的旧记录 + 有效导入 W'],['linkPending','外部面单归属待核'],['bothWaiting','L1、L2 均未发，逐行已核'],['splitLine','L1 买 2 件，已发 1 件'],['stale','平台待发资料已过期'],['wrongShop','仅有另一店铺的同号资料'],['missingLine','平台缺少 L1 的待发记录']].map(v=>opt(v[0],v[1],selected)).join('')}
 async function saveFixtures(){
- const result=await FB.simulate({platformMode:$('#platformMode').checked,merchantAddress:$('#merchantAddressScenario').value,trial:$('#trialOn').checked,sameNumber:!!$('#sameNumber')?.checked,sameChannel:$('#sameChannel').checked,configured:$('#configuredY').checked,sample:$('#fixtureOrder').value,items:$('#fixtureItems').value,address:$('#addressScenario').value});
+ const result=await FB.simulate({printRole:role,printAllowed:$('#printAllowed').checked,secondFactory:!!$('#secondFactory')?.checked,noSenderEdit:$('#noSenderEdit')?.checked,platformMode:$('#platformMode').checked,merchantAddress:$('#merchantAddressScenario').value,trial:$('#trialOn').checked,sameNumber:!!$('#sameNumber')?.checked,sameChannel:$('#sameChannel').checked,configured:$('#configuredY').checked,sample:$('#fixtureOrder').value,items:$('#fixtureItems').value,address:$('#addressScenario').value});
  if(result.ok){closeModal();announce(result.message)}else if($('#fixtureError'))$('#fixtureError').textContent=result.message;
 }
 function platformRef(o,s){return o.platformNo||s.orders.some(other=>other.platformNo===o.id)?'<span class="sub">平台单号 '+h(o.platformNo||o.id)+'</span>':''}
-function itemSummary(o){return ({maskedPartial:'平台部分已发 · 本地无号',importHistory:'已导入 W · 另有已取消记录',external:'外部运单 W · 已关联',linkPending:'外部面单归属待核',partial:'L1 已发 W · L2 待处理',none:'无待发商品',refund:'L1 已退 · 仅 L2 × 1 待发',unverified:'商品范围待核对'})[o.itemsScope]||''}
+function itemSummary(o){return ({missingLine:'平台明细不完整',splitLine:'同一行部分已发',stale:'平台资料已过期',wrongShop:'店铺不符，待核对',maskedPartial:'平台部分已发 · 本地无号',importHistory:'已导入 W · 另有已取消记录',external:'外部运单 W · 已关联',linkPending:'外部面单归属待核',partial:'L1 已发 W · L2 待处理',none:'无待发商品',refund:'L1 已退 · 仅 L2 × 1 待发',unverified:'商品范围待核对'})[o.itemsScope]||''}
 function itemBadge(o){const v=itemSummary(o);return v?'<span class="sub">'+h(v)+'</span>':''}
 function writeScreen(){const s=state();document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===role)));const options=role==='merchant'?[['rules','直邮规则'],['handoff','待推厂'],['orders','订单列表']]:[['orders','订单工作台'],['channels','物流渠道']];$('#tabs').innerHTML=options.map(([k,v])=>'<button data-tab="'+k+'" class="'+(tab===k?'active':'')+'" '+(tab===k?'aria-current="page"':'')+'>'+v+'</button>').join('');$('#screen').innerHTML=activeDemo(s)+(tab==='rules'?ruleView(s):tab==='channels'?channelsView(s):tab==='handoff'?handoffView(s):ordersView(s))}
 function pageTitle(title,desc,section,action=''){return '<div class="phead"><div><div class="eyebrow">'+section+'</div><h1>'+title+'</h1><p>'+desc+'</p></div>'+action+'</div>'}
 function channelIssue(r){return FB.channelIssue(r.channelId,{shopId:r.shopId,factoryId:r.factoryId});}
-function ruleView(s){return pageTitle('亚马逊 FBM 直邮规则','给国内仓直发海外买家的订单指定全程渠道，工厂预约面单时可直接看到推荐。','商家设置 · 跨境物流','<button id="addRule" class="btn strong" data-act="newRule">＋ 新建规则</button>')+
-'<section class="card"><div class="sectionbar"><h2>我的直邮规则</h2><span class="num">'+s.rules.length+' 条</span><span class="right muted small">只在首次预约时推荐渠道</span></div>'+
+function ruleView(s){return pageTitle('亚马逊 FBM 直邮规则','商家选好全程渠道，工厂预约时自动带出。仅适用于国内仓直邮海外的订单。','商家设置 · 跨境物流','<button id="addRule" class="btn strong" data-act="newRule">＋ 新建规则</button>')+
+'<section class="card"><div class="sectionbar"><h2>我的直邮规则</h2><span class="num">'+s.rules.length+' 条</span><span class="right muted small">保存规则不会预约面单</span></div>'+
 (s.rules.length?'<div class="table-scroll"><table><thead><tr><th>规则名称</th><th>适用店铺 / 履约工厂</th><th>收货地</th><th>推荐全程渠道</th><th>规则状态</th><th>操作</th></tr></thead><tbody>'+
-s.rules.map(r=>{const issue=channelIssue(r);return '<tr data-rule-id="'+h(r.id)+'"><td><strong>'+h(r.name)+'</strong></td><td>'+h(nameOf(s.shops,r.shopId))+'<span class="sub">'+h(nameOf(s.factories,r.factoryId))+'</span></td><td>'+h(country(r.country))+'<span class="sub">'+(r.zip?'邮编 '+h(r.zip):'全部邮编')+'</span></td><td>'+h(nameOf(s.channels,r.channelId))+(issue?'<span class="sub">'+badge(issue,'warn')+'</span>':'')+'</td><td>'+badge(r.enabled?'已启用':'已停用',r.enabled?'good':'')+'</td><td><div class="rowactions"><button class="link" data-act="editRule" data-rid="'+h(r.id)+'">编辑</button><button class="link" data-act="toggleRule" data-rid="'+h(r.id)+'">'+(r.enabled?'停用':'启用')+'</button></div></td></tr>'}).join('')+
-'</tbody></table></div>':'<div class="empty"><span class="emptyicon">'+ico+'</span><h3>还没有直邮规则</h3><p>现在仍使用原有预约逻辑。可以先给一个店铺、一个邮编建规则，其他订单继续按原流程办理。</p><button class="btn" data-act="exampleRule">填入纽约直邮示例</button></div>')+'</section>'+
+s.rules.map(r=>{const issue=channelIssue(r);return '<tr data-rule-id="'+h(r.id)+'"><td><strong>'+h(r.name)+'</strong></td><td>'+h(nameOf(s.shops,r.shopId))+'<span class="sub">'+h(nameOf(s.factories,r.factoryId))+'</span></td><td>'+h(country(r.country))+'<span class="sub">'+(r.zip?'邮编 '+h(r.zip):'全部邮编')+'</span></td><td>'+h(nameOf(s.channels,r.channelId))+(issue?'<span class="sub">'+badge(issue,'warn')+'</span>':'')+'</td><td>'+badge(r.enabled?'已启用':'已停用',r.enabled?'good':'')+'</td><td><div class="rowactions"><button class="link" data-act="editRule" data-rid="'+h(r.id)+'">编辑</button><button class="link" data-act="toggleRule" data-edit-version="'+h(r.editRev??r.rev)+'" data-rid="'+h(r.id)+'">'+(r.enabled?'停用':'启用')+'</button></div></td></tr>'}).join('')+
+'</tbody></table></div>':'<div class="empty"><span class="emptyicon">'+ico+'</span><h3>还没有直邮规则</h3><p>先给一家店设置直邮渠道。未匹配的订单继续按原流程办理。</p><button class="btn" data-act="exampleRule">填入纽约直邮示例</button></div>')+'</section>'+
 nextStepCard()}
 function shortAttempt(s,o){const e=FB.lastAttempt(o.id);return e&&o.booking.status==='idle'?'<span class="sub" data-last-attempt="'+h(o.id)+'">'+h(e.actor)+' · '+qTime(e.time)+'<br>最近一次未发出 · '+h(e.reason)+'</span>':'';}
 function planInfo(id){return FB.handoffInfo(id)}
@@ -662,9 +962,14 @@ function routeClass(p){return p?.route==='cn'?'in':p?.route==='us'?'out':'wait'}
 function planText(p){const v=p?.facts;return (Array.isArray(v)?v.join(' · '):String(v||''))+(p?.platformMode?' · 配送方式已按本单平台资料核实':'')}
 function planCell(p){return '<strong class="route-label '+routeClass(p)+'">'+h(p?.warehouse||'仓库未定')+'</strong><span class="sub">'+h(p?.mode!=='FBA'&&p?.sellerChoiceEditable&&p.sellerChoice==='unknown'?'自选依据待商家核对':routeLabel(p))+'</span>'}
 function nextStepButton(){return '<button class="link open-next" type="button" data-tab="handoff">去待推厂订单 →</button>'}
-function nextStepCard(){return '<aside class="next-step"><div><strong>下一步 · 把发货安排交给工厂</strong><div class="small">同店同邮编也可以分仓。按已选订单的分仓清单推送，工厂直接使用。</div></div>'+nextStepButton()+'</aside>'}
+function nextStepCard(){return '<aside class="next-step"><div><strong>核对发货仓，再推给工厂</strong><div class="small">工厂直接沿用已确定的发货仓。还没定仓的订单，可以交给工厂分仓。</div></div>'+nextStepButton()+'</aside>'}
 function pendingOrders(){return FB.visibleOrders('merchant').filter(o=>planInfo(o.id)?.stage==='draft')}
 function prePushLegacy(id){const p=planInfo(id);return role==='merchant'&&p?.stage==='draft'&&p.merchantLegacyBeforePush}
+function carryNote(o){
+ const b=o.booking;
+ if(b.role!=='merchant'||b.dispatchSnapshot?.stage!=='draft'||!b.channelId)return '';
+ return '<span class="sub carry" data-carry="'+h(o.id)+'">'+h(b.number?'商家已办 · '+b.channelId:'商家原申请 · '+b.channelId+' · '+statuses()[b.status])+'<br>'+h(b.number||b.requestId||b.taskId)+'</span>';
+}
 function legacyBeforePushButton(o){return prePushLegacy(o.id)?'<button class="link" data-openorder="'+h(o.id)+'">'+(o.booking.status==='idle'?'原预约入口':'查看原预约')+'</button>':''}
 function bookingOrders(){return FB.visibleOrders(role).filter(o=>planInfo(o.id)?.stage==='sent').sort((a,b)=>Number(!!planInfo(b.id)?.managed)-Number(!!planInfo(a.id)?.managed))}
 function ownerCanEdit(p){return !!p?.managed&&!!p.canChange&&(p.stage==='draft'?role==='merchant':p.owner===role)}
@@ -673,28 +978,78 @@ function choiceButton(o,p){return role==='merchant'&&p.sellerChoiceEditable&&p.c
 function choiceHint(p){return p?.mode==='FBA'?'本票由亚马逊配送。请按平台安排处理。':p?.sellerChoiceEditable&&p.sellerChoice==='unknown'?'自选依据待商家核对。新规则暂不使用，原入口仍按原权限办理。':p?.sellerChoice==='exclusive'?'平台明确禁止另购，请按平台安排办理。':p?.sellerChoiceEditable&&p.sellerChoice==='platform'?'履约资料已标明由平台指定服务。新规则不参与，仍按原入口和原权限办理。':''}
 function handoffView(s){
  const os=pendingOrders(),eligible=os.filter(o=>planInfo(o.id)?.canPush),count=eligible.filter(o=>pushPicked.has(o.id)).length;
- const head=pageTitle('待推厂订单','按选中订单各自的分仓清单交接。仓库暂未确定也能推送，后续由该单约定的负责人补仓。','商家 · 订单交接');
+ const head=pageTitle('待推厂订单','资料已齐可直接推送。有外部清单时，选单后批量补缺。待分仓可先推厂，定仓后才能预约。','商家 · 订单交接');
  const columns='<thead><tr><th><input id="selectPushAll" type="checkbox" aria-label="全选待推厂订单" '+(count&&count===eligible.length?'checked':'')+' '+(!eligible.length?'disabled':'')+'></th><th>订单 / 店铺</th><th>收货地</th><th>清单中的发货安排</th><th>依据</th><th>操作</th></tr></thead>';
- const body=os.map(o=>{const p=planInfo(o.id);return '<tr data-handoff-id="'+h(o.id)+'"><td><input type="checkbox" data-push-select="'+h(o.id)+'" aria-label="选择推送 '+h(o.id)+'" '+(!p.canPush?'disabled':'')+' '+(pushPicked.has(o.id)?'checked':'')+'></td><td><strong class="mono">'+h(o.id)+'</strong>'+platformRef(o,s)+itemBadge(o)+'<span class="sub">'+h(nameOf(s.shops,o.shopId))+' · '+h(nameOf(s.factories,o.factoryId))+'</span></td><td>'+h(o.destination||country(o.country))+'<span class="sub mono">'+h(o.zip)+'</span></td><td data-plan-id="'+h(o.id)+'">'+planCell(p)+(o.pushIssue?'<span class="sub err">'+h(o.pushIssue)+'</span>':'')+'</td><td>'+h(p.source||'无分仓记录')+'<span class="sub">'+h(p.reason||planText(p))+'</span></td><td><div class="ops"><button type="button" class="link" data-push-one="'+h(o.id)+'" '+(!p.canPush?'disabled title="当前不符合原推厂条件"':'')+'>推送工厂</button>'+editPlanButton(o,p)+choiceButton(o,p)+legacyBeforePushButton(o)+'</div></td></tr>'}).join('');
+ const body=os.map(o=>{const p=planInfo(o.id);return '<tr data-handoff-id="'+h(o.id)+'"><td><input type="checkbox" data-push-select="'+h(o.id)+'" aria-label="选择推送 '+h(o.id)+'" '+(!p.canPush?'disabled':'')+' '+(pushPicked.has(o.id)?'checked':'')+'></td><td><strong class="mono">'+h(o.id)+'</strong>'+platformRef(o,s)+itemBadge(o)+carryNote(o)+'<span class="sub">'+h(nameOf(s.shops,o.shopId))+' · '+h(nameOf(s.factories,o.factoryId))+'</span></td><td>'+h(o.destination||country(o.country))+'<span class="sub mono">'+h(o.zip)+'</span></td><td data-plan-id="'+h(o.id)+'">'+planCell(p)+(o.pushIssue?'<span class="sub err">'+h(o.pushIssue)+'</span>':'')+'</td><td>'+h(p.source||'无分仓记录')+'<span class="sub">'+h(p.reason||planText(p))+'</span></td><td><div class="ops"><button type="button" class="link" data-push-one="'+h(o.id)+'" '+(!p.canPush?'disabled title="当前不符合原推厂条件"':'')+'>推送工厂</button>'+editPlanButton(o,p)+choiceButton(o,p)+legacyBeforePushButton(o)+'</div></td></tr>'}).join('');
  return head+(pushedMessage?'<section class="strip" role="status" id="pushResult">'+h(pushedMessage)+' <button class="link" data-act="viewSent">查看已推订单</button>　<button class="link" data-role="factory">切到工厂办理 →</button></section>':'')+
- '<section class="card"><div class="sectionbar"><h2>待推送给甲厂</h2><span class="num">'+os.length+' 单</span><span id="pushCount" class="small muted">已选 '+count+' 单</span><button id="openPush" data-act="pushBatch" class="btn strong right" '+(!count?'disabled':'')+'>推送选中订单</button></div>'+
+ '<section class="card"><div class="sectionbar"><h2>待推送给甲厂</h2><span class="num">'+os.length+' 单</span><span id="pushCount" class="small muted">已选 '+count+' 单</span><button id="openSheet" data-act="sheet" class="btn right" '+(!count?'disabled':'')+'>关联清单</button><button id="openPush" data-act="pushBatch" class="btn strong" '+(!count?'disabled':'')+'>推送选中订单</button></div>'+
  (os.length?'<div class="table-scroll"><table class="handoff-list compact-orders">'+columns+'<tbody>'+body+'</tbody></table></div>':'<div class="empty"><h3>没有待推厂的样例订单</h3><p>可切到工厂端办理刚推送的订单，也可在商家订单列表查看结果。</p><button class="btn" data-act="viewSent">查看已推订单</button></div>')+'</section>'+
  '<div class="explain"><article class="card"><h3>商家已分好仓</h3><p class="desc">推厂时沿用每张订单的清单。规则只在本票已确认卖家可自选第三方服务、从国内仓直送海外买家时生效。</p></article><article class="card"><h3>仓库由工厂决定</h3><p class="desc">明确交给甲厂的订单，由甲厂接单后分仓一次。商家仍负责的订单，留待商家补仓。</p></article></div>';
 }
+function actualChoice(b,s){
+ if((!b?.channelId&&!b?.fromImport)||b.status==='idle'||b.status==='queued'||FB.conflict(b))return '';
+ if(b.fromImport)return '<span class="sub">已核实 · 商家导入</span>';
+ const changed=b.source==='manual'&&b.recommended&&b.recommended!==b.channelId;
+ const label=id=>nameOf(s.channels,id).split(' · ')[0];
+ const action=changed?roleName(b.role)+'改选 '+label(b.channelId)+'（原推荐 '+label(b.recommended)+'）':
+    (b.source==='manual'?roleName(b.role)+'手选 ':b.source==='new'?'采用推荐 ':'原入口 ')+label(b.channelId);
+ return '<span class="sub '+(changed?'choice-diff':'')+'" data-result-choice>'+h(action)+'</span>';
+}
+function progressNote(b){
+ if(!b||FB.conflict(b))return '';
+ const who=roleName(b.role);
+ const next=({queued:'尚未向货代发出',pending:'等待原申请回执',unknown:'由'+who+'核对原申请',created:'等货代回号，无需重办'})[b.status];
+ return next?'<span class="sub" data-follow>'+h(next)+'</span>':'';
+}
 function ordersView(s){
  const os=bookingOrders(),n=os.filter(o=>picked.has(o.id)).length;
- const title=pageTitle(role==='factory'?'订单工作台':'已推厂订单',role==='factory'?'已收到的发货安排会直接用于预约。只在实际分仓或换仓时更新安排。':'查看工厂收到的发货安排、办理结果，以及未发出的原因。','订单管理 · 亚马逊',role==='merchant'?nextStepButton():'');
+ const title=pageTitle(role==='factory'?'订单工作台':'已推厂订单',role==='factory'?'勾选订单批量预约。已经分仓的订单不用再确认发货仓。':'查看每单采用的渠道和运单号。待核订单请按原申请处理。','订单管理 · 亚马逊',role==='merchant'?nextStepButton():'');
  const showRow=o=>{const p=planInfo(o.id),drafted=o.booking.status==='idle';
- return '<tr data-order-id="'+h(o.id)+'"><td><input type="checkbox" aria-label="选择订单 '+h(o.id)+'" data-select="'+h(o.id)+'" '+(picked.has(o.id)?'checked':'')+'></td><td><strong class="mono">'+h(o.id)+'</strong>'+platformRef(o,s)+itemBadge(o)+'<span class="sub">'+h(nameOf(s.shops,o.shopId))+' · '+h(nameOf(s.factories,o.factoryId))+'</span></td><td data-plan-id="'+h(o.id)+'">'+(p.managed?planCell(p)+'<span class="sub">'+h(p.source)+'</span>':h(country(o.origin))+'<span class="sub">'+h(o.mode||'履约方式待核实')+'</span>')+'</td><td>'+h(o.destination||country(o.country))+'<span class="sub mono">'+h(o.zip||'—')+'</span></td><td>'+orderPill(o)+(o.booking.status==='idle'&&FB.preview(o.id,role).locked?'<span class="sub">仅查看</span>':'')+shortAttempt(s,o)+(o.booking.number?'<span class="sub mono">'+h(o.booking.number)+'</span>':'')+'</td><td><div class="ops"><button class="link" data-openorder="'+h(o.id)+'">'+(drafted&&FB.preview(o.id,role).locked?'查看限制':drafted?(FB.lastAttempt(o.id)?'查看处理记录':'预约三方面单'):'查看办理结果')+'</button>'+editPlanButton(o,p)+choiceButton(o,p)+'</div></td></tr>'};
- return title+'<section class="card"><div class="sectionbar"><h2>'+ (role==='factory'?'已接单':'已推送')+'</h2><span class="num">'+os.length+' 单</span><span class="small muted" id="selectionCount">已选 '+n+' 单</span><button id="openBatch" data-act="openBatch" class="btn strong right" '+(!n?'disabled':'')+'>预约三方面单</button></div><div class="table-scroll"><table class="sent-list compact-orders"><thead><tr><th><input id="selectAll" type="checkbox" aria-label="全选订单" '+(os.length&&n===os.length?'checked':'')+'></th><th>订单 / 店铺</th><th>发货安排</th><th>目的地 / 邮编</th><th>预约状态</th><th>操作</th></tr></thead><tbody>'+os.map(showRow).join('')+'</tbody></table></div></section>'+
- '<div class="explain"><article class="card"><h3>同批可以有不同推荐</h3><p class="desc">每单独立读取分仓依据、收货范围和可用渠道。勾选多单时不会套用首单的发货仓或渠道。</p></article><article class="card"><h3>查看办理结果</h3><p class="desc">预约成功后查看原运单。只收到任务号或货代尚未回执时，先查原进度。</p></article></div>';
+ return '<tr data-order-id="'+h(o.id)+'"><td><input type="checkbox" aria-label="选择订单 '+h(o.id)+'" data-select="'+h(o.id)+'" '+(picked.has(o.id)?'checked':'')+'></td><td><strong class="mono">'+h(o.id)+'</strong>'+platformRef(o,s)+itemBadge(o)+'<span class="sub">'+h(nameOf(s.shops,o.shopId))+' · '+h(nameOf(s.factories,o.factoryId))+'</span></td><td data-plan-id="'+h(o.id)+'">'+(p.managed?planCell(p)+'<span class="sub">'+h(p.source)+'</span>':h(country(o.origin))+'<span class="sub">'+h(o.mode||'履约方式待核实')+'</span>')+'</td><td>'+h(o.destination||country(o.country))+'<span class="sub mono">'+h(o.zip||'—')+'</span></td><td>'+orderPill(o)+(o.booking.status==='idle'&&FB.preview(o.id,role).locked?'<span class="sub">仅查看</span>':'')+(o.booking.lateImport?'<span class="sub mono">导入 '+h(o.booking.lateImport.number)+'</span>':'')+actualChoice(o.booking,s)+progressNote(o.booking)+shortAttempt(s,o)+ (carryNote(o)||(o.booking.number?'<span class="sub mono">'+h(o.booking.number)+'</span>':''))+'</td><td><div class="ops"><button class="link" data-openorder="'+h(o.id)+'">'+(FB.conflict(o.booking)?'核对回执':drafted&&FB.preview(o.id,role).pendingWarehouse?'查看分仓':drafted&&FB.preview(o.id,role).locked?'查看限制':drafted?(FB.lastAttempt(o.id)?'查看处理记录':'预约三方面单'):carryNote(o)?'查看原预约':'查看办理结果')+'</button>'+editPlanButton(o,p)+choiceButton(o,p)+'</div></td></tr>'};
+ return title+'<section class="card"><div class="sectionbar"><h2>'+ (role==='factory'?'已接单':'已推送')+'</h2><span class="num">'+os.length+' 单</span><span class="small muted" id="selectionCount">已选 '+n+' 单</span><button id="openBatch" data-act="openBatch" class="btn strong right" '+(!n?'disabled':'')+'>预约三方面单</button></div><div class="table-scroll"><table class="sent-list compact-orders"><thead><tr><th><input id="selectAll" type="checkbox" aria-label="全选订单" '+(os.length&&n===os.length?'checked':'')+'></th><th>订单 / 店铺</th><th>发货安排</th><th>目的地 / 邮编</th><th>预约状态</th><th>操作</th></tr></thead><tbody>'+os.map(showRow).join('')+'</tbody></table></div></section>';
 }
 function isShared(c){return !(c.revokedMerchantIds||[]).includes('m1')&&(!c.allowedMerchantIds?.length||c.allowedMerchantIds.includes('m1'));}
-function channelsView(s){return pageTitle('物流渠道','工厂可以向商家开放已启用的资源。商家在规则中选择适用的亚马逊店铺。','工厂设置 · 跨境物流')+'<section class="card"><div class="sectionbar"><h2>工厂渠道</h2><span class="num">'+s.channels.length+' 条</span></div><div class="table-scroll"><table><thead><tr><th>渠道名称</th><th>履约工厂</th><th>开放给商家</th><th>寄件地址</th><th>渠道状态</th><th>操作</th></tr></thead><tbody>'+
-s.channels.map(c=>'<tr><td><strong>'+h(c.name)+'</strong></td><td>'+h(nameOf(s.factories,c.factoryId))+'</td><td>'+h(c.allowedMerchantIds?.length?c.allowedMerchantIds.map(x=>nameOf(s.merchants,x)).join('、'):'不限商家')+(!isShared(c)?'<span class="sub">'+badge('已撤销对商家甲的开放','warn')+'</span>':'')+'</td><td>'+h(c.address||'未维护')+'</td><td>'+badge(c.enabled?'已启用':'已停用',c.enabled?'good':'')+'</td><td><div class="rowactions"><button id="toggle-'+h(c.id)+'" class="link" data-resource="'+h(c.id)+'">'+(c.enabled?'停用':'启用')+'</button><button class="link" data-share="'+h(c.id)+'">'+(isShared(c)?'撤销对商家甲开放':'恢复对商家甲开放')+'</button></div></td></tr>').join('')+'</tbody></table></div></section>'}
-function showModal(body,style='',target){const d=$('#dialog');if(!d.open){returnFocus=target||document.activeElement;d.showModal()}d.className=style;d.innerHTML=body}
+function channelsView(s){const list=s.channels.filter(c=>c.factoryId==='f1');return pageTitle('物流渠道','工厂可以向商家开放已启用的资源。商家在规则中选择适用的亚马逊店铺。','工厂设置 · 跨境物流')+'<section class="card"><div class="sectionbar"><h2>工厂渠道</h2><span class="num">'+list.length+' 条</span></div><div class="table-scroll"><table><thead><tr><th>渠道名称</th><th>履约工厂</th><th>开放给商家</th><th>寄件地址</th><th>渠道状态</th><th>操作</th></tr></thead><tbody>'+
+list.map(c=>'<tr><td><strong>'+h(c.name)+'</strong></td><td>'+h(nameOf(s.factories,c.factoryId))+'</td><td>'+h(c.allowedMerchantIds?.length?c.allowedMerchantIds.map(x=>nameOf(s.merchants,x)).join('、'):'不限商家')+(!isShared(c)?'<span class="sub">'+badge('已撤销对商家甲的开放','warn')+'</span>':'')+'</td><td>'+h(c.address||'未维护')+'</td><td>'+badge(c.enabled?'已启用':'已停用',c.enabled?'good':'')+'</td><td><div class="rowactions"><button id="toggle-'+h(c.id)+'" class="link" data-resource="'+h(c.id)+'">'+(c.enabled?'停用':'启用')+'</button><button class="link" data-share="'+h(c.id)+'">'+(isShared(c)?'撤销对商家甲开放':'恢复对商家甲开放')+'</button></div></td></tr>').join('')+'</tbody></table></div></section>'}
+function showModal(body,style='',target){const d=$('#dialog');if(!d.open){$('#toast').hidden=true;returnFocus=target||document.activeElement;d.showModal()}d.className=style;d.innerHTML=body}
 function shell(title,eye,body,actions,style=''){return '<div class="modal"><div class="mhead"><div><small>'+eye+'</small><h2 id="modalTitle">'+title+'</h2></div><button type="button" id="closeModal" data-act="close" class="iconbtn" aria-label="关闭弹窗">×</button></div><div class="mbody">'+body+'</div><div class="mactions">'+actions+'</div></div>'}
-function closeModal(){if(ordering||busyRule||pushBusy||planBusy||choiceBusy)return;const d=$('#dialog');if(d.open)d.close();d.innerHTML='';modalType='';rows=[];ruleDraft=null;pushDraft=null;planDraft=null;choiceDraft=null;editRuleId='';writeScreen();if(returnFocus?.isConnected)returnFocus.focus();else if(tab==='rules')$('#addRule')?.focus();else document.querySelector('.tabs .active')?.focus();returnFocus=null}
+function closeModal(){if(sheetBusy||ordering||busyRule||pushBusy||planBusy||choiceBusy)return;if(modalType==='sender')return backFromSender();const d=$('#dialog');if(d.open)d.close();d.innerHTML='';modalType='';rows=[];ruleDraft=null;pushDraft=null;sheetDraft=null;planDraft=null;choiceDraft=null;editRuleId='';writeScreen();if(returnFocus?.isConnected)returnFocus.focus();else if(tab==='rules')$('#addRule')?.focus();else document.querySelector('.tabs .active')?.focus();returnFocus=null}
+let sheetDraft=null,sheetBusy=false;
+function openSheet(){
+  sheetDraft={ids:Array.from(pushPicked),plan:null};modalType='sheet';
+  const body='<p class="desc">仅对所选 '+sheetDraft.ids.length+' 单补缺。全票资料一致则跳过，冲突不覆盖。不会推厂、预约或改动已有分仓。</p>'+
+    '<label class="field">清单名称<input id="sheetName" maxlength="80" placeholder="例如 12 月 15 日履约清单"></label>'+
+    '<label class="field sheet-input">从表格粘贴（含表头）<textarea id="sheetText" rows="5" spellcheck="false" placeholder="'+h(FB.sheetHeader)+'"></textarea></label>'+
+    '<p class="hint">店铺和系统订单号必填。其余列可留空。行号从表头 1 开始。</p>'+
+    '<details class="demo"><summary>查看列名与允许值</summary><p class="mono">'+h(FB.sheetHeader)+'</p>实际仓可填义乌仓或美国仓。配送方式填 FBM / FBA，物流选择填卖家自选、平台指定或禁止另购，服务范围填全程或分段。</details>'+
+    '<div id="sheetResult" aria-live="polite"></div>';
+  showModal(shell('从清单补齐发货安排','待推厂订单',body,'<button class="link" data-act="sheetExample">填入演示清单</button><span class="hint"></span><button class="btn" data-act="close">取消</button><button id="sheetPreview" class="btn strong" data-act="sheetPreview">预览匹配结果</button><button hidden id="sheetApply" class="btn strong" data-act="sheetApply"></button>'),'wide');
+  $('#sheetName').focus();
+}
+function clearSheet(){
+  sheetDraft.plan=null;$('#sheetResult').innerHTML='';$('#sheetPreview').hidden=false;$('#sheetApply').hidden=true;
+}
+function sheetExample(){
+  clearSheet();$('#sheetName').value='履约清单 FBM-12';
+  $('#sheetText').value=[FB.sheetHeader,'美国 A 店\tAMZ-2001\t义乌仓\tFBM\t卖家自选\t全程','美国 A 店\tAMZ-2002\t义乌仓\tFBM\t卖家自选\t全程','美国 A 店\tAMZ-2003\t美国仓','美国 A 店\tAMZ-2004\t义乌仓\tFBM\t卖家自选\t全程'].join('\n');
+}
+async function checkSheet(apply){
+  if(!sheetDraft||sheetBusy)return;
+  const args=[sheetDraft.ids,$('#sheetName').value,$('#sheetText').value,role],box=$('#sheetResult');
+  if(!apply){
+    const r=FB.inspectSheet(...args);
+    if(!r.ok){clearSheet();box.textContent=r.message;return}
+    sheetDraft.plan=r.plan;const n=r.plan.length;
+    box.innerHTML='<div class="strip">可补 '+n+' 单 · 跳过 '+(r.rows.length-n)+' 行</div>'+r.rows.map(v=>'<div class="sheet-row">'+badge('第 '+v.n+' 行',v.patch?'good':'')+'<div>'+h(v.id)+'<span class="sub">'+h(v.store)+'</span></div><div>'+h(v.reason)+'</div></div>').join('');
+    $('#sheetPreview').hidden=!!n;$('#sheetApply').hidden=!n;$('#sheetApply').textContent='只补齐 '+n+' 单';
+    box.scrollIntoView({block:'nearest'});return;
+  }
+  if(!sheetDraft.plan?.length)return;
+  sheetBusy=true;$('#sheetApply').disabled=true;
+  try{const r=await FB.applySheet(...args,sheetDraft.plan);sheetBusy=false;
+    if(r.ok){closeModal();announce(r.message)}else{clearSheet();box.textContent=r.message}
+  }finally{sheetBusy=false;$('#sheetApply')?.removeAttribute('disabled')}
+}
 function openPush(ids){
  if(role!=='merchant')return;const allowed=new Set(pendingOrders().filter(o=>planInfo(o.id)?.canPush).map(o=>o.id));const entries=[...new Set(ids)].filter(id=>allowed.has(id)).map(id=>({id,plan:planInfo(id)}));
  if(!entries.length){closeModal();announce('没有可推送的订单，请重新选择。');return}
@@ -702,14 +1057,14 @@ function openPush(ids){
 }
 function drawPush(msg=''){
  const entries=pushDraft.entries,s=state();
- const listing=entries.map(({id,plan:p})=>{const o=item(s.orders,id);return '<div class="planrow" data-push-review="'+h(id)+'"><div><strong class="mono">'+h(id)+'</strong>'+'<span class="sub">'+h(nameOf(s.shops,o.shopId))+'</span>'+platformRef(o,s)+'<span class="sub">'+h(p.source)+'</span></div><div>'+planCell(p)+'</div><div class="small">'+h(planText(p))+'<span class="sub">'+h(p.factsSource)+(p.choiceSource&&p.choiceSource!==p.factsSource?' · 自选依据 '+h(p.choiceSource):'')+'</span>'+(p.canSetSellerChoice?'<button type="button" class="link" data-choice-evidence="'+h(id)+'">核对履约依据</button>':'')+'</div></div>'}).join('');
+ const listing=entries.map(({id,plan:p})=>{const o=item(s.orders,id),current=planInfo(id),changed=current?.pushVersion!==p.pushVersion;return '<div class="planrow" data-push-review="'+h(id)+'"><div><strong class="mono">'+h(id)+'</strong>'+'<span class="sub">'+h(nameOf(s.shops,o.shopId))+'</span>'+platformRef(o,s)+(changed?'<div class="notice" data-push-diff>'+h(p.bookingLabel!==current?.bookingLabel?p.bookingLabel+' → '+(current?.bookingLabel||'请核对原单'):'分仓、履约或商品资料有变化')+'，请重新核对</div>':carryNote(o))+'<span class="sub">'+h(p.source)+'</span></div><div>'+planCell(p)+'</div><div class="small">'+h(planText(p))+'<span class="sub">'+h(p.factsSource)+(p.choiceSource&&p.choiceSource!==p.factsSource?' · 自选依据 '+h(p.choiceSource):'')+'</span>'+(p.canSetSellerChoice?'<button type="button" class="link" data-choice-evidence="'+h(id)+'">核对履约依据</button>':'')+'</div></div>'}).join('');
  const counts=[['国内直邮',entries.filter(x=>x.plan.route==='cn').length],['美国仓本地配送',entries.filter(x=>x.plan.route==='us').length],['待工厂分仓',entries.filter(x=>x.plan.warehouseKey==='unknown'&&x.plan.owner==='factory').length],['待商家补仓',entries.filter(x=>x.plan.warehouseKey==='unknown'&&x.plan.owner==='merchant').length],['沿原入口核对',entries.filter(x=>!['cn','us'].includes(x.plan.route)&&x.plan.warehouseKey!=='unknown').length]].filter(x=>x[1]).map(x=>x[0]+' '+x[1]+' 单').join(' · ');
  const body='<p class="desc">按每单实际发货仓交接。扣库存仓不参与判断，推送不会预约。</p><div class="strip" id="pushBreakdown">'+h(counts)+'</div>'+listing+(entries.length>1?'<details class="demo"><summary>演示单笔推厂失败</summary><label class="sim-row">仅模拟一单失败<select id="pushFail">'+opt('','全部正常','')+entries.map(t=>opt(t.id,t.id,'')).join('')+'</select></label></details>':'')+(msg?'<div class="notice" role="alert">'+h(msg)+'</div>':'');
  const actions='<span class="hint">共 '+entries.length+' 单 · 甲厂</span><button class="btn" data-act="close">取消</button>'+(pushDraft.expired?'<button class="btn strong" data-act="reloadPush">重新核对清单</button>':'<button id="confirmPush" class="btn strong" data-act="confirmPush" '+(pushBusy?'disabled':'')+'>推送这 '+entries.length+' 单</button>');
  showModal(shell('交接给甲厂','商家端 · 推送工厂',body,actions),'wide');
 }
 async function confirmPush(){
- if(pushBusy||!pushDraft||pushDraft.expired)return;const entries=pushDraft.entries.slice(),ids=entries.map(e=>e.id),versions=Object.fromEntries(entries.map(e=>[e.id,e.plan.rev]));const failOrder=$('#pushFail')?.value;pushBusy=true;drawPush();
+ if(pushBusy||!pushDraft||pushDraft.expired)return;const entries=pushDraft.entries.slice(),ids=entries.map(e=>e.id),versions=Object.fromEntries(entries.map(e=>[e.id,e.plan.pushVersion]));const failOrder=$('#pushFail')?.value;pushBusy=true;drawPush();
  try{const res=await FB.pushHandoff(ids,role,versions,failOrder);pushBusy=false;if(!res.ok){pushDraft.expired=true;drawPush(res.message);return}pushPicked=new Set(res.failed||[]);lastPushed=res.ids;pushedMessage=res.message;closeModal();announce(res.message)}catch(e){pushBusy=false;drawPush('交接未能确认。请关闭后先核对订单状态。')}
 }
 function openPlan(id){
@@ -720,7 +1075,7 @@ function drawPlan(msg='',expired=false){
  const {id,p}=planDraft;const title=(p.warehouseKey==='unknown'?'安排发货仓':'更正发货安排'),key=p.arrangementKey||(p.warehouseKey==='unknown'&&p.owner==='merchant'?'merchantPending':p.warehouseKey);
  const opts=opt('cn','义乌仓 · 中国',key)+opt('us','美国仓 · 美国',key)+(role==='merchant'?opt('merchantPending','仓库未确定 · 商家待补仓',key):'')+opt('unknown',role==='merchant'?'仓库未确定 · 明确交甲厂分仓':'仓库未确定 · 仍由甲厂分仓',key);
  const body='<p class="dim"><strong class="mono">'+h(id)+'</strong>　当前 '+h(p.warehouse)+'</p><p class="small">'+h(p.source)+'<br>'+h(planText(p))+'</p>'+
- '<div class="formgrid"><label class="field full">本单实际发货仓<select id="planChoice">'+opts+'</select></label><label class="field full">分仓备注（现场定仓可留空）<input id="planNote" maxlength="100" placeholder="按外部清单登记时写清单和行号"></label></div>'+
+ '<div class="formgrid"><label class="field full">本单实际发货仓<select id="planChoice">'+opts+'</select></label><label class="field full">分仓备注（现场定仓可留空）<input id="planNote" value="'+h(p.note)+'" maxlength="100" placeholder="按外部清单登记时写清单和行号"></label></div>'+
  '<p class="dim">只更改这单的安排。仓库暂未确定时保留原负责人，明确托付后才由甲厂分仓。履约方式、自选物流资格及服务范围沿用原资料。</p>'+(msg?'<p role="alert" class="err">'+h(msg)+'</p>':'');
  const actions='<span class="hint">'+(p.stage==='draft'?'保存后仍待推厂':'工厂与商家共用本单的最新安排')+'</span><button class="btn" data-act="close">取消</button><button id="savePlan" class="btn strong" data-act="savePlan" '+(planBusy||expired?'disabled':'')+'>保存发货安排</button>';
  showModal(shell(title,roleName(role)+'端 · 发货安排',body,actions));
@@ -736,7 +1091,7 @@ function openChoice(id){
 function drawChoice(error='',expired=false){
  const {id,p,value,reference}=choiceDraft;
  const body='<p class="dim"><strong class="mono">'+h(id)+'</strong>　'+h(p.warehouse)+' · '+h(p.label)+'</p><p class="desc">照本单清单填写。只补缺的资料，不能确认的项保留待核对。保存不改仓，也不预约。</p>'+
- (p.platformMode?'<p class="notice">本票已按平台订单核实卖家自配送。仍需分别核对自选权与服务范围。</p>':'')+
+ (p.platformMode?'<p class="notice">卖家自配送 · 平台订单（MERCHANT）。仍需分别核对自选权与服务范围。</p>':'')+
  (p.choiceSource?'<p class="dim">上次登记　'+h(p.choiceSource)+(p.choiceActor?' · '+h(p.choiceActor):'')+'</p>':'')+
  '<div class="formgrid"><label class="field">配送方式<select id="choiceMode" '+(p.platformMode?'disabled':'')+'>'+opt('','待核对',choiceDraft.mode)+opt('FBM','FBM · 卖家自配送',choiceDraft.mode)+opt('FBA','FBA · 亚马逊配送',choiceDraft.mode)+'</select></label><label class="field">本票服务范围<select id="choiceLeg">'+opt('unknown','待核对',choiceDraft.leg)+opt('full','全程送到买家',choiceDraft.leg)+opt('part','只办理一段',choiceDraft.leg)+'</select></label><label class="field full">资料写明的物流选择方式<select id="choiceValue">'+opt('unknown','仍未确认',value)+opt('seller','卖家可自选物流',value)+opt('platform','平台已指定服务，另购限制待核对',value)+opt('exclusive','平台明确禁止另购服务',value)+'</select></label>'+
  '<label class="field full">履约资料及行号<input id="choiceEvidence" maxlength="100" placeholder="例如履约清单 FBM-12，第 7 行" value="'+h(reference)+'"><small class="hint">登记结论或更正原限制时，请填写能追溯到本单的依据。</small></label></div>'+
@@ -751,27 +1106,79 @@ async function saveChoiceEvidence(){
  try{const res=await FB.setSellerChoice(d.id,d.value,d.reference,role,d.p.rev,{mode:d.mode,leg:d.leg});choiceBusy=false;if(res.ok){finishChoice();announce(res.message)}else{const current=planInfo(d.id);const expired=!current?.canSetSellerChoice||current.rev!==d.p.rev;drawChoice(res.message+(expired?' 请关闭并重新核对。':''),expired)}}catch(e){choiceBusy=false;drawChoice('未能确认本次变更，请关闭后核对原记录。',true)}
 }
 function finishChoice(){const ids=choiceDraft?.back;if(ids){choiceDraft=null;openPush(ids)}else closeModal()}
-function formOpen(id=''){const s=state(),r=id?item(s.rules,id):null;modalType='rule';editRuleId=id;ruleDraft=r?{...r}:{name:'',shopId:s.shops[0]?.id||'',factoryId:s.factories[0]?.id||'',country:'US',zip:'',channelId:'',enabled:true};drawForm();$('#ruleName')?.focus()}
+let nameAutomatic=false;
+function formOpen(id=''){nameAutomatic=!id;const s=state(),r=id?item(s.rules,id):null;modalType='rule';editRuleId=id;ruleDraft=r?{...r}:{name:'',shopId:s.shops.length===1?s.shops[0].id:'',factoryId:s.factories.length===1?s.factories[0].id:'',country:'US',zip:'',channelId:'',enabled:true};drawForm();$(id?'#ruleName':'#ruleShop')?.focus()}
 function opt(v,l,c){return '<option value="'+h(v)+'" '+(String(v)===String(c)?'selected':'')+'>'+h(l)+'</option>'}
 function ruleCountryOptions(draft){const countries=(FB.countries||Object.entries(countryNames).map(([code,name])=>({code,name}))).filter(c=>c.code!=='CN');return (editRuleId&&draft.country==='CN'?'<option selected value="CN">中国 · 原有范围，请停用或改为境外目的地</option>':'')+countries.map(v=>opt(v.code,v.name,draft.country)).join('')}
-function formChannelOptions(){const s=state(),draft=ruleDraft;return s.channels.filter(c=>!FB.channelIssue(c.id,{shopId:draft.shopId,factoryId:draft.factoryId}))}
+function formChannelOptions(){const s=state(),draft=ruleDraft;if(!draft.factoryId||!draft.shopId)return [];return s.channels.filter(c=>!FB.channelIssue(c.id,{shopId:draft.shopId,factoryId:draft.factoryId}))}
+function ruleMeaning(){
+ const d=ruleDraft,s=state(),place=FB.countries?.find(c=>c.code===d.country)?.name||country(d.country);
+ const zip=d.zip.trim().toUpperCase(),zone=zip?place+'邮编 '+zip:place+'全部地区（精确邮编规则优先）';
+ if(!d.shopId||!d.factoryId)return '请选择店铺和履约工厂。当前收货范围为'+zone+'。';
+ const scope=nameOf(s.shops,d.shopId)+'由'+nameOf(s.factories,d.factoryId)+'履约，从国内直邮至'+zone;
+ const target=d.channelId?'推荐 '+nameOf(s.channels,d.channelId):'请选择全程渠道';
+ return scope+'，'+target+'。'+(!d.enabled?'当前停用，不参与推荐。':d.channelId&&channelIssue(d)?'该渠道当前不可用。':'');
+}
+function suggestRuleName(){
+ const d=ruleDraft,s=state();
+ if(!d.channelId||!d.shopId||!d.factoryId)return '';
+ const dest=FB.countries.find(c=>c.code===d.country)?.name||country(d.country);
+ return [nameOf(s.shops,d.shopId),nameOf(s.factories,d.factoryId),dest,d.zip.trim().toUpperCase()||'全部地区',nameOf(s.channels,d.channelId).split(' · ')[0]].join(' ').slice(0,60);
+}
+function syncSuggestedName(){
+ if(!editRuleId&&nameAutomatic){
+   ruleDraft.name=suggestRuleName();
+   $('#ruleName').value=ruleDraft.name;
+ }
+}
+function updateSummary(){const box=$('#ruleSummary');if(!box)return;collectForm();syncSuggestedName();box.textContent=ruleMeaning()}
 function drawForm(error=''){const s=state(),r=ruleDraft,channels=formChannelOptions();const channelChoice=r.channelId||'',issue=channelChoice?channelIssue(r):'';const fields='<div class="formgrid">'+
-'<label class="field full">规则名称<input id="ruleName" maxlength="60" placeholder="例如纽约直邮" value="'+h(r.name)+'"></label>'+
-'<label class="field">亚马逊店铺<select id="ruleShop">'+s.shops.map(x=>opt(x.id,x.name,r.shopId)).join('')+'</select></label>'+
-'<label class="field">履约工厂<select id="ruleFactory">'+s.factories.map(x=>opt(x.id,x.name,r.factoryId)).join('')+'</select></label>'+
+'<label class="field">亚马逊店铺<select id="ruleShop">'+opt('','请选择店铺',r.shopId)+s.shops.map(x=>opt(x.id,x.name,r.shopId)).join('')+'</select></label>'+
+'<label class="field">履约工厂<select id="ruleFactory">'+opt('','请选择履约工厂',r.factoryId)+s.factories.map(x=>opt(x.id,x.name,r.factoryId)).join('')+'</select></label>'+
 '<label class="field">境外收货国家 / 地区<select id="ruleCountry">'+ruleCountryOptions(r)+'</select></label>'+
-'<label class="field">收货邮编（可选）<input id="ruleZip" maxlength="24" placeholder="如 10001" value="'+h(r.zip)+'"><small class="hint">只填一个完整邮编，留空表示该国全部。保留前导零；10001 与 10001-1234 分开匹配，不支持前缀或区间。</small></label>'+
-'<label class="field full">推荐全程渠道<select id="ruleChannel">'+opt('','请选择已授权渠道',channelChoice)+(issue?'<option disabled selected value="'+h(channelChoice)+'">'+h(nameOf(s.channels,channelChoice))+'（'+h(issue)+'）</option>':'')+channels.map(x=>opt(x.id,x.name,channelChoice)).join('')+'</select><small class="hint">可选项来自这家工厂已启用、向本商家开放的全程渠道。</small>'+(issue?'<small class="notice" id="ruleChannelIssue">'+h(issue)+'。如需继续启用，请更换有效渠道或联系工厂恢复。也可取消启用并保留原目标。</small>':'')+'</label>'+
-'<label class="full"><input type="checkbox" id="ruleEnabled" '+(r.enabled?'checked':'')+'> 启用这条规则</label></div>';
-showModal(shell(editRuleId?'编辑直邮规则':'新建直邮规则','商家设置','<div class="strip">限定适用店铺和收货地，再选一个渠道。保存后不会改写旧规则或已经办理的运单。</div>'+fields+'<div id="ruleError" class="err" aria-live="polite">'+h(error)+'</div>',
-(editRuleId?'':'<button class="btn" id="fillExample" data-act="fillExample">填入纽约示例</button>')+'<span class="hint"></span><button class="btn" data-act="close">取消</button><button id="saveRule" data-act="saveRule" class="btn strong">保存规则</button>'))}
+'<label class="field">收货邮编（可选）<input id="ruleZip" maxlength="24" placeholder="如 10001" value="'+h(r.zip)+'"><small class="hint">留空覆盖全国。填写时完整匹配，10001 不含 10001-1234。</small></label>'+
+'<label class="field full">推荐全程渠道<select id="ruleChannel">'+opt('','请选择已授权渠道',channelChoice)+(issue?'<option disabled selected value="'+h(channelChoice)+'">'+h(nameOf(s.channels,channelChoice))+'（'+h(issue)+'）</option>':'')+channels.map(x=>opt(x.id,x.name,channelChoice)).join('')+'</select><small class="hint">'+(r.shopId&&r.factoryId?'只显示工厂已授权的可用渠道。':'请先选择店铺和履约工厂。')+'</small>'+(issue?'<small class="notice" id="ruleChannelIssue">'+h(issue)+'。如需继续启用，请更换有效渠道或联系工厂恢复。也可取消启用并保留原目标。</small>':'')+'</label>'+
+'<label class="field name-field">规则名称<input id="ruleName" maxlength="60" placeholder="'+(editRuleId?'请输入名称':'选好渠道后自动填写，可修改')+'" value="'+h(r.name)+'"></label>'+
+'<label class="enable-field"><input type="checkbox" id="ruleEnabled" '+(r.enabled?'checked':'')+'> 启用这条规则</label></div>';
+showModal(shell(editRuleId?'编辑直邮规则':'新建直邮规则','商家设置',fields+'<div id="ruleSummary" class="strip" role="status" style="margin-top:14px">'+h(ruleMeaning())+'</div>'+'<div id="ruleError" class="err" aria-live="polite">'+h(error)+'</div>',
+(editRuleId?'':'<button class="btn" id="fillExample" data-act="fillExample">填入纽约示例</button>')+'<span class="hint"></span><button class="btn" data-act="close">取消</button><button id="saveRule" data-act="saveRule" class="btn strong">保存规则</button>'));syncSuggestedName()}
 function collectForm(){if(!ruleDraft)return;Object.assign(ruleDraft,{name:$('#ruleName').value.trim(),shopId:$('#ruleShop').value,factoryId:$('#ruleFactory').value,country:$('#ruleCountry').value.trim().toUpperCase(),zip:$('#ruleZip').value.trim(),channelId:$('#ruleChannel').value,enabled:$('#ruleEnabled').checked})}
-function fillExample(){ruleDraft={...ruleDraft,name:'纽约直邮',shopId:'s1',factoryId:'f1',country:'US',zip:'10001',channelId:'Y',enabled:true};drawForm();$('#ruleName').focus()}
-async function saveForm(){if(busyRule)return;collectForm();busyRule=true;$('#saveRule').disabled=true;try{const r=await FB.saveRule({...ruleDraft,...(editRuleId?{id:editRuleId}:{})},role);busyRule=false;if(r.ok){closeModal();announce(r.message||'规则已保存')}else drawForm(r.message||'保存失败，请核对配置。')}catch(e){busyRule=false;drawForm('保存失败，请重新尝试。')}}
-async function toggleRule(id){const r=item(state().rules,id);if(!r)return;const res=await FB.toggleRule(id,!r.enabled,role);writeScreen();announce(res.message||'规则状态已更新')}
+function fillExample(){nameAutomatic=false;ruleDraft={...ruleDraft,name:'纽约直邮',shopId:'s1',factoryId:'f1',country:'US',zip:'10001',channelId:'Y',enabled:true};drawForm();$('#ruleName').focus()}
+async function saveForm(){if(busyRule)return;collectForm();syncSuggestedName();
+ const miss=[['shopId','ruleShop','请选择亚马逊店铺'],['factoryId','ruleFactory','请选择履约工厂'],['channelId','ruleChannel','请选择推荐全程渠道'],['name','ruleName','请填写规则名称']].find(([key])=>!ruleDraft[key]);
+ if(miss){$('#ruleError').textContent=miss[2];$('#'+miss[1]).focus();return}
+ busyRule=true;$('#saveRule').disabled=true;try{const r=await FB.saveRule({...ruleDraft,...(editRuleId?{id:editRuleId}:{})},role);busyRule=false;if(r.ok){closeModal();announce(r.message||'规则已保存')}else if(r.current)showRuleConflict(r);else drawForm(r.message||'保存失败，请核对配置。')}catch(e){busyRule=false;drawForm('保存失败，请重新尝试。')}}
+function showRuleConflict(result){
+  const s=state(),r=result.current;
+  drawForm(result.message);
+  $('#saveRule').disabled=true;
+  const summary=[r.name,r.enabled?'已启用':'已停用',nameOf(s.shops,r.shopId),nameOf(s.factories,r.factoryId),country(r.country),r.zip||'全部邮编',nameOf(s.channels,r.channelId)].join(' · ');
+  $('#ruleError').innerHTML='<div class="notice" role="alert">'+h(result.message)+'<p>最新设置　'+h(summary)+'</p>上方保留你的草稿。<button class="link" type="button" id="mergeName">载入最新设置，仅保留我填写的名称</button></div>';
+  $('#mergeName').onclick=()=>{collectForm();ruleDraft={...r,name:ruleDraft.name};drawForm();$('#ruleName').focus()};
+  $('#ruleError').scrollIntoView({block:'nearest'});
+}
+async function toggleRule(id,version){const r=item(state().rules,id);if(!r)return;const res=await FB.toggleRule(id,!r.enabled,role,version);writeScreen();announce(res.message||'规则状态已更新')}
 function validAddress(c,address){return c&&address&&(Array.isArray(c.addresses)?c.addresses:[c.address]).includes(address)?address:''}
-function wrapRow(id){const p=FB.preview(id,role),o=item(state().orders,id),b=o.booking,d=planInfo(id);return {id,p,dispatchRev:d.rev,reviewDispatch:false,channelId:p.channelId||'',address:validAddress(p.candidates?.find(x=>x.id===p.channelId),p.address),customs:(p.locked?b.customs:'')||o.customs||'',manual:false,msg:'',bad:false,done:false}}
-function openBook(ids){const allowed=new Set(bookingOrders().map(o=>o.id));const chosen=Array.from(new Set(ids)).filter(id=>allowed.has(id)||prePushLegacy(id));if(!chosen.length)return;modalType='booking';rows=chosen.map(wrapRow);demoOpen=false;simOutcome='success';batchMessage='';drawBook()}
+function wrapRow(id){
+  const p=FB.preview(id,role),o=item(state().orders,id),b=o.booking,d=planInfo(id);
+  const r={id,p,dispatchRev:d.rev,reviewDispatch:false,channelId:p.channelId||'',address:validAddress(p.candidates?.find(x=>x.id===p.channelId),p.address),customs:(p.locked?b.customs:'')||o.customs||'',manual:false,msg:'',bad:false,done:false,amount:'',checkedItems:null,priorCustoms:'',holdReason:''};
+  const saved=!p.locked&&o.retryDraft?.role===role?o.retryDraft:null;
+  if(saved){
+    r.customs=saved.customs;
+    const same=saved.dispatchRev===d.rev&&saved.itemsRev===p.itemsRev;
+    if(same&&saved.manual){
+      const c=p.candidates.find(v=>v.id===saved.channelId);
+      r.channelId=c?.id||'';r.manual=!!c;
+      r.address=c?validAddress(c,c.fixedAddress?c.address:saved.address):'';
+      if(!c)r.holdReason='原手选 '+saved.channelId+' 已失效，请重选。';
+      else if(!r.address)r.holdReason='原手选 '+saved.channelId+' 的寄件地址已失效，请核对当前地址。';
+    }
+    r.msg=r.holdReason||'上次任务未发出。已带回报关草稿，请核对后重新确认。';
+  }
+  if(p.needsDeclaration&&!p.locked){r.priorCustoms=r.customs;r.customs='';if(saved?.itemsRev===p.itemsRev)r.amount=saved.amount||''}
+  return r;
+}
+function openBook(ids){const allowed=new Set(bookingOrders().map(o=>o.id));const chosen=Array.from(new Set(ids)).filter(id=>allowed.has(id)||prePushLegacy(id));if(!chosen.length)return;batchView='all';expanded.clear();modalType='booking';rows=chosen.map(wrapRow);demoOpen=false;simOutcome='success';batchMessage='';drawBook()}
 function tagStatus(text,style){return '<span class="pill '+h(style)+'">'+h(text)+'</span>'}
 function qTime(x){if(!x)return '';const d=new Date(x);if(Number.isNaN(d.valueOf()))return h(x);return h(d.toLocaleString('zh-CN',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}))}
 function attemptPanel(e,id){return e?'<div class="notice" data-attempt="'+h(id)+'"><strong>最近一次未发出申请</strong><br>'+h(e.actor)+' · '+qTime(e.time)+' · '+h(e.channelId?'当时所选 '+e.channelId+' · ':'')+h(e.reason)+(e.taskId?' · ERP 任务 '+h(e.taskId):'')+'<br>下一步　'+h(e.next)+'</div>':''}
@@ -781,63 +1188,265 @@ function planLine(p,id){
  if(!p?.managed)return '';
  const who=p.warehouseKey==='unknown'?(p.owner==='factory'?'甲厂负责分仓':'商家负责补仓'):(p.owner==='factory'?'甲厂已分仓':'商家已分仓');
  const actors=[h(p.actor)+(p.time?' · '+qTime(p.time):''),p.pushActor?'推厂 '+h(p.pushActor)+' · '+qTime(p.pushTime):''].filter(Boolean);
- return '<div class="planline" data-plan-id="'+h(id)+'"><div><span class="hint">发货安排</span>　<strong>'+h(p.warehouse)+'</strong> · '+h(routeLabel(p))+' · '+who+'</div><details class="plan-basis"><summary>依据 · '+h(p.source)+'</summary><div class="small">'+h(planText(p))+(p.factsSource===p.choiceSource?'':' · '+h(p.factsSource))+'</div>'+(p.choiceSource?'<div class="small">'+(p.choiceSource===p.factsSource?'履约依据':'自选依据')+'　'+h(p.choiceSource)+(p.choiceActor?' · '+h(p.choiceActor):'')+(p.choiceTime?' · '+qTime(p.choiceTime):'')+'</div>':'')+(p.stockWarehouse?'<div class="dim">扣库存仓为'+h(p.stockWarehouse)+'，仅供核对库存。实际发货按本单分仓安排。</div>':'')+(actors.length?'<div class="dim">'+actors.join('　')+'</div>':'')+'</details></div>'
+ return '<div class="planline" data-plan-id="'+h(id)+'"><div><span class="hint">发货安排</span>　<strong>'+h(p.warehouse)+'</strong> · '+h(routeLabel(p))+' · '+who+'</div><details class="plan-basis"><summary>依据 · '+h(p.source)+'</summary><div class="small">'+h(planText(p))+(p.note?'<br>分仓备注　'+h(p.note):'')+(p.platformMode?' · 卖家自配送依据为本票平台订单（MERCHANT）':'')+(p.factsSource===p.choiceSource?'':' · '+h(p.factsSource))+'</div>'+(p.choiceSource?'<div class="small">'+(p.choiceSource===p.factsSource?'履约依据':'自选依据')+'　'+h(p.choiceSource)+(p.choiceActor?' · '+h(p.choiceActor):'')+(p.choiceTime?' · '+qTime(p.choiceTime):'')+'</div>':'')+(p.stockWarehouse?'<div class="dim">扣库存仓为'+h(p.stockWarehouse)+'，仅供核对库存。实际发货按本单分仓安排。</div>':'')+(actors.length?'<div class="dim">'+actors.join('　')+'</div>':'')+'</details></div>'
+}
+function scopePanel(o,p){
+  if(o.booking.status!=='idle'||!p.proof||['linkPending','importHistory','external'].includes(o.itemsScope))return '';
+  const {lines,stop}=p.proof;
+  if(!lines.length)return '<p class="dim">本票可用的逐行记录不足，不能用原购数量推算待发数量。</p>';
+  const total=k=>lines.reduce((n,x)=>n+x[k],0);
+  const title='已发 '+total('sent')+' 件 · 待发 '+total('left')+' 件'+(total('removed')?' · 取消或全退 '+total('removed')+' 件':'');
+  const entries=lines.map(x=>'<div class="qty-line"><strong>'+h(x.line)+'</strong><span>原购 '+x.bought+'</span><span>已发 '+x.sent+'</span><span>待发 '+x.left+'</span>'+(x.removed?'<span>全退 '+x.removed+'</span>':'')+'</div>').join('');
+  return '<details class="scope-proof" data-scope="'+h(o.id)+'" '+(stop||total('removed')?'open':'')+'><summary>'+h(title)+'</summary>'+entries+'<span class="hint">平台订单 · '+h(o.fulfillment.version)+' · '+qTime(o.fulfillment.at)+' · 本店已匹配'+(stop&&total('sent')?'。剩余商品按原有流程核对，不能再办整单。':'')+'</span></details>';
 }
 function priorReplyButton(o){
  const old=o.history?.find(x=>x.requestId===o.retryAfter&&x.noOrderProof&&!x.lateConflict);
  return old?'<button type="button" class="btn mini" data-resolve="'+h(o.id)+'" data-request-id="'+h(old.requestId)+'">'+h(o.id)+' · 模拟上次申请 '+h(old.requestId)+' 迟到的成功回执</button>':'';
 }
+function comparison(id,b){
+ const imp=b.lateImport,owner=roleName(conflictOwner(b))+'端';
+ if(!imp){
+   if(!FB.conflict(b))return '';
+   const prev=b.original||(b.previousConflict?item(state().orders,id)?.history?.find(t=>t.requestId===b.previousConflict):b);
+   const late=prev?.lateReceipt;
+   return '<div class="notice" data-pause>原申请回执冲突，暂停打印、标发与再次预约。请由'+owner+'核实各次申请。'+(late?'<div>原申请 '+h(late.requestId)+' · 迟到回执 '+h(late.number)+' · '+qTime(late.time)+'，与未建单凭据相冲突。</div>':'')+'</div>';
+ }
+ const proof=imp.proof;
+ const card=(label,no,src,file)=>'<div><span class="hint">'+label+'</span><strong class="mono">'+h(no)+'</strong><span>'+h(src)+'</span><span>'+h(file)+'</span></div>';
+ const cards=card('商家导入 W',imp.number,'导入于 '+qTime(imp.time),imp.file&&imp.number===imp.fileNumber&&imp.id&&imp.id===imp.fileRequest?'导入文件 · '+imp.file:'文件归属待核')+
+    card('原预约'+(b.number?' V':''),b.number||'尚未回号',b.requestId+' · 渠道 '+b.channelId+' · '+qTime(b.receivedAt||b.time),FB.useRights(state(),b,role).fileMatches?'原单文件 · '+b.file:'未取得对应文件');
+ const keepW=!!proof?.original;
+ const action=proof&&b.role===role?'<button class="btn mini" data-evidence="'+(keepW?'confirmImport':'confirmOriginal')+'" data-order="'+h(id)+'" data-request-id="'+h(b.requestId)+'">核对凭据，保留'+(keepW?'导入运单':'原预约')+'</button>':'';
+ return '<div class="conflict-card" data-pause><strong>运单冲突 · 暂停打印、标发和再次预约</strong><div class="comparison">'+cards+'</div>'+
+   (proof?'<div>核实凭据 '+h(proof.id)+' · '+h(proof.valid)+' 有效，'+(proof.notCreated?'原申请确认未建单':h(proof.void)+' 已作废')+'。待'+owner+'核对。</div>'+action:
+   '<div>'+(imp.unclear?'暂无法确定唯一有效运单。':'')+'请由'+owner+'按原申请向货代核实，商家核对导入来源。未核清前，两笔记录都保留。</div>')+'</div>';
+}
+function platformProgress(b){
+ if(b.platformStatus==='accepted')return '亚马逊已受理发货回传 · 实物揽收待核实';
+ if(b.platformStatus==='failed')return '亚马逊发货回传失败 · 保留原单号，按原发货流程核对，无需重买';
+ return '平台发货状态未核实 · 以平台回执为准';
+}
 function receiptCard(id,b){
  if(!b?.requestId)return '';
  const waiting=['pending','unknown'].includes(b.status),unknown=b.status==='unknown',proof=!!b.noOrderProof;
+  const rights=FB.useRights(state(),b,role);
+  const fileStatus=b.number?'<div class="file-check" data-file-check>'+h(rights.fileReason)+'</div>':'';
+  const verified=b.verifiedImport?'<details class="scope-proof" data-verified><summary>冲突已核实 · 查看原凭据</summary>'+h(b.verifiedImport.proof.id)+' · '+h(b.verifiedImport.verifiedBy)+' · '+qTime(b.verifiedImport.verifiedAt)+'<br>已作废 '+h(b.verifiedImport.number)+' · '+h(b.verifiedImport.file||'无文件')+'，仅留存核对。原预约 '+h(b.number)+' 有效。</details>':'';
  const step=(label,yes,now=false)=>'<span class="'+(yes?'done':now?'now':'')+'">'+label+'</span>';
- const line='<div class="stage-line">'+step('已向货代发出',true)+'›'+step(unknown?'结果待核':waiting?'等回执':'已创建',!waiting,waiting)+'›'+step(b.number?'已有运单':'待回号',!!b.number,b.status==='created')+'›'+step(b.file?'已有文件':'待取文件',!!b.file)+'</div>';
+ const line='<div class="stage-line">'+step('已向货代发出',true)+'›'+step(unknown?'结果待核':waiting?'等回执':'已创建',!waiting,waiting)+'›'+step(b.number?'已有运单':'待回号',!!b.number,b.status==='created')+'›'+step(rights.fileMatches?'已有文件':'待取文件',rights.fileMatches)+'</div>';
  let info=b.disputed?'回执相互矛盾，请由申请方联系货代核实，暂不允许重办。':proof?'模拟货代明确回复未建单，凭据 '+b.noOrderProof+'。请由'+roleName(b.role)+'端复核原申请。':
    unknown?(b.checkNote?b.checkNote+' ':'')+(b.pendingReason||'未收到可确认的回执。')+' 请由'+roleName(b.role)+'端按原申请联系渠道授权维护人核对。结果未明，不能重新申请。':
    waiting?'请等待原请求的回执，切换操作端也不会再办。':b.status==='created'?'货代已确认建单。原单待回号，不重新创建。':
-   b.file?'模拟面单文件已收到，编号 '+b.file+'。':'已取得运单号，尚无面单文件。';
- const action=proof&&!b.disputed&&!b.previousConflict&&role===b.role?'<button type="button" class="btn mini" data-evidence="release" data-order="'+h(id)+'" data-request-id="'+h(b.requestId)+'">核实未建单，允许重新核对</button>':'';
- const platform=b.platformStatus==='accepted'?'亚马逊已受理发货回传 · 实物揽收待核实':b.platformStatus==='failed'?'亚马逊发货回传失败 · 保留原单号，按原发货流程核对，无需重买':'平台发货状态未核实 · 以平台回执为准';
- return (proof?'':line)+'<div class="backcheck" data-receipt="'+h(id)+'">'+h(info)+(b.customerRef&&unknown?'<div class="dim">客户订单号 '+h(b.customerRef)+' · 本次申请 '+h(b.requestId)+'</div>':'')+(b.tracking?'<div class="dim">跟踪号 '+h(b.tracking)+'</div>':'')+(b.previousConflict?'<br>原申请 '+h(b.previousConflict)+' 回执冲突，请联系货代核对。当前申请结果保留。':b.relatedRequest?'<br>上次申请 '+h(b.relatedRequest)+' 已核实未建单。':'')+'<div class="dim">'+h(platform)+'</div>'+action+'</div>';
+   rights.fileMatches?'模拟面单文件已收到，编号 '+b.file+'。':'已取得运单号，尚无面单文件。';
+ const action=proof&&!b.lateImport&&!b.disputed&&!b.previousConflict&&role===b.role?'<button type="button" class="btn mini" data-evidence="release" data-order="'+h(id)+'" data-request-id="'+h(b.requestId)+'">核实未建单，允许重新核对</button>':'';
+ const platform=platformProgress(b);
+  return (b.fromImport?'<div class="plan-history">商家导入 · 已核实，沿用导入记录与对应文件。</div>':proof?'':line)+'<div class="backcheck" data-receipt="'+h(id)+'">'+(rights.hold&&b.number?'':h(info))+(rights.hold?'':fileStatus)+verified+
+    (b.fromImport?'<details class="scope-proof" data-verified><summary>查看核实凭据与原申请</summary>'+h(b.proof.id)+' · '+h(b.verifiedBy)+' · '+qTime(b.verifiedAt)+'<br>原申请 '+h(b.original.requestId)+' · '+h(b.original.channelId)+' · '+(b.proof.notCreated?'确认未建单':'已作废 '+h(b.original.number))+' · '+h(b.original.file||'无对应文件')+' · 仅供追溯</details>':'')+
+    (b.customerRef&&unknown?'<div class="dim">客户订单号 '+h(b.customerRef)+' · 本次申请 '+h(b.requestId)+'</div>':'')+
+    (b.tracking?'<div class="dim">跟踪号 '+h(b.tracking)+'</div>':'')+
+    (b.previousConflict?'<br>原申请 '+h(b.previousConflict)+' 回执冲突，请由'+roleName(conflictOwner(b))+'端联系货代核对。当前申请结果保留。':b.relatedRequest?'<br>上次申请 '+h(b.relatedRequest)+' 已核实未建单。':'')+'<div class="dim">'+h(platform)+'</div>'+action+'</div>';
 }
 function simulationButtons(id,b){
  const action=(kind,label)=>'<button type="button" class="btn mini" data-evidence="'+kind+'" data-order="'+h(id)+'" data-request-id="'+h(b.requestId||b.taskId)+'">'+h(id)+' · '+label+'</button>';
  if(b.status==='queued'&&!b.loadedAt)return action('loaded','模拟读取批次，暂不发出');
- if(b.status==='unknown'&&!b.noOrderProof)return action('notFound','模拟按订单号暂未查到')+action('ambiguous','模拟回执对应多次申请')+action('noOrder','模拟货代确认未建单');
+  const rights=FB.useRights(state(),b,role);
+  if(rights.hold){
+    if(!b.lateImport||b.lateImport.proof||b.previousConflict||b.disputed)return '';
+    const verified=b.number?action('verifyOriginal','模拟收到凭据，W 已作废、V 有效'):'';
+    const inverse=b.number||b.status==='unknown'?action('verifyImport',b.number?'模拟凭据，W 有效、V 已作废':'模拟凭据，W 有效、原申请未建单'):'';
+    return verified+inverse+(b.lateImport.unclear?'':action('notSettled','模拟无法确定唯一有效运单'));
+  }
+ const canImport=b.role==='factory'&&role==='merchant'&&['pending','unknown','success'].includes(b.status)&&!b.noOrderProof&&!b.verifiedImport;
+ const addImport=canImport?action('importAfterSend',b.number?'模拟商家在回号后导入 W':'模拟商家在货代回执前导入 W'):'';
+ if(b.status==='pending')return addImport;
+ if(b.status==='unknown'&&!b.noOrderProof)return addImport+action('notFound','模拟按订单号暂未查到')+action('ambiguous','模拟回执对应多次申请')+action('noOrder','模拟货代确认未建单');
  if(b.status!=='success')return '';
- return (b.tracking?'':action('tracking','模拟补齐原跟踪号'))+(b.file?'':action('file','模拟收到原面单文件'))+(b.platformStatus?'':action('platformFail','模拟平台回传失败'))+(b.platformStatus==='accepted'?'':action('platformOk','模拟平台受理发货回传'));
+ return addImport+(b.tracking||b.fromImport?'':action('tracking','模拟补齐原跟踪号'))+(rights.fileMatches?'':action('file','模拟收到原面单文件'))+(rights.print?action('print','模拟打印对应面单'):'')+(b.platformStatus?'':action('platformFail','模拟平台回传失败'))+(b.platformStatus==='accepted'?'':action('platformOk','模拟平台受理发货回传'));
+}
+function declarationFields(r){
+  const oid=h(r.id);
+  if(r.reviewDispatch&&r.itemsChanged)return '<div class="full notice">请先刷新待发明细。原报关资料仅供参考　'+h(r.customs||r.priorCustoms||'未填写')+'</div>';
+  if(!r.p.needsDeclaration)return '<label class="field full">报关资料<input data-customs="'+oid+'" value="'+h(r.customs)+'" placeholder="填写品名、数量和申报价值"></label>';
+  return '<div class="full declaration"><strong>重新核对报关 · '+h(r.p.goods)+' · 棉质 T 恤</strong>'+
+    (r.priorCustoms?'<span class="sub">原草稿仅供参考，不会提交　'+h(r.priorCustoms)+'</span>':'')+
+    '<label class="field">本次申报金额（USD）<input type="text" inputmode="decimal" data-amount="'+oid+'" value="'+h(r.amount)+'" placeholder="按实际待发商品填写"></label>'+
+    '<label class="verify-goods"><input type="checkbox" data-check-items="'+oid+'" '+(r.checkedItems===r.p.itemsRev?'checked':'')+' '+(!FB.declaration(r.p,r.amount)?'disabled':'')+'> 已按当前待发数量核对申报金额</label></div>';
+}
+function editDeclaration(el){
+  const r=rows.find(x=>x.id===(el.dataset.amount||el.dataset.checkItems));
+  if(!r||!r.p.needsDeclaration)return;
+  const cb=el.closest('.declaration').querySelector('[data-check-items]');
+  if(el.dataset.amount){r.amount=el.value;cb.checked=false}
+  r.customs=FB.declaration(r.p,r.amount);cb.disabled=!r.customs;
+  r.checkedItems=cb.checked&&r.customs?r.p.itemsRev:null;syncBookControls();
+}
+function simpleResult(o,s,records,errors){
+ const b=o.booking, rights=FB.useRights(s,b,role),snap=b.dispatchSnapshot;
+ const channel=id=>nameOf(s.channels,id);
+ const changed=b.source==='manual'&&b.recommended&&b.recommended!==b.channelId;
+ const why=changed?'原推荐 '+channel(b.recommended)+' → 实选 '+channel(b.channelId):
+   b.source==='manual'?(b.recommended?'手选与原推荐相同':'打开时没有推荐，员工手选'):sourceNames[b.source]||'沿用原预约';
+ const facts=(label,value)=>'<div><span class="hint">'+h(label)+'</span><div>'+h(value||'—')+'</div></div>';
+ const carried=b.role==='merchant'&&snap?.stage==='draft';
+ const detail='<details class="result-history"><summary>查看办理明细与原申请</summary><div class="formgrid">'+
+   facts('办理人 / 时间',(b.actor||b.actorName||roleName(b.role)+'员工')+' · '+qTime(b.time))+
+   facts('预约依据',why+(b.ruleName?' · '+b.ruleName:''))+
+   facts('寄件地址', [b.addressSource,b.address].filter(Boolean).join(' · '))+
+   facts('待发商品 / 版本',[b.items,b.scopeVersion].filter(Boolean).join(' · '))+
+   (carried?'':facts('原预约请求',b.requestId))+(b.taskId?facts('ERP 任务',b.taskId):'')+
+   (b.file?facts('面单文件',b.file):'')+(b.customs?facts('提交报关资料',b.customs):'')+'</div>'+
+   (snap?.managed?'<p class="plan-history" data-original-plan="'+h(o.id)+'">申请时的安排　'+(snap.stage==='draft'?'推厂前 · 原预约入口 · ':'')+h(snap.warehouse)+' · '+h(routeLabel(snap))+'<span class="sub">'+h(snap.source)+(snap.choiceSource?' · 履约依据 '+h(snap.choiceSource):'')+'</span></p>':'')+'</details>';
+ return '<section class="panel finished" data-oid="'+h(o.id)+'"><h3><span class="mono">'+h(o.id)+'</span>'+orderPill(o)+'<span class="small muted">'+h(nameOf(s.shops,o.shopId))+' · '+h(nameOf(s.factories,o.factoryId))+'</span></h3>'+platformRef(o,s)+
+  '<div class="result-main" data-receipt="'+h(o.id)+'"><div><span>最终渠道 · '+roleName(b.role)+'办理</span><strong>'+h(channel(b.channelId))+'</strong><div class="'+(changed?'choice-diff':'')+'">'+h(why)+'</div></div>'+
+  '<div><span>运单号</span><strong class="mono">'+h(b.number)+'</strong>'+(b.tracking?'跟踪号 '+h(b.tracking):'')+'</div></div>'+
+  (carried?'<div class="outcome-line" data-carried-request><span>推厂前</span><b>商家已办，沿用原申请 '+h(b.requestId)+'</b></div>':'')+
+  '<div class="outcome-line" data-file-check><span>面单</span><b>'+h(rights.fileReason)+'</b></div>'+
+  '<div class="outcome-line"><span>发货</span><b class="'+(b.platformStatus==='failed'?'choice-diff':'')+'">'+h(platformProgress(b))+'</b></div>'+
+  (b.items==='L2 × 1'?'<p class="small">本次仅办理 L2 × 1，L1 已全退。</p>':'')+
+  errors+detail+records+'</section>';
 }
 function detailRow(row,s){const o=item(s.orders,row.id),p=row.p,b=o.booking,d=planInfo(row.id);const chan=nameOf(s.channels,p.channelId);const src=p.source,recheck=choiceHint(d);const why=b.status==='idle'&&['none','legacy'].includes(src)&&recheck?recheck+(p.channelId?' 已带出原入口推荐。':' 原入口未给出推荐。'):p.reason||'';
-const title='<h3><span class="mono">'+h(o.id)+'</span>'+orderPill(o)+'<span class="small muted">'+h(nameOf(s.shops,o.shopId))+' · '+h(nameOf(s.factories,o.factoryId))+'</span></h3>'+platformRef(o,s)+'<div class="dim">'+(d.managed?'':'发货地 '+h(country(o.origin))+' · ')+'收货地 '+h(o.destination||country(o.country))+' <span class="mono">'+h(o.zip||'—')+'</span></div>'+itemBadge(o)+planLine(d,o.id)+(prePushLegacy(o.id)?'<div class="notice">尚未推厂。本单保留商家原预约资格，只使用原入口的渠道选择。</div>':'');
+const title='<h3><span class="mono">'+h(o.id)+'</span>'+orderPill(o)+'<span class="small muted">'+h(nameOf(s.shops,o.shopId))+' · '+h(nameOf(s.factories,o.factoryId))+'</span></h3>'+platformRef(o,s)+'<div class="dim">'+(d.managed?'':'发货地 '+h(country(o.origin))+' · ')+'收货地 '+h(o.destination||country(o.country))+' <span class="mono">'+h(o.zip||'—')+'</span></div>'+itemBadge(o)+planLine(d,o.id)+scopePanel(o,p)+(prePushLegacy(o.id)?'<div class="notice">尚未推厂。推厂前不使用新推荐，仍需满足原办理资格。</div>':'');
 const manualNote=b.status==='idle'&&!p.locked&&row.manual&&row.channelId&&!row.reviewDispatch;
-const recommendation=row.reviewDispatch?'<div data-source="stale" class="rec warn"><strong>旧渠道已失效</strong><br>'+(row.itemsChanged?'待发明细已变化，请刷新后核对剩余数量和报关资料。':'发货安排或履约依据已变更，请刷新本单推荐。')+'</div>':manualNote?'<div data-source="'+h(src)+'" class="rec quiet"><strong>本单已手选 · '+h(nameOf(s.channels,row.channelId))+'</strong><br>'+h(p.channelId?'打开时推荐 '+chan+'。':'打开时没有可直接采用的推荐。')+(recheck?' 该选择不改变本单的履约资料。':'')+'</div>':'<div data-source="'+h(src)+'" class="rec '+(src==='new'?'':src==='blocked'||src==='none'?'warn':'quiet')+'"><strong>'+h(src==='none'&&recheck?(d.mode==='FBA'?'亚马逊配送':d.sellerChoice==='exclusive'?'平台明确禁止另购':d.sellerChoice==='platform'?'平台已指定服务':'自选依据待商家核对'):(p.locked&&p.status==='idle'?'仅查看':sourceNames[src]||'渠道推荐'))+(p.channelId?' · '+h(chan):'')+'</strong><br>'+h(why)+'</div>';
+const recommendation=row.reviewDispatch?'<div data-source="stale" class="rec warn"><strong>旧渠道已失效</strong><br>'+(row.itemsChanged?'待发明细已变化，请刷新后核对剩余数量和报关资料。':'发货安排或履约依据已变更，请刷新本单推荐。')+'</div>':manualNote?'<div data-source="'+h(src)+'" class="rec quiet"><strong>本单已手选 · '+h(nameOf(s.channels,row.channelId))+'</strong><br>'+h(p.channelId?'打开时推荐 '+chan+'。':'打开时没有可直接采用的推荐。')+(recheck?' 该选择不改变本单的履约资料。':'')+'</div>':'<div data-source="'+h(src)+'" class="rec '+(src==='new'?'':src==='blocked'||src==='none'?'warn':'quiet')+'"><strong>'+h(b.fromImport?'商家导入运单':src==='none'&&recheck?(d.mode==='FBA'?'亚马逊配送':d.sellerChoice==='exclusive'?'平台明确禁止另购':d.sellerChoice==='platform'?'平台已指定服务':'自选依据待商家核对'):(p.locked&&p.status==='idle'?'仅查看':sourceNames[src]||'渠道推荐'))+(p.channelId?' · '+h(chan):'')+'</strong><br>'+h(why)+'</div>';
 const errors='<p data-row-msg="'+h(row.id)+'" role="status" class="'+(row.bad?'err':'desc')+'">'+h(row.msg===batchMessage?'':row.msg)+'</p>';
 const events=(s.events||[]).filter(e=>e.orderId===row.id),attempt=FB.lastAttempt(row.id);
 const log=events.map(e=>'<div class="log">'+qTime(e.time)+' · '+h(e.actor||roleName(e.role)+'端')+' · '+h(e.text)+(e.requestId?' · <span class="mono">'+h(e.requestId)+'</span>':'')+'</div>').join('');
 const records=log?'<details class="demo"><summary>订单记录（'+events.length+' 条）</summary>'+log+'</details>':'';
+if(b.status==='success'&&b.number&&b.requestId&&!FB.conflict(b)&&!b.fromImport&&!b.verifiedImport&&!b.relatedRequest&&!b.lateImport)return simpleResult(o,s,records,errors);
 if(b.status==='queued'){return '<section class="panel" data-oid="'+h(row.id)+'">'+title+'<div class="rec quiet" data-task="'+h(b.taskId)+'"><strong>ERP 任务已受理 · <span class="mono">'+h(b.taskId)+'</span></strong><br>'+(b.loadedAt?'批次资料已读取，等待逐单复核':'等待执行')+'，尚未向货代申请，也没有运单号。两端可查看同一任务。</div>'+'<p class="small">办理端 '+h(roleName(b.role))+' · 已选 '+h(b.channelId)+' · '+h(b.address)+' · '+h(b.ruleName||'原入口')+'</p>'+errors+records+'</section>'}
 if(b.status!=='idle'||p.locked){const snap=b.dispatchSnapshot;
-return '<section class="panel" data-oid="'+h(row.id)+'">'+title+(b.status==='idle'&&attempt?.reason===p.reason?attemptPanel(attempt,row.id):recommendation+(b.status==='idle'?attemptPanel(attempt,row.id):''))+
-(b.requestId?'<div class="formgrid"><div><span class="hint">原预约请求</span><div class="mono">'+h(b.requestId)+'</div>'+(b.taskId?'<small>ERP 任务 '+h(b.taskId)+'</small>':'')+'</div><div><span class="hint">模拟运单号</span><div class="mono">'+h(b.number||(b.status==='created'?'已建单，等待货代回号':b.disputed?'回执冲突，待核对':'尚无成功回执'))+'</div></div><div><span class="hint">最终渠道及来源</span><div>'+h(nameOf(s.channels,b.channelId))+' · '+h(sourceNames[b.source]||'原预约')+(b.ruleName?' · '+h(b.ruleName):'')+(b.recommended&&b.recommended!==b.channelId?'<span class="sub">原推荐 '+h(nameOf(s.channels,b.recommended))+' → 实选 '+h(nameOf(s.channels,b.channelId))+'</span>':'')+'</div></div><div><span class="hint">提交人及寄件地址</span><div>'+h(b.actor||b.actorName||roleName(b.role)+'员工')+' · '+h(roleName(b.role))+'端<span class="sub">'+qTime(b.time)+' · '+h((b.addressSource?b.addressSource+' · ':'')+(b.address||'—'))+'</span></div></div></div>':'')+
+return '<section class="panel" data-oid="'+h(row.id)+'">'+title+comparison(row.id,b)+(b.status==='idle'&&attempt?.reason===p.reason?attemptPanel(attempt,row.id):(FB.conflict(b)?'':recommendation)+(b.status==='idle'?attemptPanel(attempt,row.id):''))+
+(b.requestId?'<div class="formgrid"><div><span class="hint">'+(b.fromImport?'导入记录':'原预约请求')+'</span><div class="mono">'+h(b.requestId)+'</div>'+(b.taskId?'<small>ERP 任务 '+h(b.taskId)+'</small>':'')+'</div><div><span class="hint">'+(b.fromImport?'有效导入运单号':'原申请运单号')+'</span><div class="mono">'+h(b.number||(b.status==='created'?'已建单，等待货代回号':b.disputed?'回执冲突，待核对':'尚无成功回执'))+'</div></div><div><span class="hint">最终渠道及来源</span><div>'+h(b.fromImport?'渠道未提供':nameOf(s.channels,b.channelId))+' · '+h(sourceNames[b.source]||'原预约')+(b.ruleName?' · '+h(b.ruleName):'')+(b.recommended&&b.recommended!==b.channelId?'<span class="sub">原推荐 '+h(nameOf(s.channels,b.recommended))+' → 实选 '+h(b.fromImport?'渠道未提供':nameOf(s.channels,b.channelId))+'</span>':'')+'</div></div><div><span class="hint">'+(b.fromImport?'导入人及时间':'提交人及寄件地址')+'</span><div>'+h(b.actor||b.actorName||roleName(b.role)+'员工')+' · '+h(roleName(b.role))+'端<span class="sub">'+qTime(b.time)+(b.fromImport?'':' · '+h((b.addressSource?b.addressSource+' · ':'')+(b.address||'—')))+'</span></div></div></div>':'')+
 (snap?.managed?'<p class="plan-history" data-original-plan="'+h(row.id)+'">申请时的安排　'+(snap.stage==='draft'?'推厂前 · 原预约入口 · ':'')+h(snap.warehouse)+' · '+h(routeLabel(snap))+'<span class="sub">'+h(snap.source)+(snap.choiceSource?' · 履约依据 '+h(snap.choiceSource):'')+'</span></p>':'')+
-(b.items==='L2 × 1'?'<p class="small">本次仅办理 L2 × 1，L1 已全退。</p>':'')+receiptCard(row.id,b)+errors+records+'</section>'}
+(b.items==='L2 × 1'?'<p class="small">本次仅办理 L2 × 1，L1 已全退。</p>':b.scopeVersion?'<p class="dim">本次办理　'+h(b.items)+' · '+h(b.scopeVersion)+'</p>':'')+receiptCard(row.id,b)+errors+records+'</section>'}
+if(p.pendingWarehouse&&!row.reviewDispatch){
+  const can=ownerCanEdit(d);
+  const action=can?'<div class="warehouse-action"><label class="field">本单实际发货仓<select data-arrange="'+h(row.id)+'">'+opt('','请选择实际仓','')+opt('cn','义乌仓','')+opt('us','美国仓','')+'</select></label><button class="btn" data-set-warehouse="'+h(row.id)+'">登记并刷新本单</button></div>':'';
+  return '<section class="panel" data-oid="'+h(row.id)+'">'+title+attemptPanel(attempt,row.id)+'<div class="rec warn" data-source="none"><strong>'+h(d.label)+'</strong>　'+h(p.pendingWarehouse)+'定仓前暂不能预约。</div>'+action+'<button class="link" data-refresh="'+h(row.id)+'">刷新本单推荐</button>'+errors+records+'</section>';
+}
 const selected=row.channelId,candidates=p.candidates||[],sel=candidates.find(c=>c.id===selected),addresses=(sel?.addresses||[sel?.address]).filter(Boolean);
 return '<section class="panel" data-oid="'+h(row.id)+'">'+title+(o.retryAfter?'<div class="backcheck">原申请 '+h(o.retryAfter)+' 已核实未建单。请按最新资料确认，原记录保留。</div>':'')+attemptPanel(attempt,row.id)+recommendation+
 '<div class="formgrid"><label class="field">'+(recheck?'原入口办理渠道（按原权限）':'最终办理渠道')+'<select data-channel="'+h(row.id)+'" '+(row.reviewDispatch?'disabled':'')+'>'+opt('','请选择渠道',selected)+candidates.map(c=>opt(c.id,c.name,selected)).join('')+'</select></label>'+
-(role==='merchant'?'<div class="field" data-address-summary="'+h(row.id)+'">寄件地址 · 商家渠道配置<div class="fixed address-summary">'+h(row.address||(!sel?'请先选择渠道':'暂无有效寄件地址'))+'</div></div>':
+(role==='merchant'?'<div class="field" data-address-summary="'+h(row.id)+'">寄件地址 · 商家渠道配置<div class="fixed address-summary">'+h(row.address||(!sel?'请先选择渠道':'暂无有效寄件地址'))+'</div>'+(!sel||row.address||row.reviewDispatch?'':s.demo.noSenderEdit?'<span class="err">请联系商家配置管理员补齐 '+h(nameOf(s.factories,o.factoryId))+' 的 '+h(sel.name)+' 寄件资料。请在「快递设置 → 设置发货地址」维护。</span>':'<button type="button" class="link" data-fix-sender="'+h(row.id)+'">去补寄件地址</button>')+'</div>':
 '<label class="field">寄件地址<select data-address="'+h(row.id)+'" '+(row.reviewDispatch||!sel||!addresses.length?'disabled':'')+'>'+opt('','请选择寄件地址',row.address)+addresses.map(a=>opt(a,a,row.address)).join('')+'</select>'+(sel&&!addresses.length?'<span class="err">暂无适用地址，请工厂维护。</span>':'')+'</label>')+
-'<label class="field full">报关资料'+(o.itemsScope==='refund'?' · 仅 L2 × 1，请核对数量与申报价值':'')+'<input data-customs="'+h(row.id)+'" value="'+h(row.customs)+'" placeholder="填写品名、数量和申报价值"></label></div>'+
+declarationFields(row)+'</div>'+
 '<div class="dim"><button data-refresh="'+h(row.id)+'" type="button" class="link">刷新本单推荐</button>　'+(row.manual?'已手选，仅本单采用所选渠道。':'可按权限改选。本单的选择不会填到同批其他订单。')+'</div><p data-row-readiness="'+h(row.id)+'" class="'+(readiness(row).kind==='ready'?'desc':'err')+'">'+h(readinessText(row))+'</p>'+errors+records+'</section>'}
+// Filtering changes only what is visible. Review and commit always use the same batch.
+let batchView='all', expanded=new Set();
+function batchBody(s){
+ const tabs=[['all','全部'],['needs','待处理'],['locked','仅查看']];
+ const controls=tabs.map(([key,name])=>'<button type="button" data-view="'+key+'" aria-pressed="'+(batchView===key)+'">'+name+' <span></span></button>').join('');
+ const columns=['订单 / 邮编','发货仓','办理渠道','寄件地址','状态 / 下一步','操作'].map(t=>'<span>'+t+'</span>').join('');
+ return '<div class="batch-tabs" role="group" aria-label="查看范围">'+controls+'<span class="hint">筛选只改变显示，预约范围见下方</span></div>'+
+ '<div class="batch-box"><div class="batch-grid batch-header">'+columns+'</div>'+rows.map((r,i)=>{
+   const button='<button type="button" class="batch-grid" data-expand="'+h(r.id)+'" aria-controls="brow'+i+'"></button>';
+   const inside=detailRow(r,s).replace(' data-oid="'+h(r.id)+'"','');
+   return '<div class="batch-item" data-oid="'+h(r.id)+'">'+button+'<div id="brow'+i+'" data-editor>'+inside+'</div></div>';
+ }).join('')+'<div id="batchEmpty" hidden>当前没有符合筛选条件的订单</div></div>';
+}
+function nextAction(r,s,x=readiness(r)){
+ const choice=(label,key='',note='')=>({label,key,note});
+ if(x.kind==='locked')return choice('查看');
+ if(x.kind==='ready')return choice('核对');
+ if(r.reviewDispatch)return choice('看变化','refresh');
+ if(r.p.pendingWarehouse)return ownerCanEdit(planInfo(r.id))?choice('分仓','arrange'):choice('看说明');
+ if(!r.channelId){
+   if(r.p.sellerChoicePending==='platform')return choice('看依据','','请按平台安排办理');
+   if(r.p.sellerChoicePending==='unknown')return choice('看依据','','由商家补自选依据');
+   if(!r.p.candidates.length)return choice('看原因','','请工厂核对渠道及授权');
+   return choice('选渠道','channel',r.p.source==='blocked'?'原推荐不可用，请改选':'');
+ }
+ if(!r.address){
+   if(role==='merchant')return s.demo.noSenderEdit?choice('看说明','','请商家配置管理员补齐'):choice('补地址','fix-sender','商家快递设置');
+   const c=r.p.candidates.find(c=>c.id===r.channelId);
+   return (c?.addresses||[c?.address]).some(Boolean)?choice('选地址','address'):choice('看说明','','请工厂维护寄件地址');
+ }
+ if(r.p.needsDeclaration&&r.checkedItems!==r.p.itemsRev)return choice('核报关','amount');
+ if(!r.customs.trim())return choice('补报关','customs');
+ return choice('处理');
+}
+function syncBatchView(counts=countRows()){
+ if(!$('#batchEmpty'))return;
+ const s=state();
+ for(const btn of all('[data-view]')){
+   const key=btn.dataset.view;
+   btn.setAttribute('aria-pressed',String(key===batchView));
+   btn.querySelector('span').textContent=key==='all'?rows.length:counts[key];
+ }
+ let visible=0;
+ all('.batch-item').forEach((node,i)=>{
+   const r=rows[i],o=item(s.orders,r.id),b=o.booking,p=planInfo(r.id),x=readiness(r),held=FB.conflict(b),done=b.status!=='idle',open=expanded.has(r.id);
+   const edit=node.querySelector('[data-editor]'),btn=node.querySelector('[data-expand]');
+   // Leave the editor in place while typing. Filtering takes effect on collapse.
+   node.hidden=batchView!=='all'&&batchView!==x.kind&&!open;
+   if(!node.hidden)visible++;
+   edit.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+   const source=r.manual?'人工选择':sourceNames[r.p.source]||'';
+   const channel=done?b.channelId:r.channelId;
+   const label=held?'冲突待核':done?b.fromImport?'已核实导入运单':statuses()[b.status]:x.kind==='ready'?'已就绪':x.kind==='locked'?'仅查看':
+     r.reviewDispatch?'请刷新本单':r.p.pendingWarehouse?p.label:
+     !channel&&r.p.sellerChoicePending==='platform'?'平台已指定':!channel&&r.p.sellerChoicePending==='unknown'?'待商家核对':!channel&&r.p.source==='blocked'?'推荐不可用':
+     !channel&&r.p.candidates.length?'待选渠道':!channel?'无可用渠道':!r.address?'待补寄件地址':r.p.needsDeclaration&&r.checkedItems!==r.p.itemsRev?'重核报关':!r.customs.trim()?'待补报关':'待处理';
+   const note=held?'由'+roleName(conflictOwner(b))+'端核对':done?(b.loadedAt?'批次资料已读取 · ':'')+(b.number||b.taskId||b.requestId||''):
+     r.bad?r.msg:x.kind==='locked'?r.p.reason:x.kind==='needs'&&!r.p.pendingWarehouse&&label!=='待选渠道'&&label!=='待商家核对'&&label!=='待补报关'&&label!=='重核报关'?x.message:'';
+   const next=nextAction(r,s,x);
+   const action=open?'收起 ↑':next.label+' ›';
+   const directNote=!r.bad&&x.kind==='needs'?next.note:'';
+   btn.dataset.next=next.key;
+   btn.innerHTML='<span><strong class="mono">'+h(r.id)+'</strong><small>'+h(o.zip||'无邮编')+'</small></span>'+
+    '<span>'+h(!p.managed?(o.origin?country(o.origin)+' · 仓未提供':'待核对'):p.warehouse)+'<small>'+h(nameOf(s.factories,o.factoryId))+'</small></span>'+
+    '<span>'+h(channel?nameOf(s.channels,channel):b.fromImport?'导入运单':'—')+'<small>'+h(channel?(done?sourceNames[b.source]:source):'')+'</small></span>'+
+    '<span class="batch-addr">'+h((done?b.address:r.address)||'—')+'</span><span class="batch-state"><em class="'+x.kind+'">'+h(label)+'</em>'+
+    ((directNote||note)?'<small>'+h(directNote||note)+'</small>':'')+'</span><b>'+action+'</b>';
+ });
+ $('#batchEmpty').hidden=!!visible;
+}
+function switchView(key){
+ if(ordering)return;
+ rememberBook();batchView=key;expanded.clear();syncBookControls();
+}
+function toggleEditor(id){
+ if(ordering)return;
+ rememberBook();if(expanded.has(id))expanded.delete(id);else expanded.add(id);
+ syncBatchView();
+ const btn=all('[data-expand]').find(e=>e.dataset.expand===id);
+ if(btn?.closest('[data-oid]').hidden)$('[data-view][aria-pressed=true]')?.focus();
+ else {
+  const field=expanded.has(id)&&btn?.dataset.next?btn.closest('.batch-item').querySelector('[data-'+btn.dataset.next+']:not(:disabled)'):null;
+  if(field){field.focus({preventScroll:true});field.scrollIntoView({block:'center'})}
+  else btn?.scrollIntoView({block:'nearest'});
+ }
+}
 function countRows(){const counts={ready:0,needs:0,locked:0};rows.forEach(r=>counts[readiness(r).kind]++);return counts}
 function countText(counts){return '可预约 '+counts.ready+' 单 · 待补或待处理 '+counts.needs+' 单 · 仅查看 '+counts.locked+' 单'}
+function batchChannel(r){
+ const s=state(),c=item(s.channels,r.channelId);
+ if(!c||!s.channels.some(x=>x.id!==c.id&&x.name===c.name))return r.channelId;
+ return nameOf(s.factories,c.factoryId)+' '+c.name.split(' · ')[0];
+}
+function sourceBreakdown(ready){
+  if(rows.length===1)return '';
+  const groups=[['new','商家规则'],['legacy','原入口'],['manual','人工选择']];
+  const opened=$('#bookingSet details.source-groups[open]')?.dataset.kind;
+  return '<div class="source-summary">'+groups.map(([kind,title])=>{
+    const subset=ready.filter(r=>(r.manual?'manual':r.p.source)===kind);
+    if(!subset.length)return '';
+    return '<details class="source-groups" name="booking-group" data-kind="'+kind+'" '+(opened===kind?'open':'')+'><summary>'+title+' '+subset.length+' 单</summary><div>'+subset.map(r=>'<button class="link" type="button" data-find-row="'+h(r.id)+'">'+h(r.id)+' · '+h(batchChannel(r))+'</button>').join('')+'</div></details>';
+  }).join('')+'</div>';
+}
 function syncBookControls(){const counts=countRows(),bar=$('#batchCounts'),btn=$('#confirmBook'),list=$('#bookingSet');
  const candidates=rows.filter(r=>readiness(r).kind==='ready'),onlyResults=rows.length>0&&rows.every(r=>{const b=item(state().orders,r.id)?.booking;return !!b&&(b.status!=='idle'||r.p.locked)});
- if(bar){bar.textContent=countText(counts);bar.hidden=onlyResults}
- if(list){const wasOpen=list.querySelector('details')?.open||false;const entry=r=>'<span class="booking-item" data-submit-order="'+h(r.id)+'" title="'+h(nameOf(state().channels,r.channelId))+'"><span class="mono">'+h(r.id)+'</span> · '+h(r.channelId)+'</span>';
- list.hidden=!candidates.length;list.innerHTML=candidates.length?'<div class="booking-first"><strong>将办理</strong>'+candidates.slice(0,2).map(entry).join('')+(candidates.length>2?'<details class="booking-more" '+(wasOpen?'open':'')+'><summary>另 '+(candidates.length-2)+' 单</summary><div>'+candidates.slice(2).map(entry).join('')+'</div></details>':'')+'</div>':''}
- if(btn){btn.disabled=ordering||!counts.ready;btn.hidden=onlyResults;btn.textContent=ordering?'提交中…':'预约已就绪的 '+counts.ready+' 单'}
- all('[data-row-readiness]').forEach(el=>{const r=rows.find(r=>r.id===el.dataset.rowReadiness);if(r){el.textContent=readinessText(r);el.className=readiness(r).kind==='ready'?'desc':'err'}})}
-function drawBook(){const s=state(),resource=item(s.channels,'Y'),eligibleRows=rows.filter(r=>{const o=item(s.orders,r.id);return !r.p.locked&&o?.booking.status==='idle'});
+ if(bar){bar.textContent=countText(counts);bar.hidden=onlyResults||rows.length===1}
+ if(list){const wasOpen=list.querySelector('details.booking-more')?.open||false;const entry=r=>{
+   const tag=rows.length===1?'span':'button';
+   const link=tag==='button'?' type="button" data-find-row="'+h(r.id)+'" class="booking-item link"':' class="booking-item"';
+   return '<'+tag+link+' data-submit-order="'+h(r.id)+'" title="'+h(nameOf(state().channels,r.channelId))+'"><span class="mono">'+h(r.id)+'</span> · '+h(batchChannel(r))+'</'+tag+'>';
+ };
+ list.hidden=!candidates.length;list.innerHTML=candidates.length?sourceBreakdown(candidates)+'<div class="booking-first"><strong>'+(rows.length===1?'将办理':'整批将办理')+'</strong>'+candidates.slice(0,2).map(entry).join('')+(candidates.length>2?'<details class="booking-more" '+(wasOpen?'open':'')+'><summary>另 '+(candidates.length-2)+' 单</summary><div>'+candidates.slice(2).map(entry).join('')+'</div></details>':'')+'</div>':''}
+ if(btn){btn.disabled=ordering||!counts.ready;btn.hidden=onlyResults;btn.textContent=ordering?'提交中…':(batchView==='all'?'预约已就绪的 ':'预约整批就绪的 ')+counts.ready+' 单'}
+ syncBatchView(counts);all('[data-row-readiness]').forEach(el=>{const r=rows.find(r=>r.id===el.dataset.rowReadiness);if(r){el.textContent=readinessText(r);el.className=readiness(r).kind==='ready'?'desc':'err'}})}
+function drawBook(){const s=state(),resource=item(s.channels,'Y'),eligibleRows=rows.filter(r=>{const o=item(s.orders,r.id);return !r.p.locked&&!r.p.pendingWarehouse&&o?.booking.status==='idle'});
 const needResolve=rows.filter(r=>['unknown','pending','created'].includes(item(s.orders,r.id)?.booking.status)&&!item(s.orders,r.id)?.booking.noOrderProof),queued=rows.filter(r=>item(s.orders,r.id)?.booking.status==='queued');
 const demo='<details id="demoControls" class="demo" '+(demoOpen?'open':'')+'><summary>演示控制 · 模拟任务、渠道变更与回执</summary><div class="tools">'+
 (role==='factory'&&resource?'<button type="button" id="demoToggleY" data-resource="Y" class="btn mini">'+(resource.enabled?'停用渠道 Y':'恢复渠道 Y')+'</button><button type="button" data-share="Y" class="btn mini">'+(isShared(resource)?'撤销对商家甲开放':'恢复对商家甲开放')+'</button>':'')+
@@ -847,12 +1456,55 @@ queued.map(r=>'<button class="btn mini" type="button" data-process-task="'+h(r.i
 needResolve.map(r=>'<button class="btn mini" type="button" data-resolve="'+h(r.id)+'" data-request-id="'+h(item(s.orders,r.id)?.booking.requestId)+'">模拟 '+h(r.id)+' 原请求成功回执</button>').join('')+rows.map(r=>{const o=item(s.orders,r.id);return simulationButtons(r.id,o.booking)+priorReplyButton(o)}).join('')+'</div><div class="hint">此处模拟任务执行及外部变化。共向模拟货代发出 '+s.requests.length+' 次申请。</div></details>';
 const total=rows.length,notice=batchMessage?'<div id="batchResult" class="'+(/未向货代|未发出新申请|先核对|失败|结果待核|未建单|冲突|[1-9]\d* 笔在确认时被拦截/.test(batchMessage)?'notice':'strip')+'" role="status">'+h(batchMessage)+'</div>':'';
 const onlyLimits=total>0&&rows.every(r=>r.p.locked&&item(s.orders,r.id)?.booking.status==='idle');
-const body=notice+'<div class="dim" style="margin:0 0 10px">共 '+total+' 单 · '+(eligibleRows.length?'使用每单已有的发货安排。如需改选渠道，可在提交前调整。':onlyLimits?'当前没有可预约的订单。请按每单提示核对。':'以下为原办理记录及进度。查看不会发出新的预约。')+'</div>'+rows.map(r=>detailRow(r,s)).join('')+(onlyLimits?'':demo);
+const body=notice+(total>1?batchBody(s):(item(s.orders,rows[0].id).booking.status!=='idle'?'':'<div class="dim" style="margin:0 0 10px">共 '+total+' 单 · '+(eligibleRows.length?'使用每单已有的发货安排。如需改选渠道，可在提交前调整。':onlyLimits?'当前没有可预约的订单。请按每单提示核对。':rows.some(r=>r.p.pendingWarehouse)?'待分仓单先由负责方登记，不影响其他订单。':'以下为原办理记录及进度。查看不会发出新的预约。')+'</div>')+rows.map(r=>detailRow(r,s)).join(''))+(onlyLimits?'':demo);
 const onlyResults=rows.length>0&&rows.every(r=>item(s.orders,r.id)?.booking.status!=='idle'||r.p.locked),waitingOnly=onlyResults&&rows.every(r=>['queued','pending','unknown','created'].includes(item(s.orders,r.id)?.booking.status));
 const oldScroll=$('#dialog .mbody')?.scrollTop||0;
 showModal(shell(onlyLimits?'查看办理限制':onlyResults?(waitingOnly?'查看办理进度':'查看办理结果'):'预约三方面单',roleName(role)+'端 · 订单操作',body,'<div class="booking-summary"><span id="batchCounts" class="hint" role="status"></span><div id="bookingSet" aria-live="polite" aria-atomic="true" hidden></div></div><button data-act="close" class="btn">'+(eligibleRows.length?'取消':'关闭')+'</button><button id="confirmBook" data-act="confirmBook" class="btn strong" disabled></button>'),'wide');syncBookControls();$('#dialog .mbody').scrollTop=oldScroll}
 function rememberBook(){if(modalType!=='booking')return;const de=$('#demoControls');if(de)demoOpen=de.open;const so=$('#demoOutcome');if(so)simOutcome=so.value;rows.forEach(r=>{const node=all('[data-oid]').find(el=>el.dataset.oid===r.id);if(!node)return;const a=node.querySelector('[data-address]'),c=node.querySelector('[data-customs]');if(a)r.address=a.value;if(c)r.customs=c.value})}
+async function arrangeHere(id){
+  const r=rows.find(v=>v.id===id),select=all('[data-arrange]').find(el=>el.dataset.arrange===id);
+  if(!r||!select||ordering)return;
+  if(!select.value){select.focus();announce('请先选择本单实际发货仓。');return}
+  rememberBook();ordering=true;
+  try{
+    const result=await FB.changeDispatch(id,select.value,role,r.dispatchRev);
+    if(result.ok){Object.assign(r,wrapRow(id));r.msg='发货仓已登记。请核对本单，尚未预约。'}
+    else{r.bad=true;r.msg=result.message}
+  }finally{ordering=false;drawBook()}
+}
 function onChannelSelect(el){rememberBook();const r=rows.find(x=>x.id===el.dataset.channel);if(!r)return;r.channelId=el.value;r.manual=Boolean(el.value);r.holdReason='';const candidate=r.p.candidates.find(x=>x.id===el.value);r.address=validAddress(candidate,candidate?.address);r.bad=false;r.msg='';drawBook();all('select[data-channel]').find(e=>e.dataset.channel===r.id)?.focus()}
+let senderDraft=null;
+function editSender(id){
+  const r=rows.find(x=>x.id===id),s=state(),o=item(s.orders,id);
+  if(role!=='merchant'||!o||!r||r.address||!r.channelId||s.demo.noSenderEdit||ordering)return;
+  rememberBook();senderDraft={id,channel:r.channelId};modalType='sender';
+  const body='<div class="strip">商家甲 · '+h(nameOf(s.factories,o.factoryId))+' · '+h(nameOf(s.channels,r.channelId))+'</div>'+
+    '<p class="desc">保存到「快递设置 → 设置发货地址」。后续预约也会使用这个地址。只更新上方工厂和渠道的商家配置，不改工厂默认地址或已办运单。</p>'+
+    '<label class="field">本商家已核实的寄件资料<select id="senderChoice"><option value="">请选择商家寄件点</option><option value="verified">M-'+h(r.channelId)+' · 义乌商家寄件点</option></select></label>'+
+    '<p id="senderError" class="err" role="alert"></p>';
+  showModal(shell('补齐渠道寄件地址','商家快递设置 · 设置面单发货地址',body,'<button class="btn" data-act="close">返回预约</button><button class="btn strong" data-act="saveSender">保存并返回核对</button>'));
+}
+async function saveSender(){
+  if(!senderDraft||ordering||modalType!=='sender')return;
+  if(!$('#senderChoice').value){$('#senderError').textContent='请先选择已核实的商家寄件资料。';return}
+  ordering=true;
+  try{
+    const res=await FB.restoreSender(senderDraft.id,senderDraft.channel,role);
+    if(!res.ok){$('#senderError').textContent=res.message;return}
+    batchMessage=res.message;
+  }finally{ordering=false}
+  closeModal();
+}
+function backFromSender(){
+  const {id,channel}=senderDraft;senderDraft=null;modalType='booking';
+  for(const r of rows){
+    const latest=FB.preview(r.id,role);
+    if(latest.locked||r.p.locked){Object.assign(r,wrapRow(r.id));continue}
+    if(observeDispatch(r))continue;
+    if(r.channelId===channel||r.id===id)applyRefresh(r,latest);
+  }
+  drawBook();all('[data-oid]').find(n=>n.dataset.oid===id)?.scrollIntoView({block:'center'});
+}
 async function changeResource(id,share=false){if(channelBusy||ordering)return;rememberBook();const c=item(state().channels,id);if(!c)return;channelBusy=true;try{const res=share?await FB.setShare(id,!isShared(c),role):await FB.setChannel(id,!c.enabled,role);if(modalType==='booking'){batchMessage=res.message+' 仍显示打开时的预选。可刷新本单推荐，确认预约时会再核对。';drawBook()}else{writeScreen();announce(res.message)}}finally{channelBusy=false}}
 function lostReason(r,id){const issue=FB.preview(r.id,role).issues?.[id];return '原选'+(issue||'渠道 '+id+' 已不适用于本单')+'。'}
 function applyRefresh(r,latest,clearForReview=false){
@@ -871,17 +1523,17 @@ function observeDispatch(r){
  const changedItems=FB.preview(r.id,role).itemsRev!==r.p.itemsRev;
  if(!changedItems&&d.rev===r.dispatchRev)return false;
  r.itemsChanged=changedItems;
- r.reviewDispatch=true;r.channelId='';r.address='';r.manual=false;r.msg='旧选择已清除，报关资料保留。';r.bad=true;return true;
+ r.reviewDispatch=true;r.channelId='';r.address='';r.manual=false;r.msg=changedItems?'待发商品变化，旧报关资料仅供参考。':'旧选择已清除，报关资料保留。';r.bad=true;return true;
 }
 function refreshOne(id){rememberBook();const r=rows.find(x=>x.id===id);if(!r)return;const changed=observeDispatch(r),latest=FB.preview(id,role);
- if(changed||r.reviewDispatch){const keep=r.customs;const changedItems=r.itemsChanged;Object.assign(r,wrapRow(id),{itemsChanged:false,customs:keep,msg:changedItems?'已重新读取待发明细。请核对剩余商品、数量和报关资料，再确认预约。':'已按最新发货安排和履约依据重新读取本单，原渠道和寄件地址均未继承。'});}
+ if(changed||r.reviewDispatch){const keep=r.customs||r.priorCustoms||'';const changedItems=r.itemsChanged;Object.assign(r,wrapRow(id),{itemsChanged:false,reviewDispatch:false,holdReason:'',...(latest.needsDeclaration?{priorCustoms:keep,customs:'',checkedItems:null}:{customs:keep}),msg:changedItems?'已重新读取待发明细，本单尚未申请。':'已按最新发货安排和履约依据重新读取本单，原渠道和寄件地址均未继承。'});}
  else applyRefresh(r,latest);drawBook();all('[data-refresh]').find(x=>x.dataset.refresh===id)?.focus({preventScroll:true})}
 async function confirmBatch(){if(ordering||channelBusy)return;rememberBook();rows.forEach(r=>observeDispatch(r));const active=rows.filter(r=>readiness(r).kind==='ready'),skipped=countRows().needs;if(!active.length){drawBook();return}ordering=true;syncBookControls();let count=0,queuedCount=0,failed=0;
-try{for(const r of active){const res=await FB.book({orderId:r.id,role,channelId:r.channelId,address:r.address,customs:r.customs,stamp:r.p.stamp,manual:r.manual,outcome:simOutcome});
+try{for(const r of active){const res=await FB.book({orderId:r.id,role,channelId:r.channelId,address:r.address,customs:r.customs,stamp:r.p.stamp,manual:r.manual,amount:r.amount,checkedItems:r.checkedItems,outcome:simOutcome});
 if(res.ok){if(res.status==='queued')queuedCount++;else count++;r.p=FB.preview(r.id,role);r.done=true;r.bad=false;r.msg=res.message}else{failed++;const latest=FB.preview(r.id,role);if(latest.locked){r.p=latest;r.done=true}else if(!observeDispatch(r)){applyRefresh(r,latest,latest.stamp!==r.p.stamp)}r.msg=res.message;r.bad=true;}
-}batchMessage=(queuedCount?'ERP 已受理 '+queuedCount+' 笔待执行任务。':'')+'本次已发出 '+count+' 笔模拟预约申请，'+failed+' 笔在确认时被拦截、未发出。'+(skipped?'另有 '+skipped+' 单资料待补或需处理，未参与本次提交。':'');}catch(e){batchMessage='提交过程出现异常，请先查看各单办理记录。'}finally{ordering=false;drawBook();const bd=$('#dialog .mbody');if(bd)bd.scrollTop=0}}
+}batchMessage=(queuedCount?'ERP 已受理 '+queuedCount+' 笔待执行任务。':'')+'本次已发出 '+count+' 笔模拟预约申请，'+failed+' 笔在确认时被拦截、未发出。'+(skipped?'另有 '+skipped+' 单资料待补或需处理，未参与本次提交。':'');}catch(e){batchMessage='提交过程出现异常，请先查看各单办理记录。'}finally{ordering=false;batchView='all';drawBook();const bd=$('#dialog .mbody');if(bd)bd.scrollTop=0}}
 async function processExistingTask(id,taskId){if(ordering)return;rememberBook();ordering=true;
- try{const res=await FB.processTask(id,role,$('#taskOutcome')?.value||'success',taskId),idx=rows.findIndex(x=>x.id===id);if(idx>=0){rows[idx]=wrapRow(id);rows[idx].msg='';rows[idx].bad=false}batchMessage=!res.ok&&res.recorded?'本次任务已停止，未向货代发出新申请。'+(rows[idx]?.p.locked?'':'下方已显示最新资料，请核对后再确认。'):res.message;}catch(e){batchMessage='请先核对原任务进度。'}finally{ordering=false;drawBook()}}
+ try{const res=await FB.processTask(id,role,$('#taskOutcome')?.value||'success',taskId),idx=rows.findIndex(x=>x.id===id);if(idx>=0){rows[idx]=wrapRow(id);rows[idx].bad=!res.ok}batchMessage=!res.ok&&res.recorded?'本次任务已停止，未向货代发出新申请。'+(rows[idx]?.p.locked?'':'下方已显示最新资料，请核对后再确认。'):res.message;}catch(e){batchMessage='请先核对原任务进度。'}finally{ordering=false;drawBook()}}
 async function resolveExisting(id,requestId){rememberBook();const r=await FB.resolve(id,'success',role,requestId),idx=rows.findIndex(x=>x.id===id);if(idx>=0){rows[idx]=wrapRow(id);rows[idx].msg=r.message;rows[idx].bad=!r.ok}batchMessage=r.message;drawBook()}
 async function applyEvidence(el){
  if(ordering)return;rememberBook();ordering=true;
@@ -897,18 +1549,18 @@ async function applyEvidence(el){
 function resetPrompt(){modalType='reset';showModal(shell('重置本地演示','演示工具','<p>清除本机样例规则、预约记录及模拟回执，恢复初始订单和渠道。不会影响 ERP 或其他真实业务。</p>','<span class="hint"></span><button class="btn" data-act="close">保留数据</button><button class="btn strong" id="confirmReset" data-act="resetConfirm">重置演示数据</button>'))}
 function setRole(v){if(v===role)return;role=v;tab=role==='merchant'?'rules':'orders';picked.clear();pushPicked.clear();writeScreen()}
 function setTab(v){if(v===tab)return;tab=v;picked.clear();pushPicked.clear();writeScreen()}
-document.addEventListener('click',async evt=>{const b=evt.target.closest('button');if(!b||b.disabled)return;if(b.dataset.evidence)return applyEvidence(b);if(b.dataset.role)return setRole(b.dataset.role);if(b.dataset.tab)return setTab(b.dataset.tab);if(b.dataset.openorder)return openBook([b.dataset.openorder]);if(b.dataset.resource)return changeResource(b.dataset.resource);if(b.dataset.share)return changeResource(b.dataset.share,true);if(b.dataset.refresh)return refreshOne(b.dataset.refresh);if(b.dataset.resolve)return resolveExisting(b.dataset.resolve,b.dataset.requestId);if(b.dataset.processTask)return processExistingTask(b.dataset.processTask,b.dataset.taskId);if(b.dataset.choiceEvidence)return openChoice(b.dataset.choiceEvidence);if(b.dataset.changePlan)return openPlan(b.dataset.changePlan);if(b.dataset.pushOne)return openPush([b.dataset.pushOne]);
-switch(b.dataset.act){case 'fixtures':openFixtures();break;case 'fixturesApply':await saveFixtures();break;case 'choiceBack':finishChoice();break;case 'pushBatch':openPush(Array.from(pushPicked));break;case 'confirmPush':await confirmPush();break;case 'reloadPush':if(pushDraft)openPush(pushDraft.entries.map(x=>x.id));break;case 'saveChoiceEvidence':await saveChoiceEvidence();break;case 'savePlan':await savePlan();break;case 'viewSent':setTab('orders');break;case 'exampleRule':formOpen();fillExample();break;case 'newRule':formOpen();break;case 'editRule':formOpen(b.dataset.rid);break;case 'toggleRule':await toggleRule(b.dataset.rid);break;case 'fillExample':fillExample();break;case 'saveRule':await saveForm();break;case 'close':closeModal();break;case 'openBatch':openBook(Array.from(picked));break;case 'confirmBook':await confirmBatch();break;case 'reset':resetPrompt();break;case 'resetConfirm':{const r=await FB.reset();if(r.ok){role='merchant';tab='rules';picked.clear();pushPicked.clear();lastPushed=[];pushedMessage='';closeModal()}announce(r.message);break}}});
-document.addEventListener('change',evt=>{const el=evt.target;if(el.id==='fixtureOrder'){$('#fixtureItems').innerHTML=itemsOptions(el.value);return}if(el.id==='selectPushAll'){pushPicked=el.checked?new Set(pendingOrders().filter(o=>planInfo(o.id)?.canPush).map(o=>o.id)):new Set();writeScreen();return}if(el.dataset.pushSelect){el.checked?pushPicked.add(el.dataset.pushSelect):pushPicked.delete(el.dataset.pushSelect);writeScreen();return}if(el.id==='selectAll'){picked=el.checked?new Set(bookingOrders().map(o=>o.id)):new Set();writeScreen();return}if(el.dataset.select){el.checked?picked.add(el.dataset.select):picked.delete(el.dataset.select);writeScreen();return}if(el.dataset.channel){onChannelSelect(el);return}if(el.dataset.address||el.dataset.customs){rememberBook();syncBookControls();return}if(['ruleShop','ruleFactory','ruleChannel'].includes(el.id)){collectForm();drawForm();$('#'+el.id)?.focus();return}if(el.id==='demoOutcome')simOutcome=el.value;});
-document.addEventListener('input',evt=>{if(modalType==='booking'&&evt.target.dataset.customs){const r=rows.find(x=>x.id===evt.target.dataset.customs);if(r){r.customs=evt.target.value;syncBookControls()}}});
+document.addEventListener('click',async evt=>{const b=evt.target.closest('button');if(!b||b.disabled)return;if(b.dataset.view)return switchView(b.dataset.view);if(b.dataset.expand)return toggleEditor(b.dataset.expand);if(b.dataset.fixSender)return editSender(b.dataset.fixSender);if(b.dataset.act==='saveSender')return saveSender();if(b.dataset.findRow){if(rows.length<2){$('.panel')?.scrollIntoView({block:'start'});return}const panel=all('.batch-item').find(p=>p.dataset.oid===b.dataset.findRow);const fold=b.closest('details');if(fold)fold.open=false;if(panel){batchView='all';expanded.add(b.dataset.findRow);syncBookControls();panel.tabIndex=-1;panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}return}if(b.dataset.setWarehouse)return arrangeHere(b.dataset.setWarehouse);if(b.dataset.evidence)return applyEvidence(b);if(b.dataset.role)return setRole(b.dataset.role);if(b.dataset.tab)return setTab(b.dataset.tab);if(b.dataset.openorder)return openBook([b.dataset.openorder]);if(b.dataset.resource)return changeResource(b.dataset.resource);if(b.dataset.share)return changeResource(b.dataset.share,true);if(b.dataset.refresh)return refreshOne(b.dataset.refresh);if(b.dataset.resolve)return resolveExisting(b.dataset.resolve,b.dataset.requestId);if(b.dataset.processTask)return processExistingTask(b.dataset.processTask,b.dataset.taskId);if(b.dataset.choiceEvidence)return openChoice(b.dataset.choiceEvidence);if(b.dataset.changePlan)return openPlan(b.dataset.changePlan);if(b.dataset.pushOne)return openPush([b.dataset.pushOne]);
+switch(b.dataset.act){case 'sheet':openSheet();break;case 'sheetExample':sheetExample();break;case 'sheetPreview':checkSheet(false);break;case 'sheetApply':await checkSheet(true);break;case 'fixtures':openFixtures();break;case 'fixturesApply':await saveFixtures();break;case 'choiceBack':finishChoice();break;case 'pushBatch':openPush(Array.from(pushPicked));break;case 'confirmPush':await confirmPush();break;case 'reloadPush':if(pushDraft)openPush(pushDraft.entries.map(x=>x.id));break;case 'saveChoiceEvidence':await saveChoiceEvidence();break;case 'savePlan':await savePlan();break;case 'viewSent':setTab('orders');break;case 'exampleRule':formOpen();fillExample();break;case 'newRule':formOpen();break;case 'editRule':formOpen(b.dataset.rid);break;case 'toggleRule':await toggleRule(b.dataset.rid,Number(b.dataset.editVersion));break;case 'fillExample':fillExample();break;case 'saveRule':await saveForm();break;case 'close':closeModal();break;case 'openBatch':openBook(Array.from(picked));break;case 'confirmBook':await confirmBatch();break;case 'reset':resetPrompt();break;case 'resetConfirm':{const r=await FB.reset();if(r.ok){role='merchant';tab='rules';picked.clear();pushPicked.clear();lastPushed=[];pushedMessage='';closeModal()}announce(r.message);break}}});
+document.addEventListener('change',evt=>{const el=evt.target;if(el.dataset.checkItems)return editDeclaration(el);if(el.id==='fixtureOrder'){$('#fixtureItems').innerHTML=itemsOptions(el.value);return}if(el.id==='selectPushAll'){pushPicked=el.checked?new Set(pendingOrders().filter(o=>planInfo(o.id)?.canPush).map(o=>o.id)):new Set();writeScreen();return}if(el.dataset.pushSelect){el.checked?pushPicked.add(el.dataset.pushSelect):pushPicked.delete(el.dataset.pushSelect);writeScreen();return}if(el.id==='selectAll'){picked=el.checked?new Set(bookingOrders().map(o=>o.id)):new Set();writeScreen();return}if(el.dataset.select){el.checked?picked.add(el.dataset.select):picked.delete(el.dataset.select);writeScreen();return}if(el.dataset.channel){onChannelSelect(el);return}if(el.dataset.address){rememberBook();syncBookControls();return}if(['ruleCountry','ruleEnabled'].includes(el.id))return updateSummary();if(['ruleShop','ruleFactory','ruleChannel'].includes(el.id)){collectForm();if(el.id!=='ruleChannel')ruleDraft.channelId='';drawForm();$('#'+el.id)?.focus();return}if(el.id==='demoOutcome')simOutcome=el.value;});
+document.addEventListener('input',evt=>{if(evt.target.id==='ruleName'){nameAutomatic=false;return}if(evt.target.id==='ruleZip')return updateSummary();if(modalType==='sheet'){clearSheet();return}if(evt.target.dataset.amount)return editDeclaration(evt.target);if(modalType==='booking'&&evt.target.dataset.customs){const r=rows.find(x=>x.id===evt.target.dataset.customs);if(r){r.customs=evt.target.value;syncBookControls()}}});
 $('#dialog').addEventListener('cancel',e=>{e.preventDefault();closeModal()});
 window.addEventListener('storage',e=>{
  if(e.key&&e.key!==FB.storageKey&&e.key!=='fg-fbm-phase1-local-v1')return;
  if(!modalType){writeScreen();return}
- if(modalType==='push'&&!pushBusy&&pushDraft&&pushDraft.entries.some(x=>{const p=planInfo(x.id);return !p||p.stage!=='draft'||p.rev!==x.plan.rev})){pushDraft.expired=true;drawPush('交接单中的发货安排已有变化。请重新核对，尚未推送任何订单。');return}
+ if(modalType==='push'&&!pushBusy&&pushDraft&&pushDraft.entries.some(x=>{const p=planInfo(x.id);return !p||p.stage!=='draft'||p.pushVersion!==x.plan.pushVersion})){pushDraft.expired=true;drawPush('交接单中的发货安排或办理状态已有变化。请重新核对，尚未推送任何订单。');return}
  if(modalType==='choice'&&!choiceBusy&&choiceDraft){const current=planInfo(choiceDraft.id);if(!current?.canSetSellerChoice||current.rev!==choiceDraft.p.rev){choiceDraft.value=$('#choiceValue')?.value||choiceDraft.value;choiceDraft.mode=$('#choiceMode').value;choiceDraft.leg=$('#choiceLeg').value;choiceDraft.reference=$('#choiceEvidence')?.value||choiceDraft.reference;drawChoice('本单的资格、分仓资料或预约进度已变化。请关闭后重新查看。',true)}return}
  if(modalType==='plan'&&!planBusy&&planDraft){const current=planInfo(planDraft.id);if(!current||current.rev!==planDraft.p.rev||!ownerCanEdit(current))drawPlan('本单安排或预约状态已变化。请关闭并重新查看。',true);return}
- if(modalType==='booking'&&!ordering){rememberBook();rows.forEach(r=>{const p=FB.preview(r.id,role);if(p.locked||r.p.locked){const keepCustoms=r.customs;Object.assign(r,wrapRow(r.id),{done:p.locked,msg:p.restricted?'本单仅可查看，未加入预约名单。':'已同步本单的办理结果。'});if(!p.locked)r.customs=keepCustoms;}else observeDispatch(r)});drawBook()}
+ if(modalType==='booking'&&!ordering){rememberBook();rows.forEach(r=>{const p=FB.preview(r.id,role);if(p.locked||r.p.locked){const keepCustoms=r.customs;Object.assign(r,wrapRow(r.id),{done:p.locked,msg:p.restricted?'本单仅可查看，未加入预约名单。':'已同步本单的办理结果。'});if(!p.locked&&!p.needsDeclaration&&!item(state().orders,r.id)?.retryDraft)r.customs=keepCustoms;}else observeDispatch(r)});drawBook()}
 });
 try{writeScreen()}catch(e){$('#screen').innerHTML='<div class="notice">无法读取本机演示数据。请用当前版 Chrome 或 Edge 打开，并允许此页使用本地存储。</div>'}
 </script>
